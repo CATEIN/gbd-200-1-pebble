@@ -1333,9 +1333,51 @@ def boot_masks():
     return {'RING': ring, 'TRIANGLE': triangle, 'BADGE_OUTLINE': outline, 'BADGE_FILL': fill}
 
 
+def boot_from_tz(art, w):
+    """A logo letter built from the DST-style font. That font is drawn on a
+    grid of 2-dot strokes and 1-row bars, so each of its columns and rows maps
+    onto part of a logo letter: the outer column pairs become the 5-dot
+    uprights, the middle pair the space between, the 1-row bars 3-row bars.
+    A corner the small font leaves empty (its rounding) becomes a chamfer."""
+    g = from_art(art)
+    if g.w == 6:
+        mid = w - 10
+        cols = [3, 2, mid - mid // 2, mid // 2, 2, 3]
+    else:  # 7 wide (M, W): a middle upright as well
+        mid = w - 15
+        cols = [3, 2, (mid + 1) // 2, 5, mid // 2, 2, 3]
+    rows = [3, 2, 1, 3, 1, 2, 3]
+    xs = [sum(cols[:i]) for i in range(len(cols) + 1)]
+    ys = [sum(rows[:i]) for i in range(len(rows) + 1)]
+    b = Bitmap(xs[-1], ys[-1])
+
+    def lit(r, c):
+        return 0 <= r < g.h and 0 <= c < g.w and g.px[r][c]
+
+    for r in range(g.h):
+        for c in range(g.w):
+            if lit(r, c):
+                b.fill(xs[c], xs[c + 1] - 1, ys[r], ys[r + 1] - 1)
+                continue
+            # A rounded-off outer corner: lit to one side and above or below,
+            # nothing beyond - fill the half of the block toward the letter.
+            for dr in (-1, 1):
+                for dc in (-1, 1):
+                    if lit(r, c + dc) and lit(r + dr, c) and not lit(r - dr, c) and not lit(r, c - dc):
+                        bw, bh = cols[c], rows[r]
+                        for yy in range(bh):
+                            for xx in range(bw):
+                                fx = (xx + 0.5) / bw if dc > 0 else 1 - (xx + 0.5) / bw
+                                fy = (yy + 0.5) / bh if dr > 0 else 1 - (yy + 0.5) / bh
+                                if fx + fy > 1:
+                                    b.px[ys[r] + yy][xs[c] + xx] = True
+    return b
+
+
 def boot_letters(w):
     """The logo lettering, w dots wide and 15 tall: 5-dot uprights, 3-row bars,
-    rounded outer corners - the letters P-EBBLE and G-PEBBLE need."""
+    rounded outer corners. G, P, E, B, L and - (P-EBBLE, G-PEBBLE) are drawn
+    by hand; the rest of A-Z and 0-9 come from the DST-style font."""
     H, V = 15, 5
     R = [3, 1]
     L, Rt = (0, V - 1), (w - V, w - 1)
@@ -1366,6 +1408,9 @@ def boot_letters(w):
     hy = Bitmap(max(8, w * 3 // 5), H)
     hy.fill(0, hy.w - 1, 6, 8)
     d['-'] = hy
+    for k, art in TZ_FONT_ART.items():
+        if k not in d:
+            d[k] = boot_from_tz(art, w)
     return d
 
 

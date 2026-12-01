@@ -22,6 +22,7 @@
 #define PERSIST_BOOT_TEXT 11
 #define PERSIST_BADGE_LINE1 12
 #define PERSIST_BADGE_LINE2 13
+#define PERSIST_BOOT_CUSTOM 14
 
 enum { SCALE_FILL = 0, SCALE_ORIGINAL = 1, SCALE_REAL = 2, SCALE_CUSTOM = 3 };
 
@@ -36,10 +37,12 @@ enum { PANEL_GRAY = 0, PANEL_INVERTED = 1, PANEL_OFF = 2 };
 enum { SHADE_SOLID = 0, SHADE_DARKER = 1, SHADE_DARKEST = 2 };
 
 // The logo shown on a wrist flick, like the watch's (matches src/pkjs/index.js).
-enum { BOOT_OFF = 0, BOOT_P_EBBLE = 1, BOOT_G_PEBBLE = 2 };
+enum { BOOT_OFF = 0, BOOT_P_EBBLE = 1, BOOT_G_PEBBLE = 2, BOOT_CUSTOM = 3 };
 #define BOOT_FRAMES 6        // two frames, alternated three times
 #define BOOT_FRAME_MS 1000
 #define BADGE_LINE_MAX 6
+#define BOOT_CUSTOM_MAX 8
+#define BOOT_TEXT_MAX_W 144  // the lettering must fit the 144-pixel screens
 
 // The phone sends the temperature as the weather plugin reports it; a reading
 // older than this is shown as "--".
@@ -100,6 +103,7 @@ static int s_panel_mode = PANEL_GRAY;
 static int s_panel_shade = SHADE_DARKER;
 static int s_boot_text = BOOT_P_EBBLE;
 static char s_badge_line[2][BADGE_LINE_MAX + 1] = {"SHOCK", "RESIST"};
+static char s_boot_custom[BOOT_CUSTOM_MAX + 1] = "P-EBBLE";
 static int s_boot_frame = -1;  // the logo frame showing, or -1 for the face
 static AppTimer *s_boot_timer;
 static bool s_have_temperature;
@@ -380,16 +384,25 @@ static void draw_runs(GContext *ctx, const DotRun *runs, int n, bool hatched) {
   }
 }
 
-// Draws a line of text centered on the logo, gap dots between glyphs.
+// Width in dots of a line of text, gap dots between glyphs; a space is half
+// a letter wide (the width of 'E').
+static int boot_text_width(const char *text, const Glyph *(*font)(char), int gap) {
+  int w = 0;
+  for (const char *c = text; *c; c++) {
+    const Glyph *g = *c == ' ' ? NULL : font(*c);
+    int cw = g ? g->w : *c == ' ' ? font('E')->w / 2 : -1;
+    if (cw < 0) continue;
+    w += cw + (c != text ? gap : 0);
+  }
+  return w;
+}
+
+// Draws a line of text centered on the logo.
 static void draw_boot_text(GContext *ctx, const char *text, const Glyph *(*font)(char), int y,
                            int gap, bool hatched) {
-  int w = 0, n = 0;
+  int x = (BOOT_CENTER_X2 - boot_text_width(text, font, gap)) / 2;
   for (const char *c = text; *c; c++) {
-    const Glyph *g = font(*c);
-    if (g) { w += g->w + (n++ ? gap : 0); }
-  }
-  int x = (BOOT_CENTER_X2 - w) / 2;
-  for (const char *c = text; *c; c++) {
+    if (*c == ' ') { x += font('E')->w / 2 + gap; continue; }
     const Glyph *g = font(*c);
     if (!g) continue;
     draw_glyph_hatched(ctx, g, x, y, hatched);
@@ -406,10 +419,15 @@ static void draw_boot_logo(GContext *ctx, int frame) {
   draw_runs(ctx, BOOT_TRIANGLE, ARRAY_LENGTH(BOOT_TRIANGLE), !a);
   draw_runs(ctx, BOOT_BADGE_FILL, ARRAY_LENGTH(BOOT_BADGE_FILL), a);
   draw_runs(ctx, BOOT_BADGE_OUTLINE, ARRAY_LENGTH(BOOT_BADGE_OUTLINE), false);
-  // P-EBBLE fills the width with 19-dot letters, like the watch's lettering;
-  // G-PEBBLE has a letter more, so it uses 16-dot ones to fit 144 pixels.
-  if (s_boot_text == BOOT_G_PEBBLE) draw_boot_text(ctx, "G-PEBBLE", boot16_glyph, BOOT_TEXT_Y, 2, !a);
-  else draw_boot_text(ctx, "P-EBBLE", boot19_glyph, BOOT_TEXT_Y, 3, !a);
+  // 19-dot letters like the watch's lettering when the text fits in 144
+  // dots (P-EBBLE does, exactly); narrower 16-dot ones otherwise (G-PEBBLE).
+  const char *text = s_boot_text == BOOT_G_PEBBLE ? "G-PEBBLE" :
+                     s_boot_text == BOOT_CUSTOM ? s_boot_custom : "P-EBBLE";
+  if (boot_text_width(text, boot19_glyph, 3) <= BOOT_TEXT_MAX_W) {
+    draw_boot_text(ctx, text, boot19_glyph, BOOT_TEXT_Y, 3, !a);
+  } else {
+    draw_boot_text(ctx, text, boot16_glyph, BOOT_TEXT_Y, 2, !a);
+  }
   for (int i = 0; i < 2; i++) {
     int gap = strlen(s_badge_line[i]) < BADGE_LINE_MAX ? 2 : 1;
     draw_boot_text(ctx, s_badge_line[i], badge_glyph, i ? BADGE_TEXT_Y2 : BADGE_TEXT_Y1, gap, false);
@@ -578,8 +596,14 @@ static void inbox_received(DictionaryIterator *iter, void *context) {
   t = dict_find(iter, MESSAGE_KEY_BootText);
   if (t) {
     int mode = t->value->int32;
-    s_boot_text = mode >= BOOT_OFF && mode <= BOOT_G_PEBBLE ? mode : BOOT_P_EBBLE;
+    s_boot_text = mode >= BOOT_OFF && mode <= BOOT_CUSTOM ? mode : BOOT_P_EBBLE;
     persist_write_int(PERSIST_BOOT_TEXT, s_boot_text);
+  }
+  t = dict_find(iter, MESSAGE_KEY_BootCustom);
+  if (t && t->type == TUPLE_CSTRING) {
+    strncpy(s_boot_custom, t->value->cstring, BOOT_CUSTOM_MAX);
+    s_boot_custom[BOOT_CUSTOM_MAX] = '\0';
+    persist_write_string(PERSIST_BOOT_CUSTOM, s_boot_custom);
   }
   const uint32_t BADGE_KEYS[2] = {MESSAGE_KEY_BadgeLine1, MESSAGE_KEY_BadgeLine2};
   static const uint32_t BADGE_PERSIST[2] = {PERSIST_BADGE_LINE1, PERSIST_BADGE_LINE2};
@@ -638,6 +662,7 @@ static void init(void) {
   if (persist_exists(PERSIST_PANEL_MODE)) s_panel_mode = persist_read_int(PERSIST_PANEL_MODE);
   if (persist_exists(PERSIST_PANEL_SHADE)) s_panel_shade = persist_read_int(PERSIST_PANEL_SHADE);
   if (persist_exists(PERSIST_BOOT_TEXT)) s_boot_text = persist_read_int(PERSIST_BOOT_TEXT);
+  if (persist_exists(PERSIST_BOOT_CUSTOM)) persist_read_string(PERSIST_BOOT_CUSTOM, s_boot_custom, sizeof(s_boot_custom));
   if (persist_exists(PERSIST_BADGE_LINE1)) persist_read_string(PERSIST_BADGE_LINE1, s_badge_line[0], sizeof(s_badge_line[0]));
   if (persist_exists(PERSIST_BADGE_LINE2)) persist_read_string(PERSIST_BADGE_LINE2, s_badge_line[1], sizeof(s_badge_line[1]));
   if (persist_exists(PERSIST_TEMPERATURE) && persist_exists(PERSIST_TEMPERATURE_TIME)) {

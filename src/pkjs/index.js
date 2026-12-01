@@ -11,7 +11,8 @@ var SECONDS_OFF = 0, SECONDS_ON = 1, SECONDS_TEMPERATURE = 2;  // matches src/c/
 var TZ_DST = 0, TZ_NAME = 1, TZ_OFF = 2;                       // matches src/c/main.c
 var PANEL_GRAY = 0, PANEL_INVERTED = 1, PANEL_OFF = 2;         // matches src/c/main.c
 var SHADE_SOLID = 0, SHADE_DARKER = 1, SHADE_DARKEST = 2;      // matches src/c/main.c
-var BOOT_OFF = 0, BOOT_P_EBBLE = 1, BOOT_G_PEBBLE = 2;         // matches src/c/main.c
+var BOOT_OFF = 0, BOOT_P_EBBLE = 1, BOOT_G_PEBBLE = 2, BOOT_CUSTOM = 3;  // matches src/c/main.c
+var BOOT_CUSTOM_MAX = 8;
 var BADGE_LINE_MAX = 6;
 var DEFAULT_BADGE = ['SHOCK', 'RESIST'];
 
@@ -19,6 +20,13 @@ var DEFAULT_BADGE = ['SHOCK', 'RESIST'];
 function cleanBadge(text, fallback) {
   if (typeof text !== 'string') return fallback;
   return text.toUpperCase().replace(/[^A-Z0-9+-]/g, '').slice(0, BADGE_LINE_MAX);
+}
+
+// Custom logo lettering: the same characters plus spaces.
+function cleanBootText(text) {
+  if (typeof text !== 'string') return 'P-EBBLE';
+  var t = text.toUpperCase().replace(/[^A-Z0-9+ -]/g, '').replace(/^ +| +$/g, '').slice(0, BOOT_CUSTOM_MAX);
+  return t || 'P-EBBLE';
 }
 
 // Indicators, as a bitmask (matches src/c/main.c).
@@ -73,7 +81,8 @@ function pageHtml(settings) {
   var tz = oneOf(settings.TzMode, [TZ_DST, TZ_NAME, TZ_OFF], TZ_DST);
   var panel = oneOf(settings.PanelMode, [PANEL_GRAY, PANEL_INVERTED, PANEL_OFF], PANEL_GRAY);
   var shade = oneOf(settings.PanelShade, [SHADE_SOLID, SHADE_DARKER, SHADE_DARKEST], SHADE_DARKER);
-  var boot = oneOf(settings.BootText, [BOOT_OFF, BOOT_P_EBBLE, BOOT_G_PEBBLE], BOOT_P_EBBLE);
+  var boot = oneOf(settings.BootText, [BOOT_OFF, BOOT_P_EBBLE, BOOT_G_PEBBLE, BOOT_CUSTOM], BOOT_P_EBBLE);
+  var bootCustom = cleanBootText(settings.BootCustom);
   var badge1 = cleanBadge(settings.BadgeLine1, DEFAULT_BADGE[0]);
   var badge2 = cleanBadge(settings.BadgeLine2, DEFAULT_BADGE[1]);
   var ind = typeof settings.Indicators === 'number' ? settings.Indicators : DEFAULT_INDICATORS;
@@ -132,6 +141,9 @@ function pageHtml(settings) {
     '<h2>Wrist flick</h2>' +
     option('boot', boot, BOOT_P_EBBLE, 'P-EBBLE logo', 'Flick your wrist to show the watch\'s logo screen for 6 seconds.') +
     option('boot', boot, BOOT_G_PEBBLE, 'G-PEBBLE logo', 'The same, lettered G-PEBBLE.') +
+    option('boot', boot, BOOT_CUSTOM, 'Custom logo', 'Your own lettering, up to 8 letters, numbers, spaces or dashes:') +
+    '<input id="bootCustom" class="txt" maxlength="8" autocapitalize="characters" value="' + bootCustom + '"' +
+    ' oninput="document.querySelector(\'input[name=boot][value=\\\'' + BOOT_CUSTOM + '\\\']\').checked=true">' +
     option('boot', boot, BOOT_OFF, 'Off', 'Flicks do nothing.') +
     '<div class="opt"><span style="flex:1;min-width:0"><b>Badge text</b>' +
     '<small>The two lines in the badge under the logo, up to 6 letters or numbers each.</small>' +
@@ -163,7 +175,8 @@ function pageHtml(settings) {
     'location.href="pebblejs://close#"+encodeURIComponent(JSON.stringify({ScaleMode:pick("mode"),' +
     'ScalePercent:Number(document.getElementById("pct").value),Indicators:ind,' +
     'SecondsMode:pick("secs"),TzMode:pick("tz"),PanelMode:pick("panel"),PanelShade:pick("shade"),' +
-    'BootText:pick("boot"),BadgeLine1:document.getElementById("badge1").value,' +
+    'BootText:pick("boot"),BootCustom:document.getElementById("bootCustom").value,' +
+    'BadgeLine1:document.getElementById("badge1").value,' +
     'BadgeLine2:document.getElementById("badge2").value}));};' +
     '</script></body></html>';
 }
@@ -244,7 +257,8 @@ Pebble.addEventListener('webviewclosed', function (e) {
   msg[keys.TzMode] = oneOf(settings.TzMode, [TZ_DST, TZ_NAME, TZ_OFF], TZ_DST);
   msg[keys.PanelMode] = oneOf(settings.PanelMode, [PANEL_GRAY, PANEL_INVERTED, PANEL_OFF], PANEL_GRAY);
   msg[keys.PanelShade] = oneOf(settings.PanelShade, [SHADE_SOLID, SHADE_DARKER, SHADE_DARKEST], SHADE_DARKER);
-  msg[keys.BootText] = oneOf(settings.BootText, [BOOT_OFF, BOOT_P_EBBLE, BOOT_G_PEBBLE], BOOT_P_EBBLE);
+  msg[keys.BootText] = oneOf(settings.BootText, [BOOT_OFF, BOOT_P_EBBLE, BOOT_G_PEBBLE, BOOT_CUSTOM], BOOT_P_EBBLE);
+  msg[keys.BootCustom] = settings.BootCustom = cleanBootText(settings.BootCustom);
   msg[keys.BadgeLine1] = settings.BadgeLine1 = cleanBadge(settings.BadgeLine1, DEFAULT_BADGE[0]);
   msg[keys.BadgeLine2] = settings.BadgeLine2 = cleanBadge(settings.BadgeLine2, DEFAULT_BADGE[1]);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));

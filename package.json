@@ -34,7 +34,8 @@
       "PanelShade",
       "BootText",
       "BadgeLine1",
-      "BadgeLine2"
+      "BadgeLine2",
+      "BootCustom"
     ],
     "resources": {
       "media": [
