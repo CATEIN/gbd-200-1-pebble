@@ -15,7 +15,6 @@ var SHADE_SOLID = 0, SHADE_DARKER = 1, SHADE_DARKEST = 2;      // matches src/c/
 // Indicators, as a bitmask (matches src/c/main.c).
 var INDICATORS = [
   {bit: 1, label: 'SNZ', detail: 'Snooze'},
-  {bit: 2, label: 'Alarm signal', detail: 'The speaker icon, shown while you have a Pebble alarm set'},
   {bit: 4, label: 'Button tone off', detail: 'The crossed-out note'},
   {bit: 8, label: 'VIB', detail: 'Vibration'},
   {bit: 16, label: 'LT', detail: 'Auto light'},
@@ -26,6 +25,11 @@ var INDICATORS = [
   {bit: 1024, label: 'Button labels', detail: 'REV, UP and DOWN beside the buttons (and RUN\'s orange triangle by Select), when the display size leaves room', inverted: true}
 ];
 var DEFAULT_INDICATORS = 2 | 4 | 8;
+
+// The alarm icon (the speaker) is its own choice, stored in two Indicators
+// bits: 2 = shown, 2048 = even when no alarm is set (matches src/c/main.c).
+var ALARM_SHOWN = 2, ALARM_ALWAYS = 2048;
+var ALARM_AUTO = 'auto', ALARM_ON = 'always', ALARM_OFF = 'off';
 
 function loadSettings() {
   var s;
@@ -61,6 +65,7 @@ function pageHtml(settings) {
   var panel = oneOf(settings.PanelMode, [PANEL_GRAY, PANEL_INVERTED, PANEL_OFF], PANEL_GRAY);
   var shade = oneOf(settings.PanelShade, [SHADE_SOLID, SHADE_DARKER, SHADE_DARKEST], SHADE_DARKER);
   var ind = typeof settings.Indicators === 'number' ? settings.Indicators : DEFAULT_INDICATORS;
+  var alarm = !(ind & ALARM_SHOWN) ? ALARM_OFF : (ind & ALARM_ALWAYS) ? ALARM_ON : ALARM_AUTO;
   function option(group, current, value, title, detail) {
     return '<label class="opt"><input type="radio" name="' + group + '" value="' + value + '"' +
       (current === value ? ' checked' : '') + '><span><b>' + title + '</b><small>' + detail +
@@ -120,12 +125,18 @@ function pageHtml(settings) {
     option('tz', tz, TZ_DST, 'DST indicator', 'Like the real watch: DST while daylight saving time is on.') +
     option('tz', tz, TZ_NAME, 'Time zone', 'The zone\'s abbreviation, such as EST or CEST, in the same spot.') +
     option('tz', tz, TZ_OFF, 'Off', 'Nothing there.') +
+    '<h2>Alarm icon</h2>' +
+    option('alarm', alarm, ALARM_AUTO, 'When an alarm is set', 'The speaker icon shows while you have a Pebble alarm on.') +
+    option('alarm', alarm, ALARM_ON, 'Always', 'Shown even with no alarm set.') +
+    option('alarm', alarm, ALARM_OFF, 'Off', 'Never shown.') +
     '<h2>Indicators</h2>' + INDICATORS.map(check).join('') +
     '<button id="save">Save</button><script>' +
     'function pick(n){var e=document.querySelector("input[name="+n+"]:checked")||document.querySelector("input[name="+n+"]");return Number(e.value);}' +
     'document.getElementById("save").onclick=function(){' +
     'var ind=0;[].forEach.call(document.querySelectorAll(".ind"),function(c){' +
     'if(c.checked!==c.classList.contains("inv"))ind|=Number(c.value);});' +
+    'var al=document.querySelector("input[name=alarm]:checked").value;' +
+    'if(al!=="' + ALARM_OFF + '")ind|=' + ALARM_SHOWN + ';if(al==="' + ALARM_ON + '")ind|=' + ALARM_ALWAYS + ';' +
     'location.href="pebblejs://close#"+encodeURIComponent(JSON.stringify({ScaleMode:pick("mode"),' +
     'ScalePercent:Number(document.getElementById("pct").value),Indicators:ind,' +
     'SecondsMode:pick("secs"),TzMode:pick("tz"),PanelMode:pick("panel"),PanelShade:pick("shade")}));};' +

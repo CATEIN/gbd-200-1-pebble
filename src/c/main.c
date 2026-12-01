@@ -54,6 +54,7 @@ enum {
   IND_HIDE_LOW_BATTERY = 1 << 8,   // "!" when the battery runs low, like the watch
   IND_HIDE_BUBBLE = 1 << 9,        // notification bubble (the count isn't available)
   IND_HIDE_BUTTON_LABELS = 1 << 10,  // REV / UP / RUN / DOWN beside the buttons
+  IND_SIGNAL_ALWAYS = 1 << 11,  // with IND_SIGNAL: show the alarm icon even with no alarm set
 };
 
 #define LOW_BATTERY_PERCENT 20
@@ -408,7 +409,8 @@ static void canvas_update(Layer *layer, GContext *ctx) {
   if (s_indicators & IND_SNZ) draw_glyph(ctx, &ICON_SNZ, 44, 120);
   time_t next_alarm;
   (void)next_alarm;  // unused where the SDK stubs the alarm service out (diorite)
-  if ((s_indicators & IND_SIGNAL) && alarm_service_peek_next(&next_alarm)) {
+  if ((s_indicators & IND_SIGNAL) &&
+      ((s_indicators & IND_SIGNAL_ALWAYS) || alarm_service_peek_next(&next_alarm))) {
     draw_glyph(ctx, &ICON_SIGNAL, 65, 120);
   }
   if (s_indicators & IND_MUTE) draw_glyph(ctx, &ICON_MUTE, 88, 119);
