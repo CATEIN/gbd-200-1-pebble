@@ -11,6 +11,15 @@ var SECONDS_OFF = 0, SECONDS_ON = 1, SECONDS_TEMPERATURE = 2;  // matches src/c/
 var TZ_DST = 0, TZ_NAME = 1, TZ_OFF = 2;                       // matches src/c/main.c
 var PANEL_GRAY = 0, PANEL_INVERTED = 1, PANEL_OFF = 2;         // matches src/c/main.c
 var SHADE_SOLID = 0, SHADE_DARKER = 1, SHADE_DARKEST = 2;      // matches src/c/main.c
+var BOOT_OFF = 0, BOOT_P_EBBLE = 1, BOOT_G_PEBBLE = 2;         // matches src/c/main.c
+var BADGE_LINE_MAX = 6;
+var DEFAULT_BADGE = ['SHOCK', 'RESIST'];
+
+// Badge text: the characters the watch's badge font has.
+function cleanBadge(text, fallback) {
+  if (typeof text !== 'string') return fallback;
+  return text.toUpperCase().replace(/[^A-Z0-9+-]/g, '').slice(0, BADGE_LINE_MAX);
+}
 
 // Indicators, as a bitmask (matches src/c/main.c).
 var INDICATORS = [
@@ -64,6 +73,9 @@ function pageHtml(settings) {
   var tz = oneOf(settings.TzMode, [TZ_DST, TZ_NAME, TZ_OFF], TZ_DST);
   var panel = oneOf(settings.PanelMode, [PANEL_GRAY, PANEL_INVERTED, PANEL_OFF], PANEL_GRAY);
   var shade = oneOf(settings.PanelShade, [SHADE_SOLID, SHADE_DARKER, SHADE_DARKEST], SHADE_DARKER);
+  var boot = oneOf(settings.BootText, [BOOT_OFF, BOOT_P_EBBLE, BOOT_G_PEBBLE], BOOT_P_EBBLE);
+  var badge1 = cleanBadge(settings.BadgeLine1, DEFAULT_BADGE[0]);
+  var badge2 = cleanBadge(settings.BadgeLine2, DEFAULT_BADGE[1]);
   var ind = typeof settings.Indicators === 'number' ? settings.Indicators : DEFAULT_INDICATORS;
   var alarm = !(ind & ALARM_SHOWN) ? ALARM_OFF : (ind & ALARM_ALWAYS) ? ALARM_ON : ALARM_AUTO;
   function option(group, current, value, title, detail) {
@@ -89,6 +101,8 @@ function pageHtml(settings) {
     '.opt input[type=radio],.opt input[type=checkbox]{margin-top:4px;transform:scale(1.3)}' +
     '.opt input[type=range]{display:block;width:100%;margin:10px 0 0}' +
     '.opt small{display:block;color:#aaa;font-size:14px;margin-top:2px}' +
+    '.txt{display:block;width:100%;margin-top:10px;padding:10px;font:16px monospace;text-transform:uppercase;' +
+    'background:#111;color:#eee;border:1px solid #444;border-radius:8px}' +
     'button{width:100%;padding:14px;font-size:17px;border:0;border-radius:10px;' +
     'background:#ff6a00;color:#fff;margin-top:8px}' +
     '</style></head><body><h1>Display size</h1>' +
@@ -115,6 +129,15 @@ function pageHtml(settings) {
     option('shade', shade, SHADE_SOLID, 'Dark gray', 'Solid #555555, the darkest gray the screen has.') +
     option('shade', shade, SHADE_DARKER, 'Darker', 'Every other pixel gray, close to the real LCD.') +
     option('shade', shade, SHADE_DARKEST, 'Darkest', 'One pixel in four gray.') +
+    '<h2>Wrist flick</h2>' +
+    option('boot', boot, BOOT_P_EBBLE, 'P-EBBLE logo', 'Flick your wrist to show the watch\'s logo screen for 6 seconds.') +
+    option('boot', boot, BOOT_G_PEBBLE, 'G-PEBBLE logo', 'The same, lettered G-PEBBLE.') +
+    option('boot', boot, BOOT_OFF, 'Off', 'Flicks do nothing.') +
+    '<div class="opt"><span style="flex:1;min-width:0"><b>Badge text</b>' +
+    '<small>The two lines in the badge under the logo, up to 6 letters or numbers each.</small>' +
+    '<input id="badge1" class="txt" maxlength="6" autocapitalize="characters" value="' + badge1 + '">' +
+    '<input id="badge2" class="txt" maxlength="6" autocapitalize="characters" value="' + badge2 + '">' +
+    '</span></div>' +
     '<h2>Seconds</h2>' +
     option('secs', secs, SECONDS_OFF, 'Off', 'Saves battery: the watch only wakes once a minute.') +
     option('secs', secs, SECONDS_ON, 'Seconds', 'Like the real watch.') +
@@ -139,7 +162,9 @@ function pageHtml(settings) {
     'if(al!=="' + ALARM_OFF + '")ind|=' + ALARM_SHOWN + ';if(al==="' + ALARM_ON + '")ind|=' + ALARM_ALWAYS + ';' +
     'location.href="pebblejs://close#"+encodeURIComponent(JSON.stringify({ScaleMode:pick("mode"),' +
     'ScalePercent:Number(document.getElementById("pct").value),Indicators:ind,' +
-    'SecondsMode:pick("secs"),TzMode:pick("tz"),PanelMode:pick("panel"),PanelShade:pick("shade")}));};' +
+    'SecondsMode:pick("secs"),TzMode:pick("tz"),PanelMode:pick("panel"),PanelShade:pick("shade"),' +
+    'BootText:pick("boot"),BadgeLine1:document.getElementById("badge1").value,' +
+    'BadgeLine2:document.getElementById("badge2").value}));};' +
     '</script></body></html>';
 }
 
@@ -211,7 +236,6 @@ Pebble.addEventListener('webviewclosed', function (e) {
     console.log('GBD-200: settings page sent something unreadable.');
     return;
   }
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
   var msg = {};
   msg[keys.ScaleMode] = oneOf(settings.ScaleMode, [FILL, ORIGINAL, REAL, CUSTOM], FILL);
   if (typeof settings.ScalePercent === 'number') msg[keys.ScalePercent] = settings.ScalePercent;
@@ -220,6 +244,10 @@ Pebble.addEventListener('webviewclosed', function (e) {
   msg[keys.TzMode] = oneOf(settings.TzMode, [TZ_DST, TZ_NAME, TZ_OFF], TZ_DST);
   msg[keys.PanelMode] = oneOf(settings.PanelMode, [PANEL_GRAY, PANEL_INVERTED, PANEL_OFF], PANEL_GRAY);
   msg[keys.PanelShade] = oneOf(settings.PanelShade, [SHADE_SOLID, SHADE_DARKER, SHADE_DARKEST], SHADE_DARKER);
+  msg[keys.BootText] = oneOf(settings.BootText, [BOOT_OFF, BOOT_P_EBBLE, BOOT_G_PEBBLE], BOOT_P_EBBLE);
+  msg[keys.BadgeLine1] = settings.BadgeLine1 = cleanBadge(settings.BadgeLine1, DEFAULT_BADGE[0]);
+  msg[keys.BadgeLine2] = settings.BadgeLine2 = cleanBadge(settings.BadgeLine2, DEFAULT_BADGE[1]);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
   send(msg, 'settings');
   updateWeatherSubscription(settings);
 });

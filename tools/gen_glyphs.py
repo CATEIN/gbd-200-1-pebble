@@ -1262,6 +1262,130 @@ def rounded_outline(corners, radius, steps):
     return out
 
 
+# ---- Boot logo (shown on a wrist flick) -------------------------------------
+# The watch's logo screen, measured in dots from photos: a ring broken by a
+# triangle at the top, the lettering across the middle and a badge at the
+# bottom. Two frames alternate, each drawing some parts solid and the others
+# hatched (every other dot lit). Positions are LCD dots like the rest of the
+# face; the logo is symmetric about the panel's center, x = 87.5.
+
+BOOT_CX, BOOT_CY = 87.5, 60.5           # ring center, and the lettering's
+RING_OUTER, RING_INNER = 54, 47
+RING_TOP_GAP = 17      # degrees each side of the top left open for the triangle
+RING_SIDE_GAP = 12     # rows each side of the center left open for the lettering
+RING_BOTTOM_GAP = 46   # degrees each side of the bottom left open for the badge
+TRIANGLE_TOP, TRIANGLE_HEIGHT, TRIANGLE_HALF_WIDTH = 8, 20, 10.5
+BADGE = [(60.5, 77), (114.5, 77), (119.5, 82), (119.5, 103), (87.5, 122),
+         (55.5, 103), (55.5, 82)]       # outer edge, clockwise
+BADGE_EDGE = 2.2       # outline thickness
+BADGE_FILL_TOP = 104   # the fill under the text starts on this row
+BOOT_TEXT_Y = 53       # lettering: 15 rows
+BADGE_TEXT_Y = (82, 91)  # badge lines: 7 rows each
+
+
+def _edge_distance(px, py, poly):
+    """Distance from a point inside a convex polygon to its nearest edge."""
+    import math
+    best = float('inf')
+    for i in range(len(poly)):
+        (x0, y0), (x1, y1) = poly[i], poly[(i + 1) % len(poly)]
+        ex, ey = x1 - x0, y1 - y0
+        t = max(0.0, min(1.0, ((px - x0) * ex + (py - y0) * ey) / (ex * ex + ey * ey)))
+        best = min(best, math.hypot(px - (x0 + t * ex), py - (y0 + t * ey)))
+    return best
+
+
+def _inside(px, py, poly):
+    sign = None
+    for i in range(len(poly)):
+        (x0, y0), (x1, y1) = poly[i], poly[(i + 1) % len(poly)]
+        cross = (x1 - x0) * (py - y0) - (y1 - y0) * (px - x0)
+        if cross != 0:
+            if sign is None:
+                sign = cross > 0
+            elif (cross > 0) != sign:
+                return False
+    return True
+
+
+def boot_masks():
+    """The logo's fixed parts as sets of (x, y) dots."""
+    import math
+    ring, triangle, outline, fill = set(), set(), set(), set()
+    for y in range(0, 132):
+        for x in range(0, 176):
+            px, py = x + 0.5, y + 0.5
+            dx, dy = px - BOOT_CX, py - BOOT_CY
+            r = math.hypot(dx, dy)
+            if RING_INNER <= r < RING_OUTER:
+                angle = abs(math.degrees(math.atan2(dx, -dy)))  # 0 = top, 180 = bottom
+                if angle > RING_TOP_GAP and abs(dy) >= RING_SIDE_GAP and angle < 180 - RING_BOTTOM_GAP:
+                    ring.add((x, y))
+            depth = TRIANGLE_TOP + TRIANGLE_HEIGHT - py
+            if 0 < depth <= TRIANGLE_HEIGHT and abs(dx) < TRIANGLE_HALF_WIDTH * depth / TRIANGLE_HEIGHT:
+                triangle.add((x, y))
+            if _inside(px, py, BADGE):
+                d = _edge_distance(px, py, BADGE)
+                if d < BADGE_EDGE:
+                    outline.add((x, y))
+                elif d >= BADGE_EDGE + 1 and py >= BADGE_FILL_TOP:
+                    fill.add((x, y))
+    return {'RING': ring, 'TRIANGLE': triangle, 'BADGE_OUTLINE': outline, 'BADGE_FILL': fill}
+
+
+def boot_letters(w):
+    """The logo lettering, w dots wide and 15 tall: 5-dot uprights, 3-row bars,
+    rounded outer corners - the letters P-EBBLE and G-PEBBLE need."""
+    H, V = 15, 5
+    R = [3, 1]
+    L, Rt = (0, V - 1), (w - V, w - 1)
+    d = {}
+    b = Bitmap(w, H)
+    b.fill(0, w - 1, 0, 2); b.fill(*Rt, 3, 3); b.fill(*L, 3, 11)
+    b.fill(w // 2, w - 1, 6, 8); b.fill(*Rt, 9, 11); b.fill(0, w - 1, 12, H - 1)
+    for c in ('tl', 'tr', 'bl', 'br'): b.round(c, R)
+    d['G'] = b
+    b = Bitmap(w, H)
+    b.fill(*L, 0, H - 1); b.fill(0, w - 1, 0, 2); b.fill(*Rt, 3, 5); b.fill(0, w - 1, 6, 8)
+    b.round('tr', R)
+    for i, n in enumerate(R):  # round the bowl's lower corner
+        b.clear(w - n, w - 1, 8 - i, 8 - i)
+    d['P'] = b
+    b = Bitmap(w, H)
+    b.fill(0, w - 1, 0, 2); b.fill(*L, 3, 11); b.fill(0, w - 4, 6, 8); b.fill(0, w - 1, 12, H - 1)
+    d['E'] = b
+    b = Bitmap(w, H)
+    b.fill(*L, 0, H - 1); b.fill(0, w - 1, 0, 2); b.fill(*Rt, 3, 5); b.fill(0, w - 1, 6, 8)
+    b.fill(*Rt, 9, 11); b.fill(0, w - 1, 12, H - 1)
+    b.round('tr', R); b.round('br', R)
+    b.pinch('r', 6, [1, 2, 1])
+    d['B'] = b
+    b = Bitmap(w, H)
+    b.fill(*L, 0, H - 1); b.fill(0, w - 1, 12, H - 1)
+    d['L'] = b
+    hy = Bitmap(max(8, w * 3 // 5), H)
+    hy.fill(0, hy.w - 1, 6, 8)
+    d['-'] = hy
+    return d
+
+
+def badge_font():
+    """The badge's 7-row lettering: the DST font widened from 6 to 8 dots by
+    repeating its two middle columns, which keeps the 2-dot strokes."""
+    out = {}
+    for k, art in TZ_FONT_ART.items():
+        g = from_art(art)
+        if g.w != 6:
+            out[k] = g
+            continue
+        b = Bitmap(8, g.h)
+        for y in range(g.h):
+            src = g.px[y]
+            b.px[y] = src[:3] + [src[2]] + [src[3]] + src[3:]
+        out[k] = b
+    return out
+
+
 def emit(path):
     groups = []  # (c array name, [(label, Bitmap)])
     big, sec, date = big_digits(), sec_digits(), date_digits()
@@ -1273,6 +1397,8 @@ def emit(path):
     icons = {k: from_art(v) for k, v in ICON_ART.items()}
     logo = {k: from_art(v) for k, v in LOGO_ART.items()}
     tz = {k: from_art(v) for k, v in TZ_FONT_ART.items()}
+    boot19, boot16 = boot_letters(19), boot_letters(16)
+    badge = badge_font()
     labels = {k: label_bitmap(*v) for k, v in LABELS.items()}
     sec_minus, degree = from_art(SEC_MINUS), from_art(DEGREE)
     wr = {k: from_art(v) for k, v in WR_ART.items()}
@@ -1297,6 +1423,9 @@ def emit(path):
     for w in sorted({b.w for b in tz.values()}):
         family('TZ_W%d' % w, [b for b in tz.values() if b.w == w])
     family('DEGREE', [degree])
+    for prefix, font in (('BOOT19', boot19), ('BOOT16', boot16), ('BADGE', badge)):
+        for w in sorted({b.w for b in font.values()}):
+            family('%s_W%d' % (prefix, w), [b for b in font.values() if b.w == w])
     # Button labels are drawn 1:1 in screen pixels; they still need a family
     # entry because every glyph carries one.
     for k, b in labels.items():
@@ -1382,6 +1511,41 @@ def emit(path):
     out.append('  }')
     out.append('}')
     out.append('')
+    def cname(k):
+        return {'+': 'PLUS', '-': 'MINUS'}.get(k, k)
+
+    for prefix, font in (('BOOT19', boot19), ('BOOT16', boot16), ('BADGE', badge)):
+        for k, b in font.items():
+            out.append('static const Glyph %s_%s = %s;' % (prefix, cname(k), glyph('%s_%s' % (prefix, cname(k)), b)))
+        out.append('static const Glyph *%s_glyph(char c) {' % prefix.lower())
+        out.append('  switch (c) {')
+        for k in font:
+            out.append("    case '%s': return &%s_%s;" % (k, prefix, cname(k)))
+        out.append('    default: return NULL;')
+        out.append('  }')
+        out.append('}')
+        out.append('')
+
+    # The logo's fixed parts as runs of dots: {row, first column, end column}.
+    out.append('typedef struct { uint8_t y, x0, x1; } DotRun;')
+    for name, dots in boot_masks().items():
+        runs = []
+        for y in sorted({y for _, y in dots}):
+            xs = sorted(x for x, yy in dots if yy == y)
+            start = prev = xs[0]
+            for x in xs[1:] + [None]:
+                if x is None or x != prev + 1:
+                    runs.append((y, start, prev + 1))
+                    if x is not None:
+                        start = x
+                prev = x if x is not None else prev
+        out.append('static const DotRun BOOT_%s[] = {%s};' % (name, ', '.join('{%d, %d, %d}' % r for r in runs)))
+    out.append('#define BOOT_TEXT_Y %d' % BOOT_TEXT_Y)
+    out.append('#define BADGE_TEXT_Y1 %d' % BADGE_TEXT_Y[0])
+    out.append('#define BADGE_TEXT_Y2 %d' % BADGE_TEXT_Y[1])
+    out.append('#define BOOT_CENTER_X2 %d  // twice the logo\'s center x, in dots' % round(BOOT_CX * 2))
+    out.append('')
+
     outline = rounded_outline(PANEL_CORNERS, PANEL_RADIUS, ARC_STEPS)
     out.append('// The LCD panel octagon with rounded corners, in 1/16 dots.')
     out.append('static const int16_t PANEL_OUTLINE[][2] = {%s};' % ', '.join(

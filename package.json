@@ -31,7 +31,10 @@
       "TzMode",
       "Temperature",
       "PanelMode",
-      "PanelShade"
+      "PanelShade",
+      "BootText",
+      "BadgeLine1",
+      "BadgeLine2"
     ],
     "resources": {
       "media": [

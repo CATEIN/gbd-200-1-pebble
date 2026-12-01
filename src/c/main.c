@@ -19,6 +19,9 @@
 #define PERSIST_TZ_MODE 8
 #define PERSIST_PANEL_MODE 9
 #define PERSIST_PANEL_SHADE 10
+#define PERSIST_BOOT_TEXT 11
+#define PERSIST_BADGE_LINE1 12
+#define PERSIST_BADGE_LINE2 13
 
 enum { SCALE_FILL = 0, SCALE_ORIGINAL = 1, SCALE_REAL = 2, SCALE_CUSTOM = 3 };
 
@@ -31,6 +34,12 @@ enum { TZ_DST = 0, TZ_NAME = 1, TZ_OFF = 2 };
 // The LCD panel's octagon behind the display (matches src/pkjs/index.js).
 enum { PANEL_GRAY = 0, PANEL_INVERTED = 1, PANEL_OFF = 2 };
 enum { SHADE_SOLID = 0, SHADE_DARKER = 1, SHADE_DARKEST = 2 };
+
+// The logo shown on a wrist flick, like the watch's (matches src/pkjs/index.js).
+enum { BOOT_OFF = 0, BOOT_P_EBBLE = 1, BOOT_G_PEBBLE = 2 };
+#define BOOT_FRAMES 6        // two frames, alternated three times
+#define BOOT_FRAME_MS 1000
+#define BADGE_LINE_MAX 6
 
 // The phone sends the temperature as the weather plugin reports it; a reading
 // older than this is shown as "--".
@@ -89,6 +98,10 @@ static int s_seconds_mode = SECONDS_OFF;
 static int s_tz_mode = TZ_DST;
 static int s_panel_mode = PANEL_GRAY;
 static int s_panel_shade = SHADE_DARKER;
+static int s_boot_text = BOOT_P_EBBLE;
+static char s_badge_line[2][BADGE_LINE_MAX + 1] = {"SHOCK", "RESIST"};
+static int s_boot_frame = -1;  // the logo frame showing, or -1 for the face
+static AppTimer *s_boot_timer;
 static bool s_have_temperature;
 static int s_temperature;
 static time_t s_temperature_time;
@@ -168,7 +181,21 @@ static void fill_dots(GContext *ctx, int x, int y, int w, int h) {
   graphics_fill_rect(ctx, GRect(x0, y0, scale(w), scale(h)), 0, GCornerNone);
 }
 
-static void draw_glyph(GContext *ctx, const Glyph *g, int x, int y) {
+// Fills a rectangle of screen pixels, or only every other pixel of it
+// (checkerboard) when hatched - how the watch's LCD shows dimmed parts.
+static void fill_px(GContext *ctx, int x0, int y0, int x1, int y1, bool hatched) {
+  if (!hatched) {
+    graphics_fill_rect(ctx, GRect(x0, y0, x1 - x0, y1 - y0), 0, GCornerNone);
+    return;
+  }
+  for (int y = y0; y < y1; y++) {
+    for (int x = x0 + ((x0 + y) & 1); x < x1; x += 2) {
+      graphics_fill_rect(ctx, GRect(x, y, 1, 1), 0, GCornerNone);
+    }
+  }
+}
+
+static void draw_glyph_hatched(GContext *ctx, const Glyph *g, int x, int y, bool hatched) {
   if (!g) return;
   int gx = px_x(x), gy = px_y(y);
   const int16_t *xm = s_xmap[g->fam], *ym = s_ymap[g->fam];
@@ -180,10 +207,13 @@ static void draw_glyph(GContext *ctx, const Glyph *g, int x, int y) {
       if (!(bits & (1u << (g->w - 1 - c)))) { c++; continue; }
       int start = c;
       while (c < g->w && (bits & (1u << (g->w - 1 - c)))) c++;
-      int x0 = gx + xm[start], x1 = gx + xm[c];
-      graphics_fill_rect(ctx, GRect(x0, y0, x1 - x0, y1 - y0), 0, GCornerNone);
+      fill_px(ctx, gx + xm[start], y0, gx + xm[c], y1, hatched);
     }
   }
+}
+
+static void draw_glyph(GContext *ctx, const Glyph *g, int x, int y) {
+  draw_glyph_hatched(ctx, g, x, y, false);
 }
 
 // Draws glyphs left to right with `gap` dots between them, centered on cx.
@@ -342,11 +372,81 @@ static void draw_background(GContext *ctx, GRect bounds) {
   graphics_release_frame_buffer(ctx, fb);
 }
 
+// ---- Logo ------------------------------------------------------------------
+
+static void draw_runs(GContext *ctx, const DotRun *runs, int n, bool hatched) {
+  for (int i = 0; i < n; i++) {
+    fill_px(ctx, px_x(runs[i].x0), px_y(runs[i].y), px_x(runs[i].x1), px_y(runs[i].y + 1), hatched);
+  }
+}
+
+// Draws a line of text centered on the logo, gap dots between glyphs.
+static void draw_boot_text(GContext *ctx, const char *text, const Glyph *(*font)(char), int y,
+                           int gap, bool hatched) {
+  int w = 0, n = 0;
+  for (const char *c = text; *c; c++) {
+    const Glyph *g = font(*c);
+    if (g) { w += g->w + (n++ ? gap : 0); }
+  }
+  int x = (BOOT_CENTER_X2 - w) / 2;
+  for (const char *c = text; *c; c++) {
+    const Glyph *g = font(*c);
+    if (!g) continue;
+    draw_glyph_hatched(ctx, g, x, y, hatched);
+    x += g->w + gap;
+  }
+}
+
+// The watch's logo screen: frame 0 draws the triangle and lettering solid
+// with the ring and the badge's fill hatched; frame 1 the other way round.
+// The badge's outline and text are always solid.
+static void draw_boot_logo(GContext *ctx, int frame) {
+  bool a = frame == 0;
+  draw_runs(ctx, BOOT_RING, ARRAY_LENGTH(BOOT_RING), a);
+  draw_runs(ctx, BOOT_TRIANGLE, ARRAY_LENGTH(BOOT_TRIANGLE), !a);
+  draw_runs(ctx, BOOT_BADGE_FILL, ARRAY_LENGTH(BOOT_BADGE_FILL), a);
+  draw_runs(ctx, BOOT_BADGE_OUTLINE, ARRAY_LENGTH(BOOT_BADGE_OUTLINE), false);
+  // P-EBBLE fills the width with 19-dot letters, like the watch's lettering;
+  // G-PEBBLE has a letter more, so it uses 16-dot ones to fit 144 pixels.
+  if (s_boot_text == BOOT_G_PEBBLE) draw_boot_text(ctx, "G-PEBBLE", boot16_glyph, BOOT_TEXT_Y, 2, !a);
+  else draw_boot_text(ctx, "P-EBBLE", boot19_glyph, BOOT_TEXT_Y, 3, !a);
+  for (int i = 0; i < 2; i++) {
+    int gap = strlen(s_badge_line[i]) < BADGE_LINE_MAX ? 2 : 1;
+    draw_boot_text(ctx, s_badge_line[i], badge_glyph, i ? BADGE_TEXT_Y2 : BADGE_TEXT_Y1, gap, false);
+  }
+}
+
+static void boot_step(void *context) {
+  s_boot_frame++;
+  if (s_boot_frame >= BOOT_FRAMES) {
+    s_boot_frame = -1;
+    s_boot_timer = NULL;
+  } else {
+    s_boot_timer = app_timer_register(BOOT_FRAME_MS, boot_step, NULL);
+  }
+  layer_mark_dirty(s_canvas);
+}
+
+static void tap_handler(AccelAxisType axis, int32_t direction) {
+  if (s_boot_text == BOOT_OFF || s_boot_frame >= 0) return;
+  s_boot_frame = 0;
+  s_boot_timer = app_timer_register(BOOT_FRAME_MS, boot_step, NULL);
+  layer_mark_dirty(s_canvas);
+}
+
 static void canvas_update(Layer *layer, GContext *ctx) {
   GRect bounds = layer_get_bounds(layer);
   update_mapping(bounds);
   draw_background(ctx, bounds);
   graphics_context_set_fill_color(ctx, GColorWhite);
+
+  if (s_boot_frame >= 0) {
+    // The case printing stays; only the LCD changes.
+    draw_boot_logo(ctx, s_boot_frame % 2);
+    if (!(s_indicators & IND_HIDE_CASE_TEXT)) draw_case_text(ctx, bounds);
+    if (!(s_indicators & IND_HIDE_BUTTON_LABELS)) draw_button_labels(ctx, bounds);
+    return;
+  }
 
   time_t now = time(NULL);
   struct tm *t = localtime(&now);
@@ -475,6 +575,22 @@ static void inbox_received(DictionaryIterator *iter, void *context) {
     s_panel_mode = mode >= PANEL_GRAY && mode <= PANEL_OFF ? mode : PANEL_GRAY;
     persist_write_int(PERSIST_PANEL_MODE, s_panel_mode);
   }
+  t = dict_find(iter, MESSAGE_KEY_BootText);
+  if (t) {
+    int mode = t->value->int32;
+    s_boot_text = mode >= BOOT_OFF && mode <= BOOT_G_PEBBLE ? mode : BOOT_P_EBBLE;
+    persist_write_int(PERSIST_BOOT_TEXT, s_boot_text);
+  }
+  const uint32_t BADGE_KEYS[2] = {MESSAGE_KEY_BadgeLine1, MESSAGE_KEY_BadgeLine2};
+  static const uint32_t BADGE_PERSIST[2] = {PERSIST_BADGE_LINE1, PERSIST_BADGE_LINE2};
+  for (int i = 0; i < 2; i++) {
+    t = dict_find(iter, BADGE_KEYS[i]);
+    if (t && t->type == TUPLE_CSTRING) {
+      strncpy(s_badge_line[i], t->value->cstring, BADGE_LINE_MAX);
+      s_badge_line[i][BADGE_LINE_MAX] = '\0';
+      persist_write_string(BADGE_PERSIST[i], s_badge_line[i]);
+    }
+  }
   t = dict_find(iter, MESSAGE_KEY_PanelShade);
   if (t) {
     int shade = t->value->int32;
@@ -521,6 +637,9 @@ static void init(void) {
   if (persist_exists(PERSIST_TZ_MODE)) s_tz_mode = persist_read_int(PERSIST_TZ_MODE);
   if (persist_exists(PERSIST_PANEL_MODE)) s_panel_mode = persist_read_int(PERSIST_PANEL_MODE);
   if (persist_exists(PERSIST_PANEL_SHADE)) s_panel_shade = persist_read_int(PERSIST_PANEL_SHADE);
+  if (persist_exists(PERSIST_BOOT_TEXT)) s_boot_text = persist_read_int(PERSIST_BOOT_TEXT);
+  if (persist_exists(PERSIST_BADGE_LINE1)) persist_read_string(PERSIST_BADGE_LINE1, s_badge_line[0], sizeof(s_badge_line[0]));
+  if (persist_exists(PERSIST_BADGE_LINE2)) persist_read_string(PERSIST_BADGE_LINE2, s_badge_line[1], sizeof(s_badge_line[1]));
   if (persist_exists(PERSIST_TEMPERATURE) && persist_exists(PERSIST_TEMPERATURE_TIME)) {
     s_temperature = persist_read_int(PERSIST_TEMPERATURE);
     s_temperature_time = persist_read_int(PERSIST_TEMPERATURE_TIME);
@@ -540,14 +659,17 @@ static void init(void) {
   subscribe_ticks();
   battery_handler(battery_state_service_peek());
   battery_state_service_subscribe(battery_handler);
+  accel_tap_service_subscribe(tap_handler);
 
   app_message_register_inbox_received(inbox_received);
-  app_message_open(64, 64);
+  app_message_open(128, 64);
 }
 
 static void deinit(void) {
   tick_timer_service_unsubscribe();
   battery_state_service_unsubscribe();
+  accel_tap_service_unsubscribe();
+  if (s_boot_timer) app_timer_cancel(s_boot_timer);
   connection_service_unsubscribe();
   window_destroy(s_window);
 }
