@@ -93,17 +93,18 @@ enum {
 
 static Window *s_window;
 static Layer *s_canvas;
-static int s_scale_mode = SCALE_FILL;
+static int s_scale_mode = SCALE_REAL;
 static int s_scale_percent = REAL_SIZE_PERCENT;  // used by SCALE_CUSTOM
 static int s_indicators = IND_DEFAULT;
 static bool s_bt_connected;
 static bool s_battery_low;
-// Defaults differ on the Pebble 2 / 2 Duo: no panel (its gray is a dot
-// pattern there) and the temperature in place of the seconds.
-static int s_seconds_mode = NARROW_SCREEN ? SECONDS_TEMPERATURE : SECONDS_OFF;
+// Defaults: real size, the temperature in place of the seconds, and the
+// octagon panel in its darkest shade - except on the Pebble 2 / 2 Duo, whose
+// panel gray is a dot pattern, so it starts off there.
+static int s_seconds_mode = SECONDS_TEMPERATURE;
 static int s_tz_mode = TZ_DST;
 static int s_panel_mode = NARROW_SCREEN ? PANEL_OFF : PANEL_GRAY;
-static int s_panel_shade = SHADE_DARKER;
+static int s_panel_shade = SHADE_DARKEST;
 static int s_boot_text = BOOT_P_EBBLE;
 static char s_badge_line[2][BADGE_LINE_MAX + 1] = {"SHOCK", "RESIST"};
 static char s_boot_custom[BOOT_CUSTOM_MAX + 1] = "P-EBBLE";

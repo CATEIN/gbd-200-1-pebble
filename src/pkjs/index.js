@@ -66,10 +66,11 @@ function oneOf(value, allowed, fallback) {
   return allowed.indexOf(value) >= 0 ? value : fallback;
 }
 
-// Defaults differ on the Pebble 2 / 2 Duo (matches src/c/main.c): no panel,
-// and the temperature in place of the seconds.
+// Defaults (match src/c/main.c): real size, the temperature in place of the
+// seconds, and the octagon panel in its darkest shade - off on the
+// Pebble 2 / 2 Duo, whose panel gray is a dot pattern.
 function defaultSecondsMode() {
-  return narrowScreen() ? SECONDS_TEMPERATURE : SECONDS_OFF;
+  return SECONDS_TEMPERATURE;
 }
 
 function defaultPanelMode() {
@@ -87,12 +88,12 @@ function narrowScreen() {
 }
 
 function pageHtml(settings) {
-  var mode = oneOf(settings.ScaleMode, [FILL, ORIGINAL, REAL, CUSTOM], FILL);
+  var mode = oneOf(settings.ScaleMode, [FILL, ORIGINAL, REAL, CUSTOM], REAL);
   var pct = typeof settings.ScalePercent === 'number' ? settings.ScalePercent : REAL_PERCENT;
   var secs = oneOf(settings.SecondsMode, [SECONDS_OFF, SECONDS_ON, SECONDS_TEMPERATURE], defaultSecondsMode());
   var tz = oneOf(settings.TzMode, [TZ_DST, TZ_NAME, TZ_OFF], TZ_DST);
   var panel = oneOf(settings.PanelMode, [PANEL_GRAY, PANEL_INVERTED, PANEL_OFF], defaultPanelMode());
-  var shade = oneOf(settings.PanelShade, [SHADE_SOLID, SHADE_DARKER, SHADE_DARKEST], SHADE_DARKER);
+  var shade = oneOf(settings.PanelShade, [SHADE_SOLID, SHADE_DARKER, SHADE_DARKEST], SHADE_DARKEST);
   var boot = oneOf(settings.BootText, [BOOT_OFF, BOOT_P_EBBLE, BOOT_G_PEBBLE, BOOT_CUSTOM], BOOT_P_EBBLE);
   var bootCustom = cleanBootText(settings.BootCustom);
   var badge1 = cleanBadge(settings.BadgeLine1, DEFAULT_BADGE[0]);
@@ -262,13 +263,13 @@ Pebble.addEventListener('webviewclosed', function (e) {
     return;
   }
   var msg = {};
-  msg[keys.ScaleMode] = oneOf(settings.ScaleMode, [FILL, ORIGINAL, REAL, CUSTOM], FILL);
+  msg[keys.ScaleMode] = oneOf(settings.ScaleMode, [FILL, ORIGINAL, REAL, CUSTOM], REAL);
   if (typeof settings.ScalePercent === 'number') msg[keys.ScalePercent] = settings.ScalePercent;
   if (typeof settings.Indicators === 'number') msg[keys.Indicators] = settings.Indicators;
   msg[keys.SecondsMode] = oneOf(settings.SecondsMode, [SECONDS_OFF, SECONDS_ON, SECONDS_TEMPERATURE], defaultSecondsMode());
   msg[keys.TzMode] = oneOf(settings.TzMode, [TZ_DST, TZ_NAME, TZ_OFF], TZ_DST);
   msg[keys.PanelMode] = oneOf(settings.PanelMode, [PANEL_GRAY, PANEL_INVERTED, PANEL_OFF], defaultPanelMode());
-  msg[keys.PanelShade] = oneOf(settings.PanelShade, [SHADE_SOLID, SHADE_DARKER, SHADE_DARKEST], SHADE_DARKER);
+  msg[keys.PanelShade] = oneOf(settings.PanelShade, [SHADE_SOLID, SHADE_DARKER, SHADE_DARKEST], SHADE_DARKEST);
   msg[keys.BootText] = oneOf(settings.BootText, [BOOT_OFF, BOOT_P_EBBLE, BOOT_G_PEBBLE, BOOT_CUSTOM], BOOT_P_EBBLE);
   msg[keys.BootCustom] = settings.BootCustom = cleanBootText(settings.BootCustom);
   msg[keys.BadgeLine1] = settings.BadgeLine1 = cleanBadge(settings.BadgeLine1, DEFAULT_BADGE[0]);
