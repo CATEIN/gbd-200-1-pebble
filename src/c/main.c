@@ -42,7 +42,8 @@ enum { BOOT_OFF = 0, BOOT_P_EBBLE = 1, BOOT_G_PEBBLE = 2, BOOT_CUSTOM = 3 };
 #define BOOT_FRAME_MS 1000
 #define BADGE_LINE_MAX 6
 #define BOOT_CUSTOM_MAX 8
-#define BOOT_TEXT_MAX_W 144  // the lettering must fit the 144-pixel screens
+// The widest the lettering may be: inside the panel, or the 144-pixel screen.
+#define BOOT_TEXT_MAX_W (NARROW_SCREEN ? 144 : 160)
 
 // The phone sends the temperature as the weather plugin reports it; a reading
 // older than this is shown as "--".
@@ -97,9 +98,11 @@ static int s_scale_percent = REAL_SIZE_PERCENT;  // used by SCALE_CUSTOM
 static int s_indicators = IND_DEFAULT;
 static bool s_bt_connected;
 static bool s_battery_low;
-static int s_seconds_mode = SECONDS_OFF;
+// Defaults differ on the Pebble 2 / 2 Duo: no panel (its gray is a dot
+// pattern there) and the temperature in place of the seconds.
+static int s_seconds_mode = NARROW_SCREEN ? SECONDS_TEMPERATURE : SECONDS_OFF;
 static int s_tz_mode = TZ_DST;
-static int s_panel_mode = PANEL_GRAY;
+static int s_panel_mode = NARROW_SCREEN ? PANEL_OFF : PANEL_GRAY;
 static int s_panel_shade = SHADE_DARKER;
 static int s_boot_text = BOOT_P_EBBLE;
 static char s_badge_line[2][BADGE_LINE_MAX + 1] = {"SHOCK", "RESIST"};
@@ -419,15 +422,19 @@ static void draw_boot_logo(GContext *ctx, int frame) {
   draw_runs(ctx, BOOT_TRIANGLE, ARRAY_LENGTH(BOOT_TRIANGLE), !a);
   draw_runs(ctx, BOOT_BADGE_FILL, ARRAY_LENGTH(BOOT_BADGE_FILL), a);
   draw_runs(ctx, BOOT_BADGE_OUTLINE, ARRAY_LENGTH(BOOT_BADGE_OUTLINE), false);
-  // 19-dot letters like the watch's lettering when the text fits in 144
-  // dots (P-EBBLE does, exactly); narrower 16-dot ones otherwise (G-PEBBLE).
+  // The real lettering's 21-dot letters when the text fits (P-EBBLE is 156
+  // dots, like "G-SHOCK"), else narrowed 19- or 17-dot ones.
+  static const struct { const Glyph *(*font)(char); int gap; } SIZES[] = {
+    {boot21_glyph, 3}, {boot19_glyph, 3}, {boot17_glyph, 2},
+  };
   const char *text = s_boot_text == BOOT_G_PEBBLE ? "G-PEBBLE" :
                      s_boot_text == BOOT_CUSTOM ? s_boot_custom : "P-EBBLE";
-  if (boot_text_width(text, boot19_glyph, 3) <= BOOT_TEXT_MAX_W) {
-    draw_boot_text(ctx, text, boot19_glyph, BOOT_TEXT_Y, 3, !a);
-  } else {
-    draw_boot_text(ctx, text, boot16_glyph, BOOT_TEXT_Y, 2, !a);
+  unsigned size = 0;
+  while (size + 1 < ARRAY_LENGTH(SIZES) &&
+         boot_text_width(text, SIZES[size].font, SIZES[size].gap) > BOOT_TEXT_MAX_W) {
+    size++;
   }
+  draw_boot_text(ctx, text, SIZES[size].font, BOOT_TEXT_Y, SIZES[size].gap, !a);
   for (int i = 0; i < 2; i++) {
     int gap = strlen(s_badge_line[i]) < BADGE_LINE_MAX ? 2 : 1;
     draw_boot_text(ctx, s_badge_line[i], badge_glyph, i ? BADGE_TEXT_Y2 : BADGE_TEXT_Y1, gap, false);

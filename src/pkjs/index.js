@@ -56,12 +56,24 @@ function loadSettings() {
     s = {};
   }
   // Settings saved before the seconds could show the temperature.
-  if (typeof s.SecondsMode !== 'number') s.SecondsMode = s.ShowSeconds === true ? SECONDS_ON : SECONDS_OFF;
+  if (typeof s.SecondsMode !== 'number') {
+    s.SecondsMode = s.ShowSeconds === true ? SECONDS_ON : defaultSecondsMode();
+  }
   return s;
 }
 
 function oneOf(value, allowed, fallback) {
   return allowed.indexOf(value) >= 0 ? value : fallback;
+}
+
+// Defaults differ on the Pebble 2 / 2 Duo (matches src/c/main.c): no panel,
+// and the temperature in place of the seconds.
+function defaultSecondsMode() {
+  return narrowScreen() ? SECONDS_TEMPERATURE : SECONDS_OFF;
+}
+
+function defaultPanelMode() {
+  return narrowScreen() ? PANEL_OFF : PANEL_GRAY;
 }
 
 // Pebble 2 / 2 Duo: 144 pixels wide, where the face is always drawn 1:1.
@@ -77,9 +89,9 @@ function narrowScreen() {
 function pageHtml(settings) {
   var mode = oneOf(settings.ScaleMode, [FILL, ORIGINAL, REAL, CUSTOM], FILL);
   var pct = typeof settings.ScalePercent === 'number' ? settings.ScalePercent : REAL_PERCENT;
-  var secs = oneOf(settings.SecondsMode, [SECONDS_OFF, SECONDS_ON, SECONDS_TEMPERATURE], SECONDS_OFF);
+  var secs = oneOf(settings.SecondsMode, [SECONDS_OFF, SECONDS_ON, SECONDS_TEMPERATURE], defaultSecondsMode());
   var tz = oneOf(settings.TzMode, [TZ_DST, TZ_NAME, TZ_OFF], TZ_DST);
-  var panel = oneOf(settings.PanelMode, [PANEL_GRAY, PANEL_INVERTED, PANEL_OFF], PANEL_GRAY);
+  var panel = oneOf(settings.PanelMode, [PANEL_GRAY, PANEL_INVERTED, PANEL_OFF], defaultPanelMode());
   var shade = oneOf(settings.PanelShade, [SHADE_SOLID, SHADE_DARKER, SHADE_DARKEST], SHADE_DARKER);
   var boot = oneOf(settings.BootText, [BOOT_OFF, BOOT_P_EBBLE, BOOT_G_PEBBLE, BOOT_CUSTOM], BOOT_P_EBBLE);
   var bootCustom = cleanBootText(settings.BootCustom);
@@ -253,9 +265,9 @@ Pebble.addEventListener('webviewclosed', function (e) {
   msg[keys.ScaleMode] = oneOf(settings.ScaleMode, [FILL, ORIGINAL, REAL, CUSTOM], FILL);
   if (typeof settings.ScalePercent === 'number') msg[keys.ScalePercent] = settings.ScalePercent;
   if (typeof settings.Indicators === 'number') msg[keys.Indicators] = settings.Indicators;
-  msg[keys.SecondsMode] = oneOf(settings.SecondsMode, [SECONDS_OFF, SECONDS_ON, SECONDS_TEMPERATURE], SECONDS_OFF);
+  msg[keys.SecondsMode] = oneOf(settings.SecondsMode, [SECONDS_OFF, SECONDS_ON, SECONDS_TEMPERATURE], defaultSecondsMode());
   msg[keys.TzMode] = oneOf(settings.TzMode, [TZ_DST, TZ_NAME, TZ_OFF], TZ_DST);
-  msg[keys.PanelMode] = oneOf(settings.PanelMode, [PANEL_GRAY, PANEL_INVERTED, PANEL_OFF], PANEL_GRAY);
+  msg[keys.PanelMode] = oneOf(settings.PanelMode, [PANEL_GRAY, PANEL_INVERTED, PANEL_OFF], defaultPanelMode());
   msg[keys.PanelShade] = oneOf(settings.PanelShade, [SHADE_SOLID, SHADE_DARKER, SHADE_DARKEST], SHADE_DARKER);
   msg[keys.BootText] = oneOf(settings.BootText, [BOOT_OFF, BOOT_P_EBBLE, BOOT_G_PEBBLE, BOOT_CUSTOM], BOOT_P_EBBLE);
   msg[keys.BootCustom] = settings.BootCustom = cleanBootText(settings.BootCustom);

@@ -1280,7 +1280,7 @@ BADGE = [(60.5, 77), (114.5, 77), (119.5, 82), (119.5, 103), (87.5, 122),
 BADGE_EDGE = 2.2       # outline thickness
 BADGE_FILL_TOP = 104   # the fill under the text starts on this row
 BOOT_TEXT_Y = 53       # lettering: 15 rows
-BADGE_TEXT_Y = (82, 91)  # badge lines: 7 rows each
+BADGE_TEXT_Y = (82, 93)  # badge lines: 7 rows each
 
 
 def _edge_distance(px, py, poly):
@@ -1374,23 +1374,137 @@ def boot_from_tz(art, w):
     return b
 
 
-def boot_letters(w):
-    """The logo lettering, w dots wide and 15 tall: 5-dot uprights, 3-row bars,
-    rounded outer corners. G, P, E, B, L and - (P-EBBLE, G-PEBBLE) are drawn
-    by hand; the rest of A-Z and 0-9 come from the DST-style font."""
-    H, V = 15, 5
-    R = [3, 1]
+# The logo lettering as traced from photos of the real screen: 21 dots wide,
+# 15 tall, 5-dot uprights, 3-row bars, corners rounded two steps. The
+# hyphen is 12 wide. (The real lettering has 3-dot gaps: "G-SHOCK" is 156.)
+BOOT_TRACED = {
+    'G': """
+..#################..
+.###################.
+#####################
+#####...........#####
+#####................
+#####................
+#####.....###########
+#####.....###########
+#####.....###########
+#####...........#####
+#####...........#####
+#####...........#####
+#####################
+.###################.
+..#################..""",
+    'S': """
+..#################..
+.###################.
+#####################
+#####...........#####
+#####................
+#####................
+###################..
+####################.
+..###################
+................#####
+................#####
+#####...........#####
+#####################
+.###################.
+..#################..""",
+    'H': """
+#####...........#####
+#####...........#####
+#####...........#####
+#####...........#####
+#####...........#####
+#####...........#####
+#####################
+#####################
+#####################
+#####...........#####
+#####...........#####
+#####...........#####
+#####...........#####
+#####...........#####
+#####...........#####""",
+    'O': """
+..#################..
+.###################.
+#####################
+#####...........#####
+#####...........#####
+#####...........#####
+#####...........#####
+#####...........#####
+#####...........#####
+#####...........#####
+#####...........#####
+#####...........#####
+#####################
+.###################.
+..#################..""",
+    'C': """
+..#################..
+.###################.
+#####################
+#####...........#####
+#####...........#####
+#####................
+#####................
+#####................
+#####................
+#####...........#####
+#####...........#####
+#####...........#####
+#####################
+.###################.
+..#################..""",
+    'K': """
+#####.........#######
+#####........#######.
+#####.......#######..
+#####......#######...
+#####.....#######....
+################.....
+###############......
+##############.......
+###############......
+################.....
+#####.....#######....
+#####......#######...
+#####.......#######..
+#####........#######.
+#####.........#######""",
+    '-': """
+............
+............
+............
+............
+............
+............
+############
+############
+############
+............
+............
+............
+............
+............
+............""",
+}
+
+
+def boot_letters():
+    """The full logo alphabet at its real 21-dot width: the traced letters,
+    P, E, B and L drawn to match them (the P-EBBLE / G-PEBBLE letters), and
+    the rest of A-Z and 0-9 mapped from the DST-style font."""
+    w, H, V = 21, 15, 5
+    R = [2, 1]
     L, Rt = (0, V - 1), (w - V, w - 1)
-    d = {}
-    b = Bitmap(w, H)
-    b.fill(0, w - 1, 0, 2); b.fill(*Rt, 3, 3); b.fill(*L, 3, 11)
-    b.fill(w // 2, w - 1, 6, 8); b.fill(*Rt, 9, 11); b.fill(0, w - 1, 12, H - 1)
-    for c in ('tl', 'tr', 'bl', 'br'): b.round(c, R)
-    d['G'] = b
+    d = {k: from_art(v) for k, v in BOOT_TRACED.items()}
     b = Bitmap(w, H)
     b.fill(*L, 0, H - 1); b.fill(0, w - 1, 0, 2); b.fill(*Rt, 3, 5); b.fill(0, w - 1, 6, 8)
     b.round('tr', R)
-    for i, n in enumerate(R):  # round the bowl's lower corner
+    for i, n in enumerate(R):  # the bowl's lower corner
         b.clear(w - n, w - 1, 8 - i, 8 - i)
     d['P'] = b
     b = Bitmap(w, H)
@@ -1405,29 +1519,64 @@ def boot_letters(w):
     b = Bitmap(w, H)
     b.fill(*L, 0, H - 1); b.fill(0, w - 1, 12, H - 1)
     d['L'] = b
-    hy = Bitmap(max(8, w * 3 // 5), H)
-    hy.fill(0, hy.w - 1, 6, 8)
-    d['-'] = hy
     for k, art in TZ_FONT_ART.items():
         if k not in d:
             d[k] = boot_from_tz(art, w)
     return d
 
 
+def narrowed(b, remove):
+    """b with `remove` columns taken out of its middle (between the 5-dot
+    uprights), spread evenly, so strokes keep their thickness."""
+    lo, hi = 5, b.w - 6  # interior columns
+    span = hi - lo + 1
+    drop = {lo + (2 * k + 1) * span // (2 * remove) for k in range(remove)} if remove else set()
+    keep = [c for c in range(b.w) if c not in drop]
+    out = Bitmap(len(keep), b.h)
+    out.px = [[row[c] for c in keep] for row in b.px]
+    return out
+
+
+def boot_font(w):
+    """The logo alphabet w dots wide: 21 is the real size; narrower sizes fit
+    the 144-pixel screens and long custom text."""
+    base = boot_letters()
+    out = {}
+    for k, g in base.items():
+        remove = (21 - w) if g.w >= 21 else (21 - w) * g.w // 21
+        out[k] = narrowed(g, remove)
+    return out
+
+
+# The badge lettering traced from photos: 9 dots wide, 7 tall, 2-dot
+# uprights, 1-row bars; I is a plain bar. Letters the photos don't show are
+# the DST font widened to match.
+BADGE_TRACED = {
+    'S': ".#######.\n##.....##\n##.......\n.#######.\n.......##\n##.....##\n.#######.",
+    'H': "##.....##\n##.....##\n##.....##\n#########\n##.....##\n##.....##\n##.....##",
+    'O': ".#######.\n##.....##\n##.....##\n##.....##\n##.....##\n##.....##\n.#######.",
+    'C': ".#######.\n##.....##\n##.......\n##.......\n##.......\n##.....##\n.#######.",
+    'K': "##....###\n##...###.\n##..###..\n######...\n##.###...\n##..###..\n##...###.",
+    'R': "########.\n##.....##\n##.....##\n########.\n##....##.\n##.....##\n##.....##",
+    'E': "#########\n##.......\n##.......\n#########\n##.......\n##.......\n#########",
+    'I': "##\n##\n##\n##\n##\n##\n##",
+    'T': "########\n...##...\n...##...\n...##...\n...##...\n...##...\n...##...",
+}
+
+
 def badge_font():
-    """The badge's 7-row lettering: the DST font widened from 6 to 8 dots by
-    repeating its two middle columns, which keeps the 2-dot strokes."""
     out = {}
     for k, art in TZ_FONT_ART.items():
         g = from_art(art)
         if g.w != 6:
             out[k] = g
             continue
-        b = Bitmap(8, g.h)
+        b = Bitmap(9, g.h)
         for y in range(g.h):
             src = g.px[y]
-            b.px[y] = src[:3] + [src[2]] + [src[3]] + src[3:]
+            b.px[y] = src[:3] + [src[2], src[3], src[3]] + src[3:]
         out[k] = b
+    out.update({k: from_art(v) for k, v in BADGE_TRACED.items()})
     return out
 
 
@@ -1442,7 +1591,7 @@ def emit(path):
     icons = {k: from_art(v) for k, v in ICON_ART.items()}
     logo = {k: from_art(v) for k, v in LOGO_ART.items()}
     tz = {k: from_art(v) for k, v in TZ_FONT_ART.items()}
-    boot19, boot16 = boot_letters(19), boot_letters(16)
+    boot21, boot19, boot17 = boot_font(21), boot_font(19), boot_font(17)
     badge = badge_font()
     labels = {k: label_bitmap(*v) for k, v in LABELS.items()}
     sec_minus, degree = from_art(SEC_MINUS), from_art(DEGREE)
@@ -1468,7 +1617,7 @@ def emit(path):
     for w in sorted({b.w for b in tz.values()}):
         family('TZ_W%d' % w, [b for b in tz.values() if b.w == w])
     family('DEGREE', [degree])
-    for prefix, font in (('BOOT19', boot19), ('BOOT16', boot16), ('BADGE', badge)):
+    for prefix, font in (('BOOT21', boot21), ('BOOT19', boot19), ('BOOT17', boot17), ('BADGE', badge)):
         for w in sorted({b.w for b in font.values()}):
             family('%s_W%d' % (prefix, w), [b for b in font.values() if b.w == w])
     # Button labels are drawn 1:1 in screen pixels; they still need a family
@@ -1494,8 +1643,15 @@ def emit(path):
 
     for name, bms, size_weight in families:
         xm, ym = scale_plan.plan(bms, size_weight)
+        # The 144-pixel screens only ever draw 1:1 (scale index 0), so they
+        # keep just that entry - the full tables don't fit their memory.
+        out.append('#if PBL_DISPLAY_WIDTH < 160')
+        out.append('static const uint64_t FAM_%s_X[] = {0x%xull};' % (name, xm[0]))
+        out.append('static const uint64_t FAM_%s_Y[] = {0x%xull};' % (name, ym[0]))
+        out.append('#else')
         out.append('static const uint64_t FAM_%s_X[] = {%s};' % (name, ', '.join('0x%xull' % v for v in xm)))
         out.append('static const uint64_t FAM_%s_Y[] = {%s};' % (name, ', '.join('0x%xull' % v for v in ym)))
+        out.append('#endif')
     out.append('#define NUM_FAMILIES %d' % len(families))
     out.append('static const Family FAMILIES[] = {%s};' % ', '.join(
         '{%d, %d, FAM_%s_X, FAM_%s_Y}' % (bms[0].w, bms[0].h, n, n) for n, bms, _ in families))
@@ -1559,7 +1715,7 @@ def emit(path):
     def cname(k):
         return {'+': 'PLUS', '-': 'MINUS'}.get(k, k)
 
-    for prefix, font in (('BOOT19', boot19), ('BOOT16', boot16), ('BADGE', badge)):
+    for prefix, font in (('BOOT21', boot21), ('BOOT19', boot19), ('BOOT17', boot17), ('BADGE', badge)):
         for k, b in font.items():
             out.append('static const Glyph %s_%s = %s;' % (prefix, cname(k), glyph('%s_%s' % (prefix, cname(k)), b)))
         out.append('static const Glyph *%s_glyph(char c) {' % prefix.lower())
