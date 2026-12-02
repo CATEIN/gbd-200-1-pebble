@@ -1,2 +1,3 @@
-Now on Pebble 2 Duo and Pebble 2, at full 1:1 size.
-M, O and N (MON) and the seconds 2 traced from the real watch.
+Flick your wrist for the watch's logo screen: P-EBBLE, G-PEBBLE or your own text, in the real logo's traced lettering, with your own badge text.
+Alarm icon: when an alarm is set, always, or never.
+New defaults: real size, temperature, darkest octagon panel (off on Pebble 2 / 2 Duo).

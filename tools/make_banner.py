@@ -13,7 +13,7 @@ from PIL import Image
 import gen_glyphs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOTS = ['emery-1-real-size.png', 'emery-3-fill-width.png', 'emery-4-original-inverted.png']
+SHOTS = ['emery-1-real-size.png', 'emery-2-logo.png', 'emery-5-original-inverted.png']
 W, H = 720, 320
 BACKGROUND = (17, 17, 17)
 TITLE_SCALE = 5  # screen pixels per font dot
