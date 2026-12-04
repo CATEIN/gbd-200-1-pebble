@@ -1,3 +1,4 @@
-Flick your wrist for the watch's logo screen: P-EBBLE, G-PEBBLE or your own text, in the real logo's traced lettering, with your own badge text.
-Alarm icon: when an alarm is set, always, or never.
-New defaults: real size, temperature, darkest octagon panel (off on Pebble 2 / 2 Duo).
+Wrist flick can now swap the seconds and the temperature for 5 seconds, instead of showing the logo.
+New (experimental, Android): show the playing song's title and artist in place of the weekday, scrolling when it doesn't fit.
+The date's 4 is now traced from the real watch.
+Fixed: settings changes not reaching the watch.

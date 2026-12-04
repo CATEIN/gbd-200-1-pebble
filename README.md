@@ -36,6 +36,9 @@ watchface-list icon.
 - Automatic alarm and low-battery icons; optional SNZ / VIB / LT / mute /
   airplane icons
 - Button labels, PEBBLE / WR30M case text, and the octagon LCD panel
+- Wrist flick: the watch's logo screen, or a 5-second swap of seconds and
+  temperature
+- Experimental: the playing song in place of the weekday (music plugin)
 
 ## License
 

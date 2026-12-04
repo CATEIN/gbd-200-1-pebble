@@ -4,6 +4,7 @@ Inspired by the GBD-200's main time screen. Every digit, letter and icon was tra
 
 FLICK YOUR WRIST
 • Shows the watch's logo screen for 6 seconds, its two frames alternating like the real one
+• Or swaps the seconds and the temperature for 5 seconds
 • Lettered P-EBBLE, G-PEBBLE or your own text, in the real logo's traced lettering
 • Put your own two lines in the badge (SHOCK / RESIST by default)
 
@@ -16,6 +17,7 @@ JUST LIKE THE WATCH
 • Optional SNZ, VIB, LT and button-tone icons, airplane icon when your phone disconnects
 • REV / UP / DOWN labels beside the Pebble's buttons, and PEBBLE / WR30M printed around the display
 • Octagon LCD panel in three shades of dark gray, inverted, or off
+• Experimental: the playing song's title and artist in place of the weekday, scrolling to fit (Android, Pebble app music plugin)
 
 SIZE IT YOUR WAY (Pebble Time 2)
 • Real size: the same physical size as the real watch, matched side by side
@@ -26,7 +28,7 @@ SIZE IT YOUR WAY (Pebble Time 2)
 PEBBLE 2 DUO AND PEBBLE 2
 The face is drawn 1:1 - one LCD dot per pixel - which is about the real watch's size on these screens, in black and white.
 
-Temperature uses the Pebble app's weather plugin: turn on plugins in the Pebble app and allow the Location permission. Location is used only by the Pebble app to look up the weather; this watchface doesn't collect, store or send any data.
+Temperature uses the Pebble app's weather plugin: turn on plugins in the Pebble app and allow the Location permission. Location is used only by the Pebble app to look up the weather, and music access only to read the playing song; this watchface doesn't collect, store or send any data.
 
 Open source (MIT): github.com/CATEIN/gbd-200-1-pebble
 

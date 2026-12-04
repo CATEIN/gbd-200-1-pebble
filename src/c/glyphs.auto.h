@@ -32,7 +32,7 @@ static const uint64_t FAM_DATE_DIGITS_X[] = {0x0ull};
 static const uint64_t FAM_DATE_DIGITS_Y[] = {0x0ull};
 #else
 static const uint64_t FAM_DATE_DIGITS_X[] = {0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x10ull, 0x10ull, 0x10ull, 0x10ull, 0x10ull, 0x10ull, 0x10ull, 0x10ull, 0x10ull, 0x104ull, 0x104ull, 0x104ull, 0x104ull, 0x104ull, 0x104ull, 0x104ull, 0x104ull, 0x104ull, 0x242ull, 0x242ull, 0x242ull, 0x242ull, 0x242ull, 0x242ull, 0x242ull, 0x242ull, 0x242ull, 0x24aull, 0x24aull, 0x24aull, 0x24aull, 0x24aull, 0x24aull};
-static const uint64_t FAM_DATE_DIGITS_Y[] = {0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x400ull, 0x400ull, 0x400ull, 0x400ull, 0x400ull, 0x400ull, 0x410ull, 0x410ull, 0x410ull, 0x410ull, 0x410ull, 0x410ull, 0x410ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x2212ull, 0x2212ull, 0x2212ull, 0x2212ull, 0x2212ull, 0x2212ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull};
+static const uint64_t FAM_DATE_DIGITS_Y[] = {0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x80ull, 0x80ull, 0x80ull, 0x80ull, 0x80ull, 0x80ull, 0x140ull, 0x140ull, 0x140ull, 0x140ull, 0x140ull, 0x140ull, 0x140ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x2412ull, 0x2412ull, 0x2412ull, 0x2412ull, 0x2412ull, 0x2412ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull};
 #endif
 #if PBL_DISPLAY_WIDTH < 160
 static const uint64_t FAM_SLASH_X[] = {0x0ull};
@@ -68,6 +68,20 @@ static const uint64_t FAM_LETTERS_W13_Y[] = {0x0ull};
 #else
 static const uint64_t FAM_LETTERS_W13_X[] = {0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x10ull, 0x10ull, 0x10ull, 0x10ull, 0x10ull, 0x10ull, 0x10ull, 0x10ull, 0x110ull, 0x110ull, 0x110ull, 0x110ull, 0x110ull, 0x110ull, 0x110ull, 0x110ull, 0x424ull, 0x424ull, 0x424ull, 0x424ull, 0x424ull, 0x424ull, 0x424ull, 0x924ull, 0x924ull, 0x924ull, 0x924ull, 0x924ull, 0x924ull, 0x924ull, 0x924ull, 0x1249ull, 0x1249ull, 0x924ull};
 static const uint64_t FAM_LETTERS_W13_Y[] = {0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x80ull, 0x80ull, 0x80ull, 0x80ull, 0x80ull, 0x80ull, 0x808ull, 0x808ull, 0x808ull, 0x808ull, 0x808ull, 0x808ull, 0x808ull, 0x884ull, 0x884ull, 0x884ull, 0x884ull, 0x884ull, 0x884ull, 0x884ull, 0x2222ull, 0x2222ull, 0x2222ull, 0x2222ull, 0x2222ull, 0x2222ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull};
+#endif
+#if PBL_DISPLAY_WIDTH < 160
+static const uint64_t FAM_LETTERS_W5_X[] = {0x0ull};
+static const uint64_t FAM_LETTERS_W5_Y[] = {0x0ull};
+#else
+static const uint64_t FAM_LETTERS_W5_X[] = {0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0x4ull, 0xaull, 0xaull, 0xaull, 0xaull, 0xaull, 0xaull, 0xaull, 0xaull};
+static const uint64_t FAM_LETTERS_W5_Y[] = {0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x80ull, 0x80ull, 0x80ull, 0x80ull, 0x80ull, 0x80ull, 0x808ull, 0x808ull, 0x808ull, 0x808ull, 0x808ull, 0x808ull, 0x808ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x2222ull, 0x2222ull, 0x2222ull, 0x2222ull, 0x2222ull, 0x2222ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull};
+#endif
+#if PBL_DISPLAY_WIDTH < 160
+static const uint64_t FAM_LETTERS_W7_X[] = {0x0ull};
+static const uint64_t FAM_LETTERS_W7_Y[] = {0x0ull};
+#else
+static const uint64_t FAM_LETTERS_W7_X[] = {0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x2aull, 0x22ull};
+static const uint64_t FAM_LETTERS_W7_Y[] = {0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x80ull, 0x80ull, 0x80ull, 0x80ull, 0x80ull, 0x80ull, 0x808ull, 0x808ull, 0x808ull, 0x808ull, 0x808ull, 0x808ull, 0x808ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x1084ull, 0x2222ull, 0x2222ull, 0x2222ull, 0x2222ull, 0x2222ull, 0x2222ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull, 0x2492ull};
 #endif
 #if PBL_DISPLAY_WIDTH < 160
 static const uint64_t FAM_LOGO_X[] = {0x0ull};
@@ -293,8 +307,8 @@ static const uint64_t FAM_ICON_LT_Y[] = {0x0ull};
 static const uint64_t FAM_ICON_LT_X[] = {0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x2ull, 0x2ull, 0x2ull, 0x2ull, 0x2ull, 0x2ull, 0x2ull, 0x2ull, 0x2ull, 0x2ull, 0x81ull, 0x81ull, 0x81ull, 0x81ull, 0x81ull, 0x81ull, 0x81ull, 0x81ull, 0x81ull, 0x81ull, 0x122ull, 0x122ull, 0x122ull, 0x122ull, 0x122ull, 0x122ull, 0x122ull, 0x122ull, 0x122ull, 0x122ull, 0x14aull, 0x14aull, 0x122ull};
 static const uint64_t FAM_ICON_LT_Y[] = {0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x0ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x8ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x22ull, 0x2aull, 0x22ull};
 #endif
-#define NUM_FAMILIES 40
-static const Family FAMILIES[] = {{27, 43, FAM_BIG_DIGITS_X, FAM_BIG_DIGITS_Y}, {16, 23, FAM_SEC_DIGITS_X, FAM_SEC_DIGITS_Y}, {11, 15, FAM_DATE_DIGITS_X, FAM_DATE_DIGITS_Y}, {7, 15, FAM_SLASH_X, FAM_SLASH_Y}, {3, 15, FAM_LETTERS_W3_X, FAM_LETTERS_W3_Y}, {11, 15, FAM_LETTERS_W11_X, FAM_LETTERS_W11_Y}, {12, 15, FAM_LETTERS_W12_X, FAM_LETTERS_W12_Y}, {13, 15, FAM_LETTERS_W13_X, FAM_LETTERS_W13_Y}, {8, 8, FAM_LOGO_X, FAM_LOGO_Y}, {8, 6, FAM_WR_W8_X, FAM_WR_W8_Y}, {12, 6, FAM_WR_W12_X, FAM_WR_W12_Y}, {6, 7, FAM_TZ_W6_X, FAM_TZ_W6_Y}, {7, 7, FAM_TZ_W7_X, FAM_TZ_W7_Y}, {4, 4, FAM_DEGREE_X, FAM_DEGREE_Y}, {12, 15, FAM_BOOT21_W12_X, FAM_BOOT21_W12_Y}, {21, 15, FAM_BOOT21_W21_X, FAM_BOOT21_W21_Y}, {11, 15, FAM_BOOT19_W11_X, FAM_BOOT19_W11_Y}, {19, 15, FAM_BOOT19_W19_X, FAM_BOOT19_W19_Y}, {10, 15, FAM_BOOT17_W10_X, FAM_BOOT17_W10_Y}, {17, 15, FAM_BOOT17_W17_X, FAM_BOOT17_W17_Y}, {2, 7, FAM_BADGE_W2_X, FAM_BADGE_W2_Y}, {7, 7, FAM_BADGE_W7_X, FAM_BADGE_W7_Y}, {8, 7, FAM_BADGE_W8_X, FAM_BADGE_W8_Y}, {9, 7, FAM_BADGE_W9_X, FAM_BADGE_W9_Y}, {6, 27, FAM_LABEL_REV_X, FAM_LABEL_REV_Y}, {6, 20, FAM_LABEL_UP_X, FAM_LABEL_UP_Y}, {6, 6, FAM_LABEL_RUN_X, FAM_LABEL_RUN_Y}, {6, 36, FAM_LABEL_DOWN_X, FAM_LABEL_DOWN_Y}, {20, 7, FAM_ICON_DST_X, FAM_ICON_DST_Y}, {11, 10, FAM_ICON_P_X, FAM_ICON_P_Y}, {7, 12, FAM_ICON_COLON_DOT_X, FAM_ICON_COLON_DOT_Y}, {5, 9, FAM_ICON_BT_X, FAM_ICON_BT_Y}, {13, 9, FAM_ICON_BUBBLE_X, FAM_ICON_BUBBLE_Y}, {15, 7, FAM_ICON_SNZ_X, FAM_ICON_SNZ_Y}, {17, 7, FAM_ICON_SIGNAL_X, FAM_ICON_SIGNAL_Y}, {9, 10, FAM_ICON_MUTE_X, FAM_ICON_MUTE_Y}, {13, 11, FAM_ICON_VIB_X, FAM_ICON_VIB_Y}, {13, 10, FAM_ICON_PLANE_X, FAM_ICON_PLANE_Y}, {12, 12, FAM_ICON_ALERT_X, FAM_ICON_ALERT_Y}, {10, 7, FAM_ICON_LT_X, FAM_ICON_LT_Y}};
+#define NUM_FAMILIES 42
+static const Family FAMILIES[] = {{27, 43, FAM_BIG_DIGITS_X, FAM_BIG_DIGITS_Y}, {16, 23, FAM_SEC_DIGITS_X, FAM_SEC_DIGITS_Y}, {11, 15, FAM_DATE_DIGITS_X, FAM_DATE_DIGITS_Y}, {7, 15, FAM_SLASH_X, FAM_SLASH_Y}, {3, 15, FAM_LETTERS_W3_X, FAM_LETTERS_W3_Y}, {11, 15, FAM_LETTERS_W11_X, FAM_LETTERS_W11_Y}, {12, 15, FAM_LETTERS_W12_X, FAM_LETTERS_W12_Y}, {13, 15, FAM_LETTERS_W13_X, FAM_LETTERS_W13_Y}, {5, 15, FAM_LETTERS_W5_X, FAM_LETTERS_W5_Y}, {7, 15, FAM_LETTERS_W7_X, FAM_LETTERS_W7_Y}, {8, 8, FAM_LOGO_X, FAM_LOGO_Y}, {8, 6, FAM_WR_W8_X, FAM_WR_W8_Y}, {12, 6, FAM_WR_W12_X, FAM_WR_W12_Y}, {6, 7, FAM_TZ_W6_X, FAM_TZ_W6_Y}, {7, 7, FAM_TZ_W7_X, FAM_TZ_W7_Y}, {4, 4, FAM_DEGREE_X, FAM_DEGREE_Y}, {12, 15, FAM_BOOT21_W12_X, FAM_BOOT21_W12_Y}, {21, 15, FAM_BOOT21_W21_X, FAM_BOOT21_W21_Y}, {11, 15, FAM_BOOT19_W11_X, FAM_BOOT19_W11_Y}, {19, 15, FAM_BOOT19_W19_X, FAM_BOOT19_W19_Y}, {10, 15, FAM_BOOT17_W10_X, FAM_BOOT17_W10_Y}, {17, 15, FAM_BOOT17_W17_X, FAM_BOOT17_W17_Y}, {2, 7, FAM_BADGE_W2_X, FAM_BADGE_W2_Y}, {7, 7, FAM_BADGE_W7_X, FAM_BADGE_W7_Y}, {8, 7, FAM_BADGE_W8_X, FAM_BADGE_W8_Y}, {9, 7, FAM_BADGE_W9_X, FAM_BADGE_W9_Y}, {6, 27, FAM_LABEL_REV_X, FAM_LABEL_REV_Y}, {6, 20, FAM_LABEL_UP_X, FAM_LABEL_UP_Y}, {6, 6, FAM_LABEL_RUN_X, FAM_LABEL_RUN_Y}, {6, 36, FAM_LABEL_DOWN_X, FAM_LABEL_DOWN_Y}, {20, 7, FAM_ICON_DST_X, FAM_ICON_DST_Y}, {11, 10, FAM_ICON_P_X, FAM_ICON_P_Y}, {7, 12, FAM_ICON_COLON_DOT_X, FAM_ICON_COLON_DOT_Y}, {5, 9, FAM_ICON_BT_X, FAM_ICON_BT_Y}, {13, 9, FAM_ICON_BUBBLE_X, FAM_ICON_BUBBLE_Y}, {15, 7, FAM_ICON_SNZ_X, FAM_ICON_SNZ_Y}, {17, 7, FAM_ICON_SIGNAL_X, FAM_ICON_SIGNAL_Y}, {9, 10, FAM_ICON_MUTE_X, FAM_ICON_MUTE_Y}, {13, 11, FAM_ICON_VIB_X, FAM_ICON_VIB_Y}, {13, 10, FAM_ICON_PLANE_X, FAM_ICON_PLANE_Y}, {12, 12, FAM_ICON_ALERT_X, FAM_ICON_ALERT_Y}, {10, 7, FAM_ICON_LT_X, FAM_ICON_LT_Y}};
 #define MAX_GLYPH_W 27
 #define MAX_GLYPH_H 43
 
@@ -1071,22 +1085,22 @@ static const uint32_t DATE_DIGITS_2_ROWS[] = {0x1fc, 0x7ff, 0x7ff, 0x707, 0x7, 0
 //   ..#######..
 static const uint32_t DATE_DIGITS_3_ROWS[] = {0x1fc, 0x7ff, 0x7ff, 0x707, 0x7, 0x7, 0x7e, 0x7e, 0x7, 0x7, 0x7, 0x707, 0x7ff, 0x7ff, 0x1fc};
 // DATE_DIGITS_4
-//   ###.....###
-//   ###.....###
-//   ###.....###
-//   ###.....###
-//   ###.....###
-//   ###.....###
+//   ...#######.
+//   ...#######.
+//   ..########.
+//   ..###..###.
+//   ..###..###.
+//   .###...###.
+//   .###...###.
+//   ####...###.
+//   ###....###.
+//   ###....###.
 //   ###########
 //   ###########
-//   ........###
-//   ........###
-//   ........###
-//   ........###
-//   ........###
-//   ........###
-//   ........###
-static const uint32_t DATE_DIGITS_4_ROWS[] = {0x707, 0x707, 0x707, 0x707, 0x707, 0x707, 0x7ff, 0x7ff, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7};
+//   ###########
+//   .......###.
+//   .......###.
+static const uint32_t DATE_DIGITS_4_ROWS[] = {0xfe, 0xfe, 0x1fe, 0x1ce, 0x1ce, 0x38e, 0x38e, 0x78e, 0x70e, 0x70e, 0x7ff, 0x7ff, 0x7ff, 0xe, 0xe};
 // DATE_DIGITS_5
 //   ###########
 //   ###########
@@ -1193,6 +1207,186 @@ static const Glyph DATE_DIGITS[] = {{11, 15, 2, DATE_DIGITS_0_ROWS}, {11, 15, 2,
 static const uint32_t SLASH_ROWS[] = {0x1, 0x1, 0x3, 0x2, 0x6, 0x4, 0xc, 0x8, 0x18, 0x10, 0x30, 0x20, 0x60, 0x40, 0x40};
 static const Glyph SLASH = {7, 15, 3, SLASH_ROWS};
 
+// LETTER_BANG
+//   ###
+//   ###
+//   ###
+//   ###
+//   ###
+//   ###
+//   ###
+//   ###
+//   ###
+//   ...
+//   ...
+//   ...
+//   ###
+//   ###
+//   ###
+static const uint32_t LETTER_BANG_ROWS[] = {0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x0, 0x0, 0x0, 0x7, 0x7, 0x7};
+static const Glyph LETTER_BANG = {3, 15, 4, LETTER_BANG_ROWS};
+// LETTER_AMPERSAND
+//   ..#####....
+//   .#######...
+//   ###...###..
+//   ###...###..
+//   ###...###..
+//   .#######...
+//   ..#####....
+//   .######..##
+//   ####.###.##
+//   ###...#####
+//   ###....###.
+//   ###...####.
+//   ###########
+//   .#######.##
+//   ..####....#
+static const uint32_t LETTER_AMPERSAND_ROWS[] = {0x1f0, 0x3f8, 0x71c, 0x71c, 0x71c, 0x3f8, 0x1f0, 0x3f3, 0x7bb, 0x71f, 0x70e, 0x71e, 0x7ff, 0x3fb, 0x1e1};
+static const Glyph LETTER_AMPERSAND = {11, 15, 5, LETTER_AMPERSAND_ROWS};
+// LETTER_APOSTROPHE
+//   ###
+//   ###
+//   ###
+//   .##
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+static const uint32_t LETTER_APOSTROPHE_ROWS[] = {0x7, 0x7, 0x7, 0x3, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+static const Glyph LETTER_APOSTROPHE = {3, 15, 4, LETTER_APOSTROPHE_ROWS};
+// LETTER_LPAREN
+//   ..###
+//   .####
+//   ####.
+//   ###..
+//   ###..
+//   ###..
+//   ###..
+//   ###..
+//   ###..
+//   ###..
+//   ###..
+//   ###..
+//   ####.
+//   .####
+//   ..###
+static const uint32_t LETTER_LPAREN_ROWS[] = {0x7, 0xf, 0x1e, 0x1c, 0x1c, 0x1c, 0x1c, 0x1c, 0x1c, 0x1c, 0x1c, 0x1c, 0x1e, 0xf, 0x7};
+static const Glyph LETTER_LPAREN = {5, 15, 8, LETTER_LPAREN_ROWS};
+// LETTER_RPAREN
+//   ###..
+//   ####.
+//   .####
+//   ..###
+//   ..###
+//   ..###
+//   ..###
+//   ..###
+//   ..###
+//   ..###
+//   ..###
+//   ..###
+//   .####
+//   ####.
+//   ###..
+static const uint32_t LETTER_RPAREN_ROWS[] = {0x1c, 0x1e, 0xf, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0xf, 0x1e, 0x1c};
+static const Glyph LETTER_RPAREN = {5, 15, 8, LETTER_RPAREN_ROWS};
+// LETTER_COMMA
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ###
+//   ###
+//   .##
+static const uint32_t LETTER_COMMA_ROWS[] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x7, 0x7, 0x3};
+static const Glyph LETTER_COMMA = {3, 15, 4, LETTER_COMMA_ROWS};
+// LETTER_MINUS
+//   .......
+//   .......
+//   .......
+//   .......
+//   .......
+//   .......
+//   #######
+//   #######
+//   #######
+//   .......
+//   .......
+//   .......
+//   .......
+//   .......
+//   .......
+static const uint32_t LETTER_MINUS_ROWS[] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x7f, 0x7f, 0x7f, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
+static const Glyph LETTER_MINUS = {7, 15, 9, LETTER_MINUS_ROWS};
+// LETTER_PERIOD
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ###
+//   ###
+//   ###
+static const uint32_t LETTER_PERIOD_ROWS[] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x7, 0x7, 0x7};
+static const Glyph LETTER_PERIOD = {3, 15, 4, LETTER_PERIOD_ROWS};
+// LETTER_COLON
+//   ...
+//   ...
+//   ...
+//   ###
+//   ###
+//   ###
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ...
+//   ###
+//   ###
+//   ###
+static const uint32_t LETTER_COLON_ROWS[] = {0x0, 0x0, 0x0, 0x7, 0x7, 0x7, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x7, 0x7, 0x7};
+static const Glyph LETTER_COLON = {3, 15, 4, LETTER_COLON_ROWS};
+// LETTER_QUESTION
+//   ..#######..
+//   .#########.
+//   ###########
+//   ###.....###
+//   ........###
+//   .......####
+//   .....#####.
+//   ....#####..
+//   ....###....
+//   ....###....
+//   ...........
+//   ...........
+//   ....###....
+//   ....###....
+//   ....###....
+static const uint32_t LETTER_QUESTION_ROWS[] = {0x1fc, 0x3fe, 0x7ff, 0x707, 0x7, 0xf, 0x3e, 0x7c, 0x70, 0x70, 0x0, 0x0, 0x70, 0x70, 0x70};
+static const Glyph LETTER_QUESTION = {11, 15, 5, LETTER_QUESTION_ROWS};
 // LETTER_A
 //   ...#####...
 //   ..#######..
@@ -1211,6 +1405,42 @@ static const Glyph SLASH = {7, 15, 3, SLASH_ROWS};
 //   ###.....###
 static const uint32_t LETTER_A_ROWS[] = {0xf8, 0x1fc, 0x3fe, 0x7ff, 0x78f, 0x707, 0x707, 0x707, 0x707, 0x7ff, 0x7ff, 0x7ff, 0x707, 0x707, 0x707};
 static const Glyph LETTER_A = {11, 15, 5, LETTER_A_ROWS};
+// LETTER_B
+//   #########..
+//   ##########.
+//   ###########
+//   ###.....###
+//   ###.....###
+//   ###....####
+//   ##########.
+//   #########..
+//   ##########.
+//   ###....####
+//   ###.....###
+//   ###.....###
+//   ###########
+//   ##########.
+//   #########..
+static const uint32_t LETTER_B_ROWS[] = {0x7fc, 0x7fe, 0x7ff, 0x707, 0x707, 0x70f, 0x7fe, 0x7fc, 0x7fe, 0x70f, 0x707, 0x707, 0x7ff, 0x7fe, 0x7fc};
+static const Glyph LETTER_B = {11, 15, 5, LETTER_B_ROWS};
+// LETTER_C
+//   ..#######..
+//   .#########.
+//   ###########
+//   ####....###
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ####....###
+//   ###########
+//   .#########.
+//   ..#######..
+static const uint32_t LETTER_C_ROWS[] = {0x1fc, 0x3fe, 0x7ff, 0x787, 0x700, 0x700, 0x700, 0x700, 0x700, 0x700, 0x700, 0x787, 0x7ff, 0x3fe, 0x1fc};
+static const Glyph LETTER_C = {11, 15, 5, LETTER_C_ROWS};
 // LETTER_D
 //   #########..
 //   ##########.
@@ -1265,6 +1495,24 @@ static const Glyph LETTER_E = {11, 15, 5, LETTER_E_ROWS};
 //   ###........
 static const uint32_t LETTER_F_ROWS[] = {0x7ff, 0x7ff, 0x7ff, 0x700, 0x700, 0x700, 0x7fc, 0x7fc, 0x7fc, 0x700, 0x700, 0x700, 0x700, 0x700, 0x700};
 static const Glyph LETTER_F = {11, 15, 5, LETTER_F_ROWS};
+// LETTER_G
+//   ..#######..
+//   .#########.
+//   ###########
+//   ####....###
+//   ###........
+//   ###........
+//   ###........
+//   ###...#####
+//   ###...#####
+//   ###...#####
+//   ###.....###
+//   ####....###
+//   ###########
+//   .#########.
+//   ..#######..
+static const uint32_t LETTER_G_ROWS[] = {0x1fc, 0x3fe, 0x7ff, 0x787, 0x700, 0x700, 0x700, 0x71f, 0x71f, 0x71f, 0x707, 0x787, 0x7ff, 0x3fe, 0x1fc};
+static const Glyph LETTER_G = {11, 15, 5, LETTER_G_ROWS};
 // LETTER_H
 //   ###.....###
 //   ###.....###
@@ -1301,6 +1549,60 @@ static const Glyph LETTER_H = {11, 15, 5, LETTER_H_ROWS};
 //   ###
 static const uint32_t LETTER_I_ROWS[] = {0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7};
 static const Glyph LETTER_I = {3, 15, 4, LETTER_I_ROWS};
+// LETTER_J
+//   ........###
+//   ........###
+//   ........###
+//   ........###
+//   ........###
+//   ........###
+//   ........###
+//   ........###
+//   ........###
+//   ........###
+//   ###.....###
+//   ####...####
+//   ###########
+//   .#########.
+//   ..#######..
+static const uint32_t LETTER_J_ROWS[] = {0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x7, 0x707, 0x78f, 0x7ff, 0x3fe, 0x1fc};
+static const Glyph LETTER_J = {11, 15, 5, LETTER_J_ROWS};
+// LETTER_K
+//   ###....####
+//   ###...####.
+//   ###..####..
+//   ###.####...
+//   #######....
+//   ######.....
+//   #####......
+//   ####.......
+//   #####......
+//   ######.....
+//   #######....
+//   ###.####...
+//   ###..####..
+//   ###...####.
+//   ###....####
+static const uint32_t LETTER_K_ROWS[] = {0x70f, 0x71e, 0x73c, 0x778, 0x7f0, 0x7e0, 0x7c0, 0x780, 0x7c0, 0x7e0, 0x7f0, 0x778, 0x73c, 0x71e, 0x70f};
+static const Glyph LETTER_K = {11, 15, 5, LETTER_K_ROWS};
+// LETTER_L
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###########
+//   ###########
+//   ###########
+static const uint32_t LETTER_L_ROWS[] = {0x700, 0x700, 0x700, 0x700, 0x700, 0x700, 0x700, 0x700, 0x700, 0x700, 0x700, 0x700, 0x7ff, 0x7ff, 0x7ff};
+static const Glyph LETTER_L = {11, 15, 5, LETTER_L_ROWS};
 // LETTER_M
 //   ###.......###
 //   ####.....####
@@ -1355,6 +1657,42 @@ static const Glyph LETTER_N = {12, 15, 6, LETTER_N_ROWS};
 //   ..#######..
 static const uint32_t LETTER_O_ROWS[] = {0x1fc, 0x3fe, 0x7ff, 0x78f, 0x707, 0x707, 0x707, 0x707, 0x707, 0x707, 0x707, 0x78f, 0x7ff, 0x3fe, 0x1fc};
 static const Glyph LETTER_O = {11, 15, 5, LETTER_O_ROWS};
+// LETTER_P
+//   #########..
+//   ##########.
+//   ###########
+//   ###....####
+//   ###.....###
+//   ###.....###
+//   ###....####
+//   ###########
+//   ##########.
+//   #########..
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+//   ###........
+static const uint32_t LETTER_P_ROWS[] = {0x7fc, 0x7fe, 0x7ff, 0x70f, 0x707, 0x707, 0x70f, 0x7ff, 0x7fe, 0x7fc, 0x700, 0x700, 0x700, 0x700, 0x700};
+static const Glyph LETTER_P = {11, 15, 5, LETTER_P_ROWS};
+// LETTER_Q
+//   ..#######..
+//   .#########.
+//   ###########
+//   ####...####
+//   ###.....###
+//   ###.....###
+//   ###.....###
+//   ###.....###
+//   ###.....###
+//   ###..##.###
+//   ###..######
+//   ####..#####
+//   ###########
+//   .##########
+//   ..#######.#
+static const uint32_t LETTER_Q_ROWS[] = {0x1fc, 0x3fe, 0x7ff, 0x78f, 0x707, 0x707, 0x707, 0x707, 0x707, 0x737, 0x73f, 0x79f, 0x7ff, 0x3ff, 0x1fd};
+static const Glyph LETTER_Q = {11, 15, 5, LETTER_Q_ROWS};
 // LETTER_R
 //   #########..
 //   ##########.
@@ -1427,6 +1765,24 @@ static const Glyph LETTER_T = {11, 15, 5, LETTER_T_ROWS};
 //   ..#######..
 static const uint32_t LETTER_U_ROWS[] = {0x707, 0x707, 0x707, 0x707, 0x707, 0x707, 0x707, 0x707, 0x707, 0x707, 0x707, 0x78f, 0x7ff, 0x3fe, 0x1fc};
 static const Glyph LETTER_U = {11, 15, 5, LETTER_U_ROWS};
+// LETTER_V
+//   ###.....###
+//   ###.....###
+//   ###.....###
+//   ###.....###
+//   ###.....###
+//   ###.....###
+//   ####...####
+//   .###...###.
+//   .###...###.
+//   .####.####.
+//   ..###.###..
+//   ..#######..
+//   ...#####...
+//   ...#####...
+//   ....###....
+static const uint32_t LETTER_V_ROWS[] = {0x707, 0x707, 0x707, 0x707, 0x707, 0x707, 0x78f, 0x38e, 0x38e, 0x3de, 0x1dc, 0x1fc, 0xf8, 0xf8, 0x70};
+static const Glyph LETTER_V = {11, 15, 5, LETTER_V_ROWS};
 // LETTER_W
 //   ###.......###
 //   ###..###..###
@@ -1445,6 +1801,60 @@ static const Glyph LETTER_U = {11, 15, 5, LETTER_U_ROWS};
 //   ..###...###..
 static const uint32_t LETTER_W_ROWS[] = {0x1c07, 0x1ce7, 0x1ce7, 0x1ce7, 0x1ce7, 0x1ce7, 0x1ce7, 0x1ce7, 0x1ce7, 0x1ce7, 0x1ce7, 0x1ce7, 0xffe, 0xfbe, 0x71c};
 static const Glyph LETTER_W = {13, 15, 7, LETTER_W_ROWS};
+// LETTER_X
+//   ###.....###
+//   ###.....###
+//   ####...####
+//   .###...###.
+//   .####.####.
+//   ..#######..
+//   ...#####...
+//   ...#####...
+//   ...#####...
+//   ..#######..
+//   .####.####.
+//   .###...###.
+//   ####...####
+//   ###.....###
+//   ###.....###
+static const uint32_t LETTER_X_ROWS[] = {0x707, 0x707, 0x78f, 0x38e, 0x3de, 0x1fc, 0xf8, 0xf8, 0xf8, 0x1fc, 0x3de, 0x38e, 0x78f, 0x707, 0x707};
+static const Glyph LETTER_X = {11, 15, 5, LETTER_X_ROWS};
+// LETTER_Y
+//   ###.....###
+//   ###.....###
+//   ###.....###
+//   ####...####
+//   .####.####.
+//   ..#######..
+//   ...#####...
+//   ....###....
+//   ....###....
+//   ....###....
+//   ....###....
+//   ....###....
+//   ....###....
+//   ....###....
+//   ....###....
+static const uint32_t LETTER_Y_ROWS[] = {0x707, 0x707, 0x707, 0x78f, 0x3de, 0x1fc, 0xf8, 0x70, 0x70, 0x70, 0x70, 0x70, 0x70, 0x70, 0x70};
+static const Glyph LETTER_Y = {11, 15, 5, LETTER_Y_ROWS};
+// LETTER_Z
+//   ###########
+//   ###########
+//   ###########
+//   .......####
+//   ......####.
+//   .....####..
+//   ....####...
+//   ...####....
+//   ..####.....
+//   .####......
+//   ####.......
+//   ###........
+//   ###########
+//   ###########
+//   ###########
+static const uint32_t LETTER_Z_ROWS[] = {0x7ff, 0x7ff, 0x7ff, 0xf, 0x1e, 0x3c, 0x78, 0xf0, 0x1e0, 0x3c0, 0x780, 0x700, 0x7ff, 0x7ff, 0x7ff};
+static const Glyph LETTER_Z = {11, 15, 5, LETTER_Z_ROWS};
 
 // ICON_DST
 //   #####...#####.######
@@ -1455,7 +1865,7 @@ static const Glyph LETTER_W = {13, 15, 7, LETTER_W_ROWS};
 //   ##..##.....##...##..
 //   #####..#####....##..
 static const uint32_t ICON_DST_ROWS[] = {0xf8fbf, 0xcd80c, 0xcd80c, 0xccf0c, 0xcc18c, 0xcc18c, 0xf9f0c};
-static const Glyph ICON_DST = {20, 7, 28, ICON_DST_ROWS};
+static const Glyph ICON_DST = {20, 7, 30, ICON_DST_ROWS};
 // ICON_P
 //   ##########.
 //   ###########
@@ -1468,7 +1878,7 @@ static const Glyph ICON_DST = {20, 7, 28, ICON_DST_ROWS};
 //   ###........
 //   ###........
 static const uint32_t ICON_P_ROWS[] = {0x7fe, 0x7ff, 0x707, 0x707, 0x707, 0x7ff, 0x7fe, 0x700, 0x700, 0x700};
-static const Glyph ICON_P = {11, 10, 29, ICON_P_ROWS};
+static const Glyph ICON_P = {11, 10, 31, ICON_P_ROWS};
 // ICON_COLON_DOT
 //   .#####.
 //   #######
@@ -1483,7 +1893,7 @@ static const Glyph ICON_P = {11, 10, 29, ICON_P_ROWS};
 //   #######
 //   .#####.
 static const uint32_t ICON_COLON_DOT_ROWS[] = {0x3e, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x3e};
-static const Glyph ICON_COLON_DOT = {7, 12, 30, ICON_COLON_DOT_ROWS};
+static const Glyph ICON_COLON_DOT = {7, 12, 32, ICON_COLON_DOT_ROWS};
 // ICON_BT
 //   ..#..
 //   ..##.
@@ -1495,7 +1905,7 @@ static const Glyph ICON_COLON_DOT = {7, 12, 30, ICON_COLON_DOT_ROWS};
 //   ..##.
 //   ..#..
 static const uint32_t ICON_BT_ROWS[] = {0x4, 0x6, 0x15, 0xe, 0x4, 0xe, 0x15, 0x6, 0x4};
-static const Glyph ICON_BT = {5, 9, 31, ICON_BT_ROWS};
+static const Glyph ICON_BT = {5, 9, 33, ICON_BT_ROWS};
 // ICON_BUBBLE
 //   .###########.
 //   #############
@@ -1507,7 +1917,7 @@ static const Glyph ICON_BT = {5, 9, 31, ICON_BT_ROWS};
 //   ...##........
 //   ...#.........
 static const uint32_t ICON_BUBBLE_ROWS[] = {0xffe, 0x1fff, 0x1fff, 0x1fff, 0x1fff, 0x1fff, 0xffe, 0x300, 0x200};
-static const Glyph ICON_BUBBLE = {13, 9, 32, ICON_BUBBLE_ROWS};
+static const Glyph ICON_BUBBLE = {13, 9, 34, ICON_BUBBLE_ROWS};
 // ICON_SNZ
 //   .###.#...#.####
 //   ##...##..#....#
@@ -1517,7 +1927,7 @@ static const Glyph ICON_BUBBLE = {13, 9, 32, ICON_BUBBLE_ROWS};
 //   ..##.#...#.#...
 //   ###..#...#.####
 static const uint32_t ICON_SNZ_ROWS[] = {0x3a2f, 0x6321, 0x62a3, 0x32a6, 0x1a6c, 0x1a28, 0x722f};
-static const Glyph ICON_SNZ = {15, 7, 33, ICON_SNZ_ROWS};
+static const Glyph ICON_SNZ = {15, 7, 35, ICON_SNZ_ROWS};
 // ICON_SIGNAL
 //   ####...##..##..#.
 //   #####...##..#...#
@@ -1527,7 +1937,7 @@ static const Glyph ICON_SNZ = {15, 7, 33, ICON_SNZ_ROWS};
 //   #####...##..#...#
 //   ####...##..##..#.
 static const uint32_t ICON_SIGNAL_ROWS[] = {0x1e332, 0x1f191, 0x1f999, 0x1f999, 0x1f999, 0x1f191, 0x1e332};
-static const Glyph ICON_SIGNAL = {17, 7, 34, ICON_SIGNAL_ROWS};
+static const Glyph ICON_SIGNAL = {17, 7, 36, ICON_SIGNAL_ROWS};
 // ICON_MUTE
 //   ....##...
 //   #...#.#..
@@ -1540,7 +1950,7 @@ static const Glyph ICON_SIGNAL = {17, 7, 34, ICON_SIGNAL_ROWS};
 //   #####..#.
 //   .###.....
 static const uint32_t ICON_MUTE_ROWS[] = {0x18, 0x114, 0x92, 0x53, 0x23, 0x12, 0x8, 0xf4, 0x1f2, 0xe0};
-static const Glyph ICON_MUTE = {9, 10, 35, ICON_MUTE_ROWS};
+static const Glyph ICON_MUTE = {9, 10, 37, ICON_MUTE_ROWS};
 // ICON_VIB
 //   #.#.#.#.#.#.#
 //   .#.#.#.#.#.#.
@@ -1554,7 +1964,7 @@ static const Glyph ICON_MUTE = {9, 10, 35, ICON_MUTE_ROWS};
 //   .#.#.#.#.#.#.
 //   #.#.#.#.#.#.#
 static const uint32_t ICON_VIB_ROWS[] = {0x1555, 0xaaa, 0x0, 0x115e, 0x1151, 0x115e, 0xa51, 0x45e, 0x0, 0xaaa, 0x1555};
-static const Glyph ICON_VIB = {13, 11, 36, ICON_VIB_ROWS};
+static const Glyph ICON_VIB = {13, 11, 38, ICON_VIB_ROWS};
 // ICON_PLANE
 //   ....#........
 //   ....##.......
@@ -1567,7 +1977,7 @@ static const Glyph ICON_VIB = {13, 11, 36, ICON_VIB_ROWS};
 //   ....##.......
 //   ....#........
 static const uint32_t ICON_PLANE_ROWS[] = {0x100, 0x180, 0x10c0, 0x1860, 0x1fff, 0x1fff, 0x1860, 0x10c0, 0x180, 0x100};
-static const Glyph ICON_PLANE = {13, 10, 37, ICON_PLANE_ROWS};
+static const Glyph ICON_PLANE = {13, 10, 39, ICON_PLANE_ROWS};
 // ICON_ALERT
 //   ....####....
 //   ..########..
@@ -1582,7 +1992,7 @@ static const Glyph ICON_PLANE = {13, 10, 37, ICON_PLANE_ROWS};
 //   ..########..
 //   ....####....
 static const uint32_t ICON_ALERT_ROWS[] = {0xf0, 0x3fc, 0x79e, 0x79e, 0xf9f, 0xf9f, 0xf9f, 0xfff, 0xf9f, 0x79e, 0x3fc, 0xf0};
-static const Glyph ICON_ALERT = {12, 12, 38, ICON_ALERT_ROWS};
+static const Glyph ICON_ALERT = {12, 12, 40, ICON_ALERT_ROWS};
 // ICON_LT
 //   #....#####
 //   #....#####
@@ -1592,7 +2002,7 @@ static const Glyph ICON_ALERT = {12, 12, 38, ICON_ALERT_ROWS};
 //   #####..#..
 //   #####..#..
 static const uint32_t ICON_LT_ROWS[] = {0x21f, 0x21f, 0x204, 0x204, 0x204, 0x3e4, 0x3e4};
-static const Glyph ICON_LT = {10, 7, 39, ICON_LT_ROWS};
+static const Glyph ICON_LT = {10, 7, 41, ICON_LT_ROWS};
 
 // LOGO_P
 //   #######.
@@ -1604,7 +2014,7 @@ static const Glyph ICON_LT = {10, 7, 39, ICON_LT_ROWS};
 //   ##......
 //   ##......
 static const uint32_t LOGO_P_ROWS[] = {0xfe, 0xff, 0xc3, 0xc3, 0xff, 0xfe, 0xc0, 0xc0};
-static const Glyph LOGO_P = {8, 8, 8, LOGO_P_ROWS};
+static const Glyph LOGO_P = {8, 8, 10, LOGO_P_ROWS};
 // LOGO_E
 //   ########
 //   ########
@@ -1615,7 +2025,7 @@ static const Glyph LOGO_P = {8, 8, 8, LOGO_P_ROWS};
 //   ########
 //   ########
 static const uint32_t LOGO_E_ROWS[] = {0xff, 0xff, 0xc0, 0xfe, 0xfe, 0xc0, 0xff, 0xff};
-static const Glyph LOGO_E = {8, 8, 8, LOGO_E_ROWS};
+static const Glyph LOGO_E = {8, 8, 10, LOGO_E_ROWS};
 // LOGO_B
 //   #######.
 //   ########
@@ -1626,7 +2036,7 @@ static const Glyph LOGO_E = {8, 8, 8, LOGO_E_ROWS};
 //   ########
 //   #######.
 static const uint32_t LOGO_B_ROWS[] = {0xfe, 0xff, 0xc3, 0xfe, 0xff, 0xc3, 0xff, 0xfe};
-static const Glyph LOGO_B = {8, 8, 8, LOGO_B_ROWS};
+static const Glyph LOGO_B = {8, 8, 10, LOGO_B_ROWS};
 // LOGO_L
 //   ##......
 //   ##......
@@ -1637,7 +2047,7 @@ static const Glyph LOGO_B = {8, 8, 8, LOGO_B_ROWS};
 //   ########
 //   ########
 static const uint32_t LOGO_L_ROWS[] = {0xc0, 0xc0, 0xc0, 0xc0, 0xc0, 0xc0, 0xff, 0xff};
-static const Glyph LOGO_L = {8, 8, 8, LOGO_L_ROWS};
+static const Glyph LOGO_L = {8, 8, 10, LOGO_L_ROWS};
 // WR_W
 //   ##...##...##
 //   ##..####..##
@@ -1646,7 +2056,7 @@ static const Glyph LOGO_L = {8, 8, 8, LOGO_L_ROWS};
 //   .####..####.
 //   ..##....##..
 static const uint32_t WR_W_ROWS[] = {0xc63, 0xcf3, 0xcf3, 0x696, 0x79e, 0x30c};
-static const Glyph WR_W = {12, 6, 10, WR_W_ROWS};
+static const Glyph WR_W = {12, 6, 12, WR_W_ROWS};
 // WR_R
 //   #######.
 //   ##....##
@@ -1655,7 +2065,7 @@ static const Glyph WR_W = {12, 6, 10, WR_W_ROWS};
 //   ##...##.
 //   ##....##
 static const uint32_t WR_R_ROWS[] = {0xfe, 0xc3, 0xc3, 0xfe, 0xc6, 0xc3};
-static const Glyph WR_R = {8, 6, 9, WR_R_ROWS};
+static const Glyph WR_R = {8, 6, 11, WR_R_ROWS};
 // WR_3
 //   #######.
 //   ......##
@@ -1664,7 +2074,7 @@ static const Glyph WR_R = {8, 6, 9, WR_R_ROWS};
 //   ##....##
 //   .######.
 static const uint32_t WR_3_ROWS[] = {0xfe, 0x3, 0x3e, 0x3, 0xc3, 0x7e};
-static const Glyph WR_3 = {8, 6, 9, WR_3_ROWS};
+static const Glyph WR_3 = {8, 6, 11, WR_3_ROWS};
 // WR_0
 //   .######.
 //   ###..###
@@ -1673,7 +2083,7 @@ static const Glyph WR_3 = {8, 6, 9, WR_3_ROWS};
 //   ##....##
 //   .######.
 static const uint32_t WR_0_ROWS[] = {0x7e, 0xe7, 0xc3, 0xc3, 0xc3, 0x7e};
-static const Glyph WR_0 = {8, 6, 9, WR_0_ROWS};
+static const Glyph WR_0 = {8, 6, 11, WR_0_ROWS};
 // WR_M
 //   ..##....##..
 //   .####..####.
@@ -1682,7 +2092,7 @@ static const Glyph WR_0 = {8, 6, 9, WR_0_ROWS};
 //   ##..####..##
 //   ##...##...##
 static const uint32_t WR_M_ROWS[] = {0x30c, 0x79e, 0x696, 0xcf3, 0xcf3, 0xc63};
-static const Glyph WR_M = {12, 6, 10, WR_M_ROWS};
+static const Glyph WR_M = {12, 6, 12, WR_M_ROWS};
 
 // SEC_MINUS
 //   ................
@@ -1716,7 +2126,7 @@ static const Glyph SEC_MINUS = {16, 23, 1, SEC_MINUS_ROWS};
 //   #..#
 //   .##.
 static const uint32_t DEGREE_ROWS[] = {0x6, 0x9, 0x9, 0x6};
-static const Glyph DEGREE = {4, 4, 13, DEGREE_ROWS};
+static const Glyph DEGREE = {4, 4, 15, DEGREE_ROWS};
 // TZ_A
 //   .####.
 //   ##..##
@@ -1726,7 +2136,7 @@ static const Glyph DEGREE = {4, 4, 13, DEGREE_ROWS};
 //   ##..##
 //   ##..##
 static const uint32_t TZ_A_ROWS[] = {0x1e, 0x33, 0x33, 0x3f, 0x33, 0x33, 0x33};
-static const Glyph TZ_A = {6, 7, 11, TZ_A_ROWS};
+static const Glyph TZ_A = {6, 7, 13, TZ_A_ROWS};
 // TZ_B
 //   #####.
 //   ##..##
@@ -1736,7 +2146,7 @@ static const Glyph TZ_A = {6, 7, 11, TZ_A_ROWS};
 //   ##..##
 //   #####.
 static const uint32_t TZ_B_ROWS[] = {0x3e, 0x33, 0x33, 0x3e, 0x33, 0x33, 0x3e};
-static const Glyph TZ_B = {6, 7, 11, TZ_B_ROWS};
+static const Glyph TZ_B = {6, 7, 13, TZ_B_ROWS};
 // TZ_C
 //   .####.
 //   ##..##
@@ -1746,7 +2156,7 @@ static const Glyph TZ_B = {6, 7, 11, TZ_B_ROWS};
 //   ##..##
 //   .####.
 static const uint32_t TZ_C_ROWS[] = {0x1e, 0x33, 0x30, 0x30, 0x30, 0x33, 0x1e};
-static const Glyph TZ_C = {6, 7, 11, TZ_C_ROWS};
+static const Glyph TZ_C = {6, 7, 13, TZ_C_ROWS};
 // TZ_D
 //   #####.
 //   ##..##
@@ -1756,7 +2166,7 @@ static const Glyph TZ_C = {6, 7, 11, TZ_C_ROWS};
 //   ##..##
 //   #####.
 static const uint32_t TZ_D_ROWS[] = {0x3e, 0x33, 0x33, 0x33, 0x33, 0x33, 0x3e};
-static const Glyph TZ_D = {6, 7, 11, TZ_D_ROWS};
+static const Glyph TZ_D = {6, 7, 13, TZ_D_ROWS};
 // TZ_E
 //   ######
 //   ##....
@@ -1766,7 +2176,7 @@ static const Glyph TZ_D = {6, 7, 11, TZ_D_ROWS};
 //   ##....
 //   ######
 static const uint32_t TZ_E_ROWS[] = {0x3f, 0x30, 0x30, 0x3e, 0x30, 0x30, 0x3f};
-static const Glyph TZ_E = {6, 7, 11, TZ_E_ROWS};
+static const Glyph TZ_E = {6, 7, 13, TZ_E_ROWS};
 // TZ_F
 //   ######
 //   ##....
@@ -1776,7 +2186,7 @@ static const Glyph TZ_E = {6, 7, 11, TZ_E_ROWS};
 //   ##....
 //   ##....
 static const uint32_t TZ_F_ROWS[] = {0x3f, 0x30, 0x30, 0x3e, 0x30, 0x30, 0x30};
-static const Glyph TZ_F = {6, 7, 11, TZ_F_ROWS};
+static const Glyph TZ_F = {6, 7, 13, TZ_F_ROWS};
 // TZ_G
 //   .####.
 //   ##..##
@@ -1786,7 +2196,7 @@ static const Glyph TZ_F = {6, 7, 11, TZ_F_ROWS};
 //   ##..##
 //   .####.
 static const uint32_t TZ_G_ROWS[] = {0x1e, 0x33, 0x30, 0x37, 0x33, 0x33, 0x1e};
-static const Glyph TZ_G = {6, 7, 11, TZ_G_ROWS};
+static const Glyph TZ_G = {6, 7, 13, TZ_G_ROWS};
 // TZ_H
 //   ##..##
 //   ##..##
@@ -1796,7 +2206,7 @@ static const Glyph TZ_G = {6, 7, 11, TZ_G_ROWS};
 //   ##..##
 //   ##..##
 static const uint32_t TZ_H_ROWS[] = {0x33, 0x33, 0x33, 0x3f, 0x33, 0x33, 0x33};
-static const Glyph TZ_H = {6, 7, 11, TZ_H_ROWS};
+static const Glyph TZ_H = {6, 7, 13, TZ_H_ROWS};
 // TZ_I
 //   ######
 //   ..##..
@@ -1806,7 +2216,7 @@ static const Glyph TZ_H = {6, 7, 11, TZ_H_ROWS};
 //   ..##..
 //   ######
 static const uint32_t TZ_I_ROWS[] = {0x3f, 0xc, 0xc, 0xc, 0xc, 0xc, 0x3f};
-static const Glyph TZ_I = {6, 7, 11, TZ_I_ROWS};
+static const Glyph TZ_I = {6, 7, 13, TZ_I_ROWS};
 // TZ_J
 //   ....##
 //   ....##
@@ -1816,7 +2226,7 @@ static const Glyph TZ_I = {6, 7, 11, TZ_I_ROWS};
 //   ##..##
 //   .####.
 static const uint32_t TZ_J_ROWS[] = {0x3, 0x3, 0x3, 0x3, 0x33, 0x33, 0x1e};
-static const Glyph TZ_J = {6, 7, 11, TZ_J_ROWS};
+static const Glyph TZ_J = {6, 7, 13, TZ_J_ROWS};
 // TZ_K
 //   ##..##
 //   ##.##.
@@ -1826,7 +2236,7 @@ static const Glyph TZ_J = {6, 7, 11, TZ_J_ROWS};
 //   ##.##.
 //   ##..##
 static const uint32_t TZ_K_ROWS[] = {0x33, 0x36, 0x3c, 0x38, 0x3c, 0x36, 0x33};
-static const Glyph TZ_K = {6, 7, 11, TZ_K_ROWS};
+static const Glyph TZ_K = {6, 7, 13, TZ_K_ROWS};
 // TZ_L
 //   ##....
 //   ##....
@@ -1836,7 +2246,7 @@ static const Glyph TZ_K = {6, 7, 11, TZ_K_ROWS};
 //   ##....
 //   ######
 static const uint32_t TZ_L_ROWS[] = {0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x3f};
-static const Glyph TZ_L = {6, 7, 11, TZ_L_ROWS};
+static const Glyph TZ_L = {6, 7, 13, TZ_L_ROWS};
 // TZ_M
 //   ##...##
 //   ###.###
@@ -1846,7 +2256,7 @@ static const Glyph TZ_L = {6, 7, 11, TZ_L_ROWS};
 //   ##...##
 //   ##...##
 static const uint32_t TZ_M_ROWS[] = {0x63, 0x77, 0x6b, 0x6b, 0x63, 0x63, 0x63};
-static const Glyph TZ_M = {7, 7, 12, TZ_M_ROWS};
+static const Glyph TZ_M = {7, 7, 14, TZ_M_ROWS};
 // TZ_N
 //   ##..##
 //   ###.##
@@ -1856,7 +2266,7 @@ static const Glyph TZ_M = {7, 7, 12, TZ_M_ROWS};
 //   ##..##
 //   ##..##
 static const uint32_t TZ_N_ROWS[] = {0x33, 0x3b, 0x3f, 0x37, 0x33, 0x33, 0x33};
-static const Glyph TZ_N = {6, 7, 11, TZ_N_ROWS};
+static const Glyph TZ_N = {6, 7, 13, TZ_N_ROWS};
 // TZ_O
 //   .####.
 //   ##..##
@@ -1866,7 +2276,7 @@ static const Glyph TZ_N = {6, 7, 11, TZ_N_ROWS};
 //   ##..##
 //   .####.
 static const uint32_t TZ_O_ROWS[] = {0x1e, 0x33, 0x33, 0x33, 0x33, 0x33, 0x1e};
-static const Glyph TZ_O = {6, 7, 11, TZ_O_ROWS};
+static const Glyph TZ_O = {6, 7, 13, TZ_O_ROWS};
 // TZ_P
 //   #####.
 //   ##..##
@@ -1876,7 +2286,7 @@ static const Glyph TZ_O = {6, 7, 11, TZ_O_ROWS};
 //   ##....
 //   ##....
 static const uint32_t TZ_P_ROWS[] = {0x3e, 0x33, 0x33, 0x3e, 0x30, 0x30, 0x30};
-static const Glyph TZ_P = {6, 7, 11, TZ_P_ROWS};
+static const Glyph TZ_P = {6, 7, 13, TZ_P_ROWS};
 // TZ_Q
 //   .####.
 //   ##..##
@@ -1886,7 +2296,7 @@ static const Glyph TZ_P = {6, 7, 11, TZ_P_ROWS};
 //   ##..##
 //   .###.#
 static const uint32_t TZ_Q_ROWS[] = {0x1e, 0x33, 0x33, 0x33, 0x37, 0x33, 0x1d};
-static const Glyph TZ_Q = {6, 7, 11, TZ_Q_ROWS};
+static const Glyph TZ_Q = {6, 7, 13, TZ_Q_ROWS};
 // TZ_R
 //   #####.
 //   ##..##
@@ -1896,7 +2306,7 @@ static const Glyph TZ_Q = {6, 7, 11, TZ_Q_ROWS};
 //   ##..##
 //   ##..##
 static const uint32_t TZ_R_ROWS[] = {0x3e, 0x33, 0x33, 0x3e, 0x36, 0x33, 0x33};
-static const Glyph TZ_R = {6, 7, 11, TZ_R_ROWS};
+static const Glyph TZ_R = {6, 7, 13, TZ_R_ROWS};
 // TZ_S
 //   .#####
 //   ##....
@@ -1906,7 +2316,7 @@ static const Glyph TZ_R = {6, 7, 11, TZ_R_ROWS};
 //   ....##
 //   #####.
 static const uint32_t TZ_S_ROWS[] = {0x1f, 0x30, 0x30, 0x1e, 0x3, 0x3, 0x3e};
-static const Glyph TZ_S = {6, 7, 11, TZ_S_ROWS};
+static const Glyph TZ_S = {6, 7, 13, TZ_S_ROWS};
 // TZ_T
 //   ######
 //   ..##..
@@ -1916,7 +2326,7 @@ static const Glyph TZ_S = {6, 7, 11, TZ_S_ROWS};
 //   ..##..
 //   ..##..
 static const uint32_t TZ_T_ROWS[] = {0x3f, 0xc, 0xc, 0xc, 0xc, 0xc, 0xc};
-static const Glyph TZ_T = {6, 7, 11, TZ_T_ROWS};
+static const Glyph TZ_T = {6, 7, 13, TZ_T_ROWS};
 // TZ_U
 //   ##..##
 //   ##..##
@@ -1926,7 +2336,7 @@ static const Glyph TZ_T = {6, 7, 11, TZ_T_ROWS};
 //   ##..##
 //   .####.
 static const uint32_t TZ_U_ROWS[] = {0x33, 0x33, 0x33, 0x33, 0x33, 0x33, 0x1e};
-static const Glyph TZ_U = {6, 7, 11, TZ_U_ROWS};
+static const Glyph TZ_U = {6, 7, 13, TZ_U_ROWS};
 // TZ_V
 //   ##..##
 //   ##..##
@@ -1936,7 +2346,7 @@ static const Glyph TZ_U = {6, 7, 11, TZ_U_ROWS};
 //   .####.
 //   ..##..
 static const uint32_t TZ_V_ROWS[] = {0x33, 0x33, 0x33, 0x33, 0x1e, 0x1e, 0xc};
-static const Glyph TZ_V = {6, 7, 11, TZ_V_ROWS};
+static const Glyph TZ_V = {6, 7, 13, TZ_V_ROWS};
 // TZ_W
 //   ##...##
 //   ##...##
@@ -1946,7 +2356,7 @@ static const Glyph TZ_V = {6, 7, 11, TZ_V_ROWS};
 //   ###.###
 //   ##...##
 static const uint32_t TZ_W_ROWS[] = {0x63, 0x63, 0x63, 0x6b, 0x6b, 0x77, 0x63};
-static const Glyph TZ_W = {7, 7, 12, TZ_W_ROWS};
+static const Glyph TZ_W = {7, 7, 14, TZ_W_ROWS};
 // TZ_X
 //   ##..##
 //   ##..##
@@ -1956,7 +2366,7 @@ static const Glyph TZ_W = {7, 7, 12, TZ_W_ROWS};
 //   ##..##
 //   ##..##
 static const uint32_t TZ_X_ROWS[] = {0x33, 0x33, 0x1e, 0xc, 0x1e, 0x33, 0x33};
-static const Glyph TZ_X = {6, 7, 11, TZ_X_ROWS};
+static const Glyph TZ_X = {6, 7, 13, TZ_X_ROWS};
 // TZ_Y
 //   ##..##
 //   ##..##
@@ -1966,7 +2376,7 @@ static const Glyph TZ_X = {6, 7, 11, TZ_X_ROWS};
 //   ..##..
 //   ..##..
 static const uint32_t TZ_Y_ROWS[] = {0x33, 0x33, 0x1e, 0xc, 0xc, 0xc, 0xc};
-static const Glyph TZ_Y = {6, 7, 11, TZ_Y_ROWS};
+static const Glyph TZ_Y = {6, 7, 13, TZ_Y_ROWS};
 // TZ_Z
 //   ######
 //   ....##
@@ -1976,7 +2386,7 @@ static const Glyph TZ_Y = {6, 7, 11, TZ_Y_ROWS};
 //   ##....
 //   ######
 static const uint32_t TZ_Z_ROWS[] = {0x3f, 0x3, 0x6, 0xc, 0x18, 0x30, 0x3f};
-static const Glyph TZ_Z = {6, 7, 11, TZ_Z_ROWS};
+static const Glyph TZ_Z = {6, 7, 13, TZ_Z_ROWS};
 // TZ_0
 //   .####.
 //   ##..##
@@ -1986,7 +2396,7 @@ static const Glyph TZ_Z = {6, 7, 11, TZ_Z_ROWS};
 //   ##..##
 //   .####.
 static const uint32_t TZ_0_ROWS[] = {0x1e, 0x33, 0x33, 0x33, 0x33, 0x33, 0x1e};
-static const Glyph TZ_0 = {6, 7, 11, TZ_0_ROWS};
+static const Glyph TZ_0 = {6, 7, 13, TZ_0_ROWS};
 // TZ_1
 //   ..##..
 //   .###..
@@ -1996,7 +2406,7 @@ static const Glyph TZ_0 = {6, 7, 11, TZ_0_ROWS};
 //   ..##..
 //   .####.
 static const uint32_t TZ_1_ROWS[] = {0xc, 0x1c, 0xc, 0xc, 0xc, 0xc, 0x1e};
-static const Glyph TZ_1 = {6, 7, 11, TZ_1_ROWS};
+static const Glyph TZ_1 = {6, 7, 13, TZ_1_ROWS};
 // TZ_2
 //   .####.
 //   ##..##
@@ -2006,7 +2416,7 @@ static const Glyph TZ_1 = {6, 7, 11, TZ_1_ROWS};
 //   .##...
 //   ######
 static const uint32_t TZ_2_ROWS[] = {0x1e, 0x33, 0x3, 0x6, 0xc, 0x18, 0x3f};
-static const Glyph TZ_2 = {6, 7, 11, TZ_2_ROWS};
+static const Glyph TZ_2 = {6, 7, 13, TZ_2_ROWS};
 // TZ_3
 //   #####.
 //   ....##
@@ -2016,7 +2426,7 @@ static const Glyph TZ_2 = {6, 7, 11, TZ_2_ROWS};
 //   ....##
 //   #####.
 static const uint32_t TZ_3_ROWS[] = {0x3e, 0x3, 0x3, 0x1e, 0x3, 0x3, 0x3e};
-static const Glyph TZ_3 = {6, 7, 11, TZ_3_ROWS};
+static const Glyph TZ_3 = {6, 7, 13, TZ_3_ROWS};
 // TZ_4
 //   ...##.
 //   ..###.
@@ -2026,7 +2436,7 @@ static const Glyph TZ_3 = {6, 7, 11, TZ_3_ROWS};
 //   ...##.
 //   ...##.
 static const uint32_t TZ_4_ROWS[] = {0x6, 0xe, 0x1e, 0x36, 0x3f, 0x6, 0x6};
-static const Glyph TZ_4 = {6, 7, 11, TZ_4_ROWS};
+static const Glyph TZ_4 = {6, 7, 13, TZ_4_ROWS};
 // TZ_5
 //   ######
 //   ##....
@@ -2036,7 +2446,7 @@ static const Glyph TZ_4 = {6, 7, 11, TZ_4_ROWS};
 //   ##..##
 //   .####.
 static const uint32_t TZ_5_ROWS[] = {0x3f, 0x30, 0x3e, 0x3, 0x3, 0x33, 0x1e};
-static const Glyph TZ_5 = {6, 7, 11, TZ_5_ROWS};
+static const Glyph TZ_5 = {6, 7, 13, TZ_5_ROWS};
 // TZ_6
 //   .####.
 //   ##....
@@ -2046,7 +2456,7 @@ static const Glyph TZ_5 = {6, 7, 11, TZ_5_ROWS};
 //   ##..##
 //   .####.
 static const uint32_t TZ_6_ROWS[] = {0x1e, 0x30, 0x30, 0x3e, 0x33, 0x33, 0x1e};
-static const Glyph TZ_6 = {6, 7, 11, TZ_6_ROWS};
+static const Glyph TZ_6 = {6, 7, 13, TZ_6_ROWS};
 // TZ_7
 //   ######
 //   ....##
@@ -2056,7 +2466,7 @@ static const Glyph TZ_6 = {6, 7, 11, TZ_6_ROWS};
 //   ..##..
 //   ..##..
 static const uint32_t TZ_7_ROWS[] = {0x3f, 0x3, 0x6, 0xc, 0xc, 0xc, 0xc};
-static const Glyph TZ_7 = {6, 7, 11, TZ_7_ROWS};
+static const Glyph TZ_7 = {6, 7, 13, TZ_7_ROWS};
 // TZ_8
 //   .####.
 //   ##..##
@@ -2066,7 +2476,7 @@ static const Glyph TZ_7 = {6, 7, 11, TZ_7_ROWS};
 //   ##..##
 //   .####.
 static const uint32_t TZ_8_ROWS[] = {0x1e, 0x33, 0x33, 0x1e, 0x33, 0x33, 0x1e};
-static const Glyph TZ_8 = {6, 7, 11, TZ_8_ROWS};
+static const Glyph TZ_8 = {6, 7, 13, TZ_8_ROWS};
 // TZ_9
 //   .####.
 //   ##..##
@@ -2076,7 +2486,7 @@ static const Glyph TZ_8 = {6, 7, 11, TZ_8_ROWS};
 //   ....##
 //   .####.
 static const uint32_t TZ_9_ROWS[] = {0x1e, 0x33, 0x33, 0x1f, 0x3, 0x3, 0x1e};
-static const Glyph TZ_9 = {6, 7, 11, TZ_9_ROWS};
+static const Glyph TZ_9 = {6, 7, 13, TZ_9_ROWS};
 // TZ_PLUS
 //   ......
 //   ..##..
@@ -2086,7 +2496,7 @@ static const Glyph TZ_9 = {6, 7, 11, TZ_9_ROWS};
 //   ..##..
 //   ......
 static const uint32_t TZ_PLUS_ROWS[] = {0x0, 0xc, 0xc, 0x3f, 0xc, 0xc, 0x0};
-static const Glyph TZ_PLUS = {6, 7, 11, TZ_PLUS_ROWS};
+static const Glyph TZ_PLUS = {6, 7, 13, TZ_PLUS_ROWS};
 // TZ_MINUS
 //   ......
 //   ......
@@ -2096,7 +2506,7 @@ static const Glyph TZ_PLUS = {6, 7, 11, TZ_PLUS_ROWS};
 //   ......
 //   ......
 static const uint32_t TZ_MINUS_ROWS[] = {0x0, 0x0, 0x0, 0x3f, 0x0, 0x0, 0x0};
-static const Glyph TZ_MINUS = {6, 7, 11, TZ_MINUS_ROWS};
+static const Glyph TZ_MINUS = {6, 7, 13, TZ_MINUS_ROWS};
 // LABEL_REV
 //   ...#..
 //   ..##..
@@ -2126,7 +2536,7 @@ static const Glyph TZ_MINUS = {6, 7, 11, TZ_MINUS_ROWS};
 //   ######
 //   ######
 static const uint32_t LABEL_REV_ROWS[] = {0x4, 0xc, 0x1c, 0x1c, 0xc, 0x4, 0x0, 0x38, 0x3e, 0x7, 0x7, 0x3e, 0x38, 0x0, 0x21, 0x25, 0x25, 0x25, 0x3f, 0x3f, 0x0, 0x19, 0x3f, 0x26, 0x24, 0x3f, 0x3f};
-static const Glyph LABEL_REV = {6, 27, 24, LABEL_REV_ROWS};
+static const Glyph LABEL_REV = {6, 27, 26, LABEL_REV_ROWS};
 // LABEL_UP
 //   ..#...
 //   ..##..
@@ -2149,7 +2559,7 @@ static const Glyph LABEL_REV = {6, 27, 24, LABEL_REV_ROWS};
 //   ..####
 //   ...##.
 static const uint32_t LABEL_UP_ROWS[] = {0x8, 0xc, 0xe, 0xe, 0xc, 0x8, 0x0, 0x1f, 0x3f, 0x20, 0x20, 0x3f, 0x1f, 0x0, 0x3f, 0x3f, 0x9, 0x9, 0xf, 0x6};
-static const Glyph LABEL_UP = {6, 20, 25, LABEL_UP_ROWS};
+static const Glyph LABEL_UP = {6, 20, 27, LABEL_UP_ROWS};
 // LABEL_RUN
 //   ..#...
 //   ..##..
@@ -2158,7 +2568,7 @@ static const Glyph LABEL_UP = {6, 20, 25, LABEL_UP_ROWS};
 //   ..##..
 //   ..#...
 static const uint32_t LABEL_RUN_ROWS[] = {0x8, 0xc, 0xe, 0xe, 0xc, 0x8};
-static const Glyph LABEL_RUN = {6, 6, 26, LABEL_RUN_ROWS};
+static const Glyph LABEL_RUN = {6, 6, 28, LABEL_RUN_ROWS};
 // LABEL_DOWN
 //   ######
 //   ######
@@ -2197,7 +2607,7 @@ static const Glyph LABEL_RUN = {6, 6, 26, LABEL_RUN_ROWS};
 //   ..##..
 //   ..#...
 static const uint32_t LABEL_DOWN_ROWS[] = {0x3f, 0x3f, 0x21, 0x21, 0x3f, 0x1e, 0x0, 0x1e, 0x3f, 0x21, 0x21, 0x3f, 0x1e, 0x0, 0xf, 0x3f, 0x30, 0x1c, 0x1c, 0x30, 0x3f, 0xf, 0x0, 0x3f, 0x3f, 0x6, 0xc, 0x3f, 0x3f, 0x0, 0x8, 0xc, 0xe, 0xe, 0xc, 0x8};
-static const Glyph LABEL_DOWN = {6, 36, 27, LABEL_DOWN_ROWS};
+static const Glyph LABEL_DOWN = {6, 36, 29, LABEL_DOWN_ROWS};
 
 static const Glyph *tz_glyph(char c) {
   switch (c) {
@@ -2260,7 +2670,7 @@ static const Glyph *tz_glyph(char c) {
 //   .###################.
 //   ..#################..
 static const uint32_t BOOT21_G_ROWS[] = {0x7fffc, 0xffffe, 0x1fffff, 0x1f001f, 0x1f0000, 0x1f0000, 0x1f07ff, 0x1f07ff, 0x1f07ff, 0x1f001f, 0x1f001f, 0x1f001f, 0x1fffff, 0xffffe, 0x7fffc};
-static const Glyph BOOT21_G = {21, 15, 15, BOOT21_G_ROWS};
+static const Glyph BOOT21_G = {21, 15, 17, BOOT21_G_ROWS};
 // BOOT21_S
 //   ..#################..
 //   .###################.
@@ -2278,7 +2688,7 @@ static const Glyph BOOT21_G = {21, 15, 15, BOOT21_G_ROWS};
 //   .###################.
 //   ..#################..
 static const uint32_t BOOT21_S_ROWS[] = {0x7fffc, 0xffffe, 0x1fffff, 0x1f001f, 0x1f0000, 0x1f0000, 0x1ffffc, 0x1ffffe, 0x7ffff, 0x1f, 0x1f, 0x1f001f, 0x1fffff, 0xffffe, 0x7fffc};
-static const Glyph BOOT21_S = {21, 15, 15, BOOT21_S_ROWS};
+static const Glyph BOOT21_S = {21, 15, 17, BOOT21_S_ROWS};
 // BOOT21_H
 //   #####...........#####
 //   #####...........#####
@@ -2296,7 +2706,7 @@ static const Glyph BOOT21_S = {21, 15, 15, BOOT21_S_ROWS};
 //   #####...........#####
 //   #####...........#####
 static const uint32_t BOOT21_H_ROWS[] = {0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1fffff, 0x1fffff, 0x1fffff, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f};
-static const Glyph BOOT21_H = {21, 15, 15, BOOT21_H_ROWS};
+static const Glyph BOOT21_H = {21, 15, 17, BOOT21_H_ROWS};
 // BOOT21_O
 //   ..#################..
 //   .###################.
@@ -2314,7 +2724,7 @@ static const Glyph BOOT21_H = {21, 15, 15, BOOT21_H_ROWS};
 //   .###################.
 //   ..#################..
 static const uint32_t BOOT21_O_ROWS[] = {0x7fffc, 0xffffe, 0x1fffff, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1fffff, 0xffffe, 0x7fffc};
-static const Glyph BOOT21_O = {21, 15, 15, BOOT21_O_ROWS};
+static const Glyph BOOT21_O = {21, 15, 17, BOOT21_O_ROWS};
 // BOOT21_C
 //   ..#################..
 //   .###################.
@@ -2332,7 +2742,7 @@ static const Glyph BOOT21_O = {21, 15, 15, BOOT21_O_ROWS};
 //   .###################.
 //   ..#################..
 static const uint32_t BOOT21_C_ROWS[] = {0x7fffc, 0xffffe, 0x1fffff, 0x1f001f, 0x1f001f, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f001f, 0x1f001f, 0x1f001f, 0x1fffff, 0xffffe, 0x7fffc};
-static const Glyph BOOT21_C = {21, 15, 15, BOOT21_C_ROWS};
+static const Glyph BOOT21_C = {21, 15, 17, BOOT21_C_ROWS};
 // BOOT21_K
 //   #####.........#######
 //   #####........#######.
@@ -2350,7 +2760,7 @@ static const Glyph BOOT21_C = {21, 15, 15, BOOT21_C_ROWS};
 //   #####........#######.
 //   #####.........#######
 static const uint32_t BOOT21_K_ROWS[] = {0x1f007f, 0x1f00fe, 0x1f01fc, 0x1f03f8, 0x1f07f0, 0x1fffe0, 0x1fffc0, 0x1fff80, 0x1fffc0, 0x1fffe0, 0x1f07f0, 0x1f03f8, 0x1f01fc, 0x1f00fe, 0x1f007f};
-static const Glyph BOOT21_K = {21, 15, 15, BOOT21_K_ROWS};
+static const Glyph BOOT21_K = {21, 15, 17, BOOT21_K_ROWS};
 // BOOT21_MINUS
 //   ............
 //   ............
@@ -2368,7 +2778,7 @@ static const Glyph BOOT21_K = {21, 15, 15, BOOT21_K_ROWS};
 //   ............
 //   ............
 static const uint32_t BOOT21_MINUS_ROWS[] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0xfff, 0xfff, 0xfff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-static const Glyph BOOT21_MINUS = {12, 15, 14, BOOT21_MINUS_ROWS};
+static const Glyph BOOT21_MINUS = {12, 15, 16, BOOT21_MINUS_ROWS};
 // BOOT21_P
 //   ###################..
 //   ####################.
@@ -2386,7 +2796,7 @@ static const Glyph BOOT21_MINUS = {12, 15, 14, BOOT21_MINUS_ROWS};
 //   #####................
 //   #####................
 static const uint32_t BOOT21_P_ROWS[] = {0x1ffffc, 0x1ffffe, 0x1fffff, 0x1f001f, 0x1f001f, 0x1f001f, 0x1fffff, 0x1ffffe, 0x1ffffc, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000};
-static const Glyph BOOT21_P = {21, 15, 15, BOOT21_P_ROWS};
+static const Glyph BOOT21_P = {21, 15, 17, BOOT21_P_ROWS};
 // BOOT21_E
 //   #####################
 //   #####################
@@ -2404,7 +2814,7 @@ static const Glyph BOOT21_P = {21, 15, 15, BOOT21_P_ROWS};
 //   #####################
 //   #####################
 static const uint32_t BOOT21_E_ROWS[] = {0x1fffff, 0x1fffff, 0x1fffff, 0x1f0000, 0x1f0000, 0x1f0000, 0x1ffff8, 0x1ffff8, 0x1ffff8, 0x1f0000, 0x1f0000, 0x1f0000, 0x1fffff, 0x1fffff, 0x1fffff};
-static const Glyph BOOT21_E = {21, 15, 15, BOOT21_E_ROWS};
+static const Glyph BOOT21_E = {21, 15, 17, BOOT21_E_ROWS};
 // BOOT21_B
 //   ###################..
 //   ####################.
@@ -2422,7 +2832,7 @@ static const Glyph BOOT21_E = {21, 15, 15, BOOT21_E_ROWS};
 //   ####################.
 //   ###################..
 static const uint32_t BOOT21_B_ROWS[] = {0x1ffffc, 0x1ffffe, 0x1fffff, 0x1f001f, 0x1f001f, 0x1f001f, 0x1ffffe, 0x1ffffc, 0x1ffffe, 0x1f001f, 0x1f001f, 0x1f001f, 0x1fffff, 0x1ffffe, 0x1ffffc};
-static const Glyph BOOT21_B = {21, 15, 15, BOOT21_B_ROWS};
+static const Glyph BOOT21_B = {21, 15, 17, BOOT21_B_ROWS};
 // BOOT21_L
 //   #####................
 //   #####................
@@ -2440,7 +2850,7 @@ static const Glyph BOOT21_B = {21, 15, 15, BOOT21_B_ROWS};
 //   #####################
 //   #####################
 static const uint32_t BOOT21_L_ROWS[] = {0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1fffff, 0x1fffff, 0x1fffff};
-static const Glyph BOOT21_L = {21, 15, 15, BOOT21_L_ROWS};
+static const Glyph BOOT21_L = {21, 15, 17, BOOT21_L_ROWS};
 // BOOT21_A
 //   ...###############...
 //   ..#################..
@@ -2458,7 +2868,7 @@ static const Glyph BOOT21_L = {21, 15, 15, BOOT21_L_ROWS};
 //   #####...........#####
 //   #####...........#####
 static const uint32_t BOOT21_A_ROWS[] = {0x3fff8, 0x7fffc, 0xffffe, 0x1ff1ff, 0x1f803f, 0x1fe07f, 0x1fffff, 0x1fffff, 0x1fffff, 0x1fe07f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f};
-static const Glyph BOOT21_A = {21, 15, 15, BOOT21_A_ROWS};
+static const Glyph BOOT21_A = {21, 15, 17, BOOT21_A_ROWS};
 // BOOT21_D
 //   ##################...
 //   ###################..
@@ -2476,7 +2886,7 @@ static const Glyph BOOT21_A = {21, 15, 15, BOOT21_A_ROWS};
 //   ###################..
 //   ##################...
 static const uint32_t BOOT21_D_ROWS[] = {0x1ffff8, 0x1ffffc, 0x1ffffe, 0x1ff1ff, 0x1f803f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f803f, 0x1ff1ff, 0x1ffffe, 0x1ffffc, 0x1ffff8};
-static const Glyph BOOT21_D = {21, 15, 15, BOOT21_D_ROWS};
+static const Glyph BOOT21_D = {21, 15, 17, BOOT21_D_ROWS};
 // BOOT21_F
 //   #####################
 //   #####################
@@ -2494,7 +2904,7 @@ static const Glyph BOOT21_D = {21, 15, 15, BOOT21_D_ROWS};
 //   #####................
 //   #####................
 static const uint32_t BOOT21_F_ROWS[] = {0x1fffff, 0x1fffff, 0x1fffff, 0x1ff000, 0x1f8000, 0x1fe000, 0x1ffff8, 0x1ffff8, 0x1ffff8, 0x1fe000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000, 0x1f0000};
-static const Glyph BOOT21_F = {21, 15, 15, BOOT21_F_ROWS};
+static const Glyph BOOT21_F = {21, 15, 17, BOOT21_F_ROWS};
 // BOOT21_I
 //   #####################
 //   #####################
@@ -2512,7 +2922,7 @@ static const Glyph BOOT21_F = {21, 15, 15, BOOT21_F_ROWS};
 //   #####################
 //   #####################
 static const uint32_t BOOT21_I_ROWS[] = {0x1fffff, 0x1fffff, 0x1fffff, 0x1fff0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0x1fff0, 0x1fffff, 0x1fffff, 0x1fffff};
-static const Glyph BOOT21_I = {21, 15, 15, BOOT21_I_ROWS};
+static const Glyph BOOT21_I = {21, 15, 17, BOOT21_I_ROWS};
 // BOOT21_J
 //   ................#####
 //   ................#####
@@ -2530,7 +2940,7 @@ static const Glyph BOOT21_I = {21, 15, 15, BOOT21_I_ROWS};
 //   ..#################..
 //   ...###############...
 static const uint32_t BOOT21_J_ROWS[] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f001f, 0x1f803f, 0x1ff1ff, 0xffffe, 0x7fffc, 0x3fff8};
-static const Glyph BOOT21_J = {21, 15, 15, BOOT21_J_ROWS};
+static const Glyph BOOT21_J = {21, 15, 17, BOOT21_J_ROWS};
 // BOOT21_M
 //   #####...........#####
 //   ######.........######
@@ -2548,7 +2958,7 @@ static const Glyph BOOT21_J = {21, 15, 15, BOOT21_J_ROWS};
 //   #####...........#####
 //   #####...........#####
 static const uint32_t BOOT21_M_ROWS[] = {0x1f001f, 0x1f803f, 0x1fc07f, 0x1fe0ff, 0x1fe0ff, 0x1f1f1f, 0x1f1f1f, 0x1f1f1f, 0x1f1f1f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f};
-static const Glyph BOOT21_M = {21, 15, 15, BOOT21_M_ROWS};
+static const Glyph BOOT21_M = {21, 15, 17, BOOT21_M_ROWS};
 // BOOT21_N
 //   ######..........#####
 //   ########........#####
@@ -2566,7 +2976,7 @@ static const Glyph BOOT21_M = {21, 15, 15, BOOT21_M_ROWS};
 //   #####...........#####
 //   #####...........#####
 static const uint32_t BOOT21_N_ROWS[] = {0x1f801f, 0x1fe01f, 0x1ff81f, 0x1ffc1f, 0x1ffc1f, 0x1fffff, 0x1f03ff, 0x1f03ff, 0x1f03ff, 0x1f007f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f};
-static const Glyph BOOT21_N = {21, 15, 15, BOOT21_N_ROWS};
+static const Glyph BOOT21_N = {21, 15, 17, BOOT21_N_ROWS};
 // BOOT21_Q
 //   ...###############...
 //   ..#################..
@@ -2584,7 +2994,7 @@ static const Glyph BOOT21_N = {21, 15, 15, BOOT21_N_ROWS};
 //   ..##############..###
 //   ...#############..###
 static const uint32_t BOOT21_Q_ROWS[] = {0x3fff8, 0x7fffc, 0xffffe, 0x1ff1ff, 0x1f803f, 0x1f001f, 0x1f003f, 0x1f007f, 0x1f01ff, 0x1f03ff, 0x1f801f, 0x1ff01f, 0xfffe7, 0x7ffe7, 0x3ffe7};
-static const Glyph BOOT21_Q = {21, 15, 15, BOOT21_Q_ROWS};
+static const Glyph BOOT21_Q = {21, 15, 17, BOOT21_Q_ROWS};
 // BOOT21_R
 //   ##################...
 //   ###################..
@@ -2602,7 +3012,7 @@ static const Glyph BOOT21_Q = {21, 15, 15, BOOT21_Q_ROWS};
 //   #####...........#####
 //   #####...........#####
 static const uint32_t BOOT21_R_ROWS[] = {0x1ffff8, 0x1ffffc, 0x1ffffe, 0x1ff1ff, 0x1f803f, 0x1fe07f, 0x1ffffe, 0x1ffffc, 0x1ffff8, 0x1f03fc, 0x1f01ff, 0x1f003f, 0x1f001f, 0x1f001f, 0x1f001f};
-static const Glyph BOOT21_R = {21, 15, 15, BOOT21_R_ROWS};
+static const Glyph BOOT21_R = {21, 15, 17, BOOT21_R_ROWS};
 // BOOT21_T
 //   #####################
 //   #####################
@@ -2620,7 +3030,7 @@ static const Glyph BOOT21_R = {21, 15, 15, BOOT21_R_ROWS};
 //   .....###########.....
 //   .....###########.....
 static const uint32_t BOOT21_T_ROWS[] = {0x1fffff, 0x1fffff, 0x1fffff, 0x1fff0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0};
-static const Glyph BOOT21_T = {21, 15, 15, BOOT21_T_ROWS};
+static const Glyph BOOT21_T = {21, 15, 17, BOOT21_T_ROWS};
 // BOOT21_U
 //   #####...........#####
 //   #####...........#####
@@ -2638,7 +3048,7 @@ static const Glyph BOOT21_T = {21, 15, 15, BOOT21_T_ROWS};
 //   ..#################..
 //   ...###############...
 static const uint32_t BOOT21_U_ROWS[] = {0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f803f, 0x1ff1ff, 0xffffe, 0x7fffc, 0x3fff8};
-static const Glyph BOOT21_U = {21, 15, 15, BOOT21_U_ROWS};
+static const Glyph BOOT21_U = {21, 15, 17, BOOT21_U_ROWS};
 // BOOT21_V
 //   #####...........#####
 //   #####...........#####
@@ -2656,7 +3066,7 @@ static const Glyph BOOT21_U = {21, 15, 15, BOOT21_U_ROWS};
 //   ....#############....
 //   .....###########.....
 static const uint32_t BOOT21_V_ROWS[] = {0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f803f, 0x1fe07f, 0x1ff9ff, 0x7fffc, 0x3fff8, 0x3fff8, 0x3fff8, 0x1fff0, 0xffe0};
-static const Glyph BOOT21_V = {21, 15, 15, BOOT21_V_ROWS};
+static const Glyph BOOT21_V = {21, 15, 17, BOOT21_V_ROWS};
 // BOOT21_W
 //   #####...........#####
 //   #####...........#####
@@ -2674,7 +3084,7 @@ static const Glyph BOOT21_V = {21, 15, 15, BOOT21_V_ROWS};
 //   ######.........######
 //   #####...........#####
 static const uint32_t BOOT21_W_ROWS[] = {0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f1f1f, 0x1f1f1f, 0x1f1f1f, 0x1f1f1f, 0x1fe0ff, 0x1fe0ff, 0x1fc07f, 0x1f803f, 0x1f001f};
-static const Glyph BOOT21_W = {21, 15, 15, BOOT21_W_ROWS};
+static const Glyph BOOT21_W = {21, 15, 17, BOOT21_W_ROWS};
 // BOOT21_X
 //   #####...........#####
 //   #####...........#####
@@ -2692,7 +3102,7 @@ static const Glyph BOOT21_W = {21, 15, 15, BOOT21_W_ROWS};
 //   #####...........#####
 //   #####...........#####
 static const uint32_t BOOT21_X_ROWS[] = {0x1f001f, 0x1f001f, 0x1f001f, 0x1f803f, 0x1ff1ff, 0x7fffc, 0xffe0, 0xffe0, 0xffe0, 0x7fffc, 0x1ff1ff, 0x1f803f, 0x1f001f, 0x1f001f, 0x1f001f};
-static const Glyph BOOT21_X = {21, 15, 15, BOOT21_X_ROWS};
+static const Glyph BOOT21_X = {21, 15, 17, BOOT21_X_ROWS};
 // BOOT21_Y
 //   #####...........#####
 //   #####...........#####
@@ -2710,7 +3120,7 @@ static const Glyph BOOT21_X = {21, 15, 15, BOOT21_X_ROWS};
 //   .....###########.....
 //   .....###########.....
 static const uint32_t BOOT21_Y_ROWS[] = {0x1f001f, 0x1f001f, 0x1f001f, 0x1f803f, 0x1ff1ff, 0x7fffc, 0x3fff8, 0x1fff0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0};
-static const Glyph BOOT21_Y = {21, 15, 15, BOOT21_Y_ROWS};
+static const Glyph BOOT21_Y = {21, 15, 17, BOOT21_Y_ROWS};
 // BOOT21_Z
 //   #####################
 //   #####################
@@ -2728,7 +3138,7 @@ static const Glyph BOOT21_Y = {21, 15, 15, BOOT21_Y_ROWS};
 //   #####################
 //   #####################
 static const uint32_t BOOT21_Z_ROWS[] = {0x1fffff, 0x1fffff, 0x1fffff, 0x1f, 0x1f, 0x1ffc, 0xfff8, 0x1fff0, 0x3ffe0, 0x7ff00, 0x1f0000, 0x1f0000, 0x1fffff, 0x1fffff, 0x1fffff};
-static const Glyph BOOT21_Z = {21, 15, 15, BOOT21_Z_ROWS};
+static const Glyph BOOT21_Z = {21, 15, 17, BOOT21_Z_ROWS};
 // BOOT21_0
 //   ...###############...
 //   ..#################..
@@ -2746,7 +3156,7 @@ static const Glyph BOOT21_Z = {21, 15, 15, BOOT21_Z_ROWS};
 //   ..#################..
 //   ...###############...
 static const uint32_t BOOT21_0_ROWS[] = {0x3fff8, 0x7fffc, 0xffffe, 0x1ff1ff, 0x1f803f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f001f, 0x1f803f, 0x1ff1ff, 0xffffe, 0x7fffc, 0x3fff8};
-static const Glyph BOOT21_0 = {21, 15, 15, BOOT21_0_ROWS};
+static const Glyph BOOT21_0 = {21, 15, 17, BOOT21_0_ROWS};
 // BOOT21_1
 //   .....###########.....
 //   ....############.....
@@ -2764,7 +3174,7 @@ static const Glyph BOOT21_0 = {21, 15, 15, BOOT21_0_ROWS};
 //   ...###############...
 //   ...###############...
 static const uint32_t BOOT21_1_ROWS[] = {0xffe0, 0x1ffe0, 0x3ffe0, 0x3ffe0, 0x3ffe0, 0x1ffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0x1fff0, 0x3fff8, 0x3fff8, 0x3fff8};
-static const Glyph BOOT21_1 = {21, 15, 15, BOOT21_1_ROWS};
+static const Glyph BOOT21_1 = {21, 15, 17, BOOT21_1_ROWS};
 // BOOT21_2
 //   ...###############...
 //   ..#################..
@@ -2782,7 +3192,7 @@ static const Glyph BOOT21_1 = {21, 15, 15, BOOT21_1_ROWS};
 //   #####################
 //   #####################
 static const uint32_t BOOT21_2_ROWS[] = {0x3fff8, 0x7fffc, 0xffffe, 0x1ff1ff, 0x1f803f, 0x7f, 0x7fe, 0x1ffc, 0x7ff8, 0x1fff0, 0x7fc00, 0xffc00, 0x1fffff, 0x1fffff, 0x1fffff};
-static const Glyph BOOT21_2 = {21, 15, 15, BOOT21_2_ROWS};
+static const Glyph BOOT21_2 = {21, 15, 17, BOOT21_2_ROWS};
 // BOOT21_3
 //   ##################...
 //   ###################..
@@ -2800,7 +3210,7 @@ static const Glyph BOOT21_2 = {21, 15, 15, BOOT21_2_ROWS};
 //   ###################..
 //   ##################...
 static const uint32_t BOOT21_3_ROWS[] = {0x1ffff8, 0x1ffffc, 0x1ffffe, 0x1ff, 0x3f, 0x7f, 0x3fff8, 0x3fff8, 0x3fff8, 0x7f, 0x3f, 0x1ff, 0x1ffffe, 0x1ffffc, 0x1ffff8};
-static const Glyph BOOT21_3 = {21, 15, 15, BOOT21_3_ROWS};
+static const Glyph BOOT21_3 = {21, 15, 17, BOOT21_3_ROWS};
 // BOOT21_4
 //   ..........########...
 //   ........##########...
@@ -2818,7 +3228,7 @@ static const Glyph BOOT21_3 = {21, 15, 15, BOOT21_3_ROWS};
 //   ...........#######...
 //   ...........#######...
 static const uint32_t BOOT21_4_ROWS[] = {0x7f8, 0x1ff8, 0x7ff8, 0xfff8, 0x1fff8, 0x7fff8, 0x1f03f8, 0x1f03fc, 0x1f03fe, 0x1fffff, 0x3ffe, 0x7fc, 0x3f8, 0x3f8, 0x3f8};
-static const Glyph BOOT21_4 = {21, 15, 15, BOOT21_4_ROWS};
+static const Glyph BOOT21_4 = {21, 15, 17, BOOT21_4_ROWS};
 // BOOT21_5
 //   #####################
 //   #####################
@@ -2836,7 +3246,7 @@ static const Glyph BOOT21_4 = {21, 15, 15, BOOT21_4_ROWS};
 //   ..#################..
 //   ...###############...
 static const uint32_t BOOT21_5_ROWS[] = {0x1fffff, 0x1fffff, 0x1fffff, 0x1f0000, 0x1f0000, 0x1ffffc, 0x1ff, 0x7f, 0x3f, 0x1f, 0x1f803f, 0x1ff1ff, 0xffffe, 0x7fffc, 0x3fff8};
-static const Glyph BOOT21_5 = {21, 15, 15, BOOT21_5_ROWS};
+static const Glyph BOOT21_5 = {21, 15, 17, BOOT21_5_ROWS};
 // BOOT21_6
 //   ...###############...
 //   ..################...
@@ -2854,7 +3264,7 @@ static const Glyph BOOT21_5 = {21, 15, 15, BOOT21_5_ROWS};
 //   ..#################..
 //   ...###############...
 static const uint32_t BOOT21_6_ROWS[] = {0x3fff8, 0x7fff8, 0xffff8, 0x1ff000, 0x1f8000, 0x1fe000, 0x1ffff8, 0x1ffffc, 0x1ffffe, 0x1fe07f, 0x1f803f, 0x1ff1ff, 0xffffe, 0x7fffc, 0x3fff8};
-static const Glyph BOOT21_6 = {21, 15, 15, BOOT21_6_ROWS};
+static const Glyph BOOT21_6 = {21, 15, 17, BOOT21_6_ROWS};
 // BOOT21_7
 //   #####################
 //   #####################
@@ -2872,7 +3282,7 @@ static const Glyph BOOT21_6 = {21, 15, 15, BOOT21_6_ROWS};
 //   .....###########.....
 //   .....###########.....
 static const uint32_t BOOT21_7_ROWS[] = {0x1fffff, 0x1fffff, 0x1fffff, 0x1f, 0x1f, 0x1ffc, 0xfff8, 0xfff0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0, 0xffe0};
-static const Glyph BOOT21_7 = {21, 15, 15, BOOT21_7_ROWS};
+static const Glyph BOOT21_7 = {21, 15, 17, BOOT21_7_ROWS};
 // BOOT21_8
 //   ...###############...
 //   ..#################..
@@ -2890,7 +3300,7 @@ static const Glyph BOOT21_7 = {21, 15, 15, BOOT21_7_ROWS};
 //   ..#################..
 //   ...###############...
 static const uint32_t BOOT21_8_ROWS[] = {0x3fff8, 0x7fffc, 0xffffe, 0x1ff1ff, 0x1f803f, 0x1fe07f, 0x3fff8, 0x3fff8, 0x3fff8, 0x1fe07f, 0x1f803f, 0x1ff1ff, 0xffffe, 0x7fffc, 0x3fff8};
-static const Glyph BOOT21_8 = {21, 15, 15, BOOT21_8_ROWS};
+static const Glyph BOOT21_8 = {21, 15, 17, BOOT21_8_ROWS};
 // BOOT21_9
 //   ...###############...
 //   ..#################..
@@ -2908,7 +3318,7 @@ static const Glyph BOOT21_8 = {21, 15, 15, BOOT21_8_ROWS};
 //   ...################..
 //   ...###############...
 static const uint32_t BOOT21_9_ROWS[] = {0x3fff8, 0x7fffc, 0xffffe, 0x1ff1ff, 0x1f803f, 0x1fe07f, 0xfffff, 0x7ffff, 0x3ffff, 0x7f, 0x3f, 0x1ff, 0x3fffe, 0x3fffc, 0x3fff8};
-static const Glyph BOOT21_9 = {21, 15, 15, BOOT21_9_ROWS};
+static const Glyph BOOT21_9 = {21, 15, 17, BOOT21_9_ROWS};
 // BOOT21_PLUS
 //   .....................
 //   .....................
@@ -2926,7 +3336,7 @@ static const Glyph BOOT21_9 = {21, 15, 15, BOOT21_9_ROWS};
 //   .....................
 //   .....................
 static const uint32_t BOOT21_PLUS_ROWS[] = {0x0, 0x0, 0x0, 0xffe0, 0xffe0, 0x1fff0, 0x1fffff, 0x1fffff, 0x1fffff, 0x1fff0, 0xffe0, 0xffe0, 0x0, 0x0, 0x0};
-static const Glyph BOOT21_PLUS = {21, 15, 15, BOOT21_PLUS_ROWS};
+static const Glyph BOOT21_PLUS = {21, 15, 17, BOOT21_PLUS_ROWS};
 static const Glyph *boot21_glyph(char c) {
   switch (c) {
     case 'G': return &BOOT21_G;
@@ -2988,7 +3398,7 @@ static const Glyph *boot21_glyph(char c) {
 //   .#################.
 //   ..###############..
 static const uint32_t BOOT19_G_ROWS[] = {0x1fffc, 0x3fffe, 0x7ffff, 0x7c01f, 0x7c000, 0x7c000, 0x7c3ff, 0x7c3ff, 0x7c3ff, 0x7c01f, 0x7c01f, 0x7c01f, 0x7ffff, 0x3fffe, 0x1fffc};
-static const Glyph BOOT19_G = {19, 15, 17, BOOT19_G_ROWS};
+static const Glyph BOOT19_G = {19, 15, 19, BOOT19_G_ROWS};
 // BOOT19_S
 //   ..###############..
 //   .#################.
@@ -3006,7 +3416,7 @@ static const Glyph BOOT19_G = {19, 15, 17, BOOT19_G_ROWS};
 //   .#################.
 //   ..###############..
 static const uint32_t BOOT19_S_ROWS[] = {0x1fffc, 0x3fffe, 0x7ffff, 0x7c01f, 0x7c000, 0x7c000, 0x7fffc, 0x7fffe, 0x1ffff, 0x1f, 0x1f, 0x7c01f, 0x7ffff, 0x3fffe, 0x1fffc};
-static const Glyph BOOT19_S = {19, 15, 17, BOOT19_S_ROWS};
+static const Glyph BOOT19_S = {19, 15, 19, BOOT19_S_ROWS};
 // BOOT19_H
 //   #####.........#####
 //   #####.........#####
@@ -3024,7 +3434,7 @@ static const Glyph BOOT19_S = {19, 15, 17, BOOT19_S_ROWS};
 //   #####.........#####
 //   #####.........#####
 static const uint32_t BOOT19_H_ROWS[] = {0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7ffff, 0x7ffff, 0x7ffff, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f};
-static const Glyph BOOT19_H = {19, 15, 17, BOOT19_H_ROWS};
+static const Glyph BOOT19_H = {19, 15, 19, BOOT19_H_ROWS};
 // BOOT19_O
 //   ..###############..
 //   .#################.
@@ -3042,7 +3452,7 @@ static const Glyph BOOT19_H = {19, 15, 17, BOOT19_H_ROWS};
 //   .#################.
 //   ..###############..
 static const uint32_t BOOT19_O_ROWS[] = {0x1fffc, 0x3fffe, 0x7ffff, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7ffff, 0x3fffe, 0x1fffc};
-static const Glyph BOOT19_O = {19, 15, 17, BOOT19_O_ROWS};
+static const Glyph BOOT19_O = {19, 15, 19, BOOT19_O_ROWS};
 // BOOT19_C
 //   ..###############..
 //   .#################.
@@ -3060,7 +3470,7 @@ static const Glyph BOOT19_O = {19, 15, 17, BOOT19_O_ROWS};
 //   .#################.
 //   ..###############..
 static const uint32_t BOOT19_C_ROWS[] = {0x1fffc, 0x3fffe, 0x7ffff, 0x7c01f, 0x7c01f, 0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7c01f, 0x7c01f, 0x7c01f, 0x7ffff, 0x3fffe, 0x1fffc};
-static const Glyph BOOT19_C = {19, 15, 17, BOOT19_C_ROWS};
+static const Glyph BOOT19_C = {19, 15, 19, BOOT19_C_ROWS};
 // BOOT19_K
 //   #####.......#######
 //   #####.......######.
@@ -3078,7 +3488,7 @@ static const Glyph BOOT19_C = {19, 15, 17, BOOT19_C_ROWS};
 //   #####.......######.
 //   #####.......#######
 static const uint32_t BOOT19_K_ROWS[] = {0x7c07f, 0x7c07e, 0x7c0fc, 0x7c1f8, 0x7c3f0, 0x7ffe0, 0x7ffc0, 0x7ff80, 0x7ffc0, 0x7ffe0, 0x7c3f0, 0x7c1f8, 0x7c0fc, 0x7c07e, 0x7c07f};
-static const Glyph BOOT19_K = {19, 15, 17, BOOT19_K_ROWS};
+static const Glyph BOOT19_K = {19, 15, 19, BOOT19_K_ROWS};
 // BOOT19_MINUS
 //   ...........
 //   ...........
@@ -3096,7 +3506,7 @@ static const Glyph BOOT19_K = {19, 15, 17, BOOT19_K_ROWS};
 //   ...........
 //   ...........
 static const uint32_t BOOT19_MINUS_ROWS[] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x7ff, 0x7ff, 0x7ff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-static const Glyph BOOT19_MINUS = {11, 15, 16, BOOT19_MINUS_ROWS};
+static const Glyph BOOT19_MINUS = {11, 15, 18, BOOT19_MINUS_ROWS};
 // BOOT19_P
 //   #################..
 //   ##################.
@@ -3114,7 +3524,7 @@ static const Glyph BOOT19_MINUS = {11, 15, 16, BOOT19_MINUS_ROWS};
 //   #####..............
 //   #####..............
 static const uint32_t BOOT19_P_ROWS[] = {0x7fffc, 0x7fffe, 0x7ffff, 0x7c01f, 0x7c01f, 0x7c01f, 0x7ffff, 0x7fffe, 0x7fffc, 0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7c000};
-static const Glyph BOOT19_P = {19, 15, 17, BOOT19_P_ROWS};
+static const Glyph BOOT19_P = {19, 15, 19, BOOT19_P_ROWS};
 // BOOT19_E
 //   ###################
 //   ###################
@@ -3132,7 +3542,7 @@ static const Glyph BOOT19_P = {19, 15, 17, BOOT19_P_ROWS};
 //   ###################
 //   ###################
 static const uint32_t BOOT19_E_ROWS[] = {0x7ffff, 0x7ffff, 0x7ffff, 0x7c000, 0x7c000, 0x7c000, 0x7fff8, 0x7fff8, 0x7fff8, 0x7c000, 0x7c000, 0x7c000, 0x7ffff, 0x7ffff, 0x7ffff};
-static const Glyph BOOT19_E = {19, 15, 17, BOOT19_E_ROWS};
+static const Glyph BOOT19_E = {19, 15, 19, BOOT19_E_ROWS};
 // BOOT19_B
 //   #################..
 //   ##################.
@@ -3150,7 +3560,7 @@ static const Glyph BOOT19_E = {19, 15, 17, BOOT19_E_ROWS};
 //   ##################.
 //   #################..
 static const uint32_t BOOT19_B_ROWS[] = {0x7fffc, 0x7fffe, 0x7ffff, 0x7c01f, 0x7c01f, 0x7c01f, 0x7fffe, 0x7fffc, 0x7fffe, 0x7c01f, 0x7c01f, 0x7c01f, 0x7ffff, 0x7fffe, 0x7fffc};
-static const Glyph BOOT19_B = {19, 15, 17, BOOT19_B_ROWS};
+static const Glyph BOOT19_B = {19, 15, 19, BOOT19_B_ROWS};
 // BOOT19_L
 //   #####..............
 //   #####..............
@@ -3168,7 +3578,7 @@ static const Glyph BOOT19_B = {19, 15, 17, BOOT19_B_ROWS};
 //   ###################
 //   ###################
 static const uint32_t BOOT19_L_ROWS[] = {0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7ffff, 0x7ffff, 0x7ffff};
-static const Glyph BOOT19_L = {19, 15, 17, BOOT19_L_ROWS};
+static const Glyph BOOT19_L = {19, 15, 19, BOOT19_L_ROWS};
 // BOOT19_A
 //   ...#############...
 //   ..###############..
@@ -3186,7 +3596,7 @@ static const Glyph BOOT19_L = {19, 15, 17, BOOT19_L_ROWS};
 //   #####.........#####
 //   #####.........#####
 static const uint32_t BOOT19_A_ROWS[] = {0xfff8, 0x1fffc, 0x3fffe, 0x7f8ff, 0x7e03f, 0x7f07f, 0x7ffff, 0x7ffff, 0x7ffff, 0x7f07f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f};
-static const Glyph BOOT19_A = {19, 15, 17, BOOT19_A_ROWS};
+static const Glyph BOOT19_A = {19, 15, 19, BOOT19_A_ROWS};
 // BOOT19_D
 //   ################...
 //   #################..
@@ -3204,7 +3614,7 @@ static const Glyph BOOT19_A = {19, 15, 17, BOOT19_A_ROWS};
 //   #################..
 //   ################...
 static const uint32_t BOOT19_D_ROWS[] = {0x7fff8, 0x7fffc, 0x7fffe, 0x7f8ff, 0x7e03f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7e03f, 0x7f8ff, 0x7fffe, 0x7fffc, 0x7fff8};
-static const Glyph BOOT19_D = {19, 15, 17, BOOT19_D_ROWS};
+static const Glyph BOOT19_D = {19, 15, 19, BOOT19_D_ROWS};
 // BOOT19_F
 //   ###################
 //   ###################
@@ -3222,7 +3632,7 @@ static const Glyph BOOT19_D = {19, 15, 17, BOOT19_D_ROWS};
 //   #####..............
 //   #####..............
 static const uint32_t BOOT19_F_ROWS[] = {0x7ffff, 0x7ffff, 0x7ffff, 0x7f800, 0x7e000, 0x7f000, 0x7fff8, 0x7fff8, 0x7fff8, 0x7f000, 0x7c000, 0x7c000, 0x7c000, 0x7c000, 0x7c000};
-static const Glyph BOOT19_F = {19, 15, 17, BOOT19_F_ROWS};
+static const Glyph BOOT19_F = {19, 15, 19, BOOT19_F_ROWS};
 // BOOT19_I
 //   ###################
 //   ###################
@@ -3240,7 +3650,7 @@ static const Glyph BOOT19_F = {19, 15, 17, BOOT19_F_ROWS};
 //   ###################
 //   ###################
 static const uint32_t BOOT19_I_ROWS[] = {0x7ffff, 0x7ffff, 0x7ffff, 0x7ff0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x7ff0, 0x7ffff, 0x7ffff, 0x7ffff};
-static const Glyph BOOT19_I = {19, 15, 17, BOOT19_I_ROWS};
+static const Glyph BOOT19_I = {19, 15, 19, BOOT19_I_ROWS};
 // BOOT19_J
 //   ..............#####
 //   ..............#####
@@ -3258,7 +3668,7 @@ static const Glyph BOOT19_I = {19, 15, 17, BOOT19_I_ROWS};
 //   ..###############..
 //   ...#############...
 static const uint32_t BOOT19_J_ROWS[] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x7c01f, 0x7e03f, 0x7f8ff, 0x3fffe, 0x1fffc, 0xfff8};
-static const Glyph BOOT19_J = {19, 15, 17, BOOT19_J_ROWS};
+static const Glyph BOOT19_J = {19, 15, 19, BOOT19_J_ROWS};
 // BOOT19_M
 //   #####.........#####
 //   ######.......######
@@ -3276,7 +3686,7 @@ static const Glyph BOOT19_J = {19, 15, 17, BOOT19_J_ROWS};
 //   #####.........#####
 //   #####.........#####
 static const uint32_t BOOT19_M_ROWS[] = {0x7c01f, 0x7e03f, 0x7f07f, 0x7f07f, 0x7f07f, 0x7cf9f, 0x7cf9f, 0x7cf9f, 0x7cf9f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f};
-static const Glyph BOOT19_M = {19, 15, 17, BOOT19_M_ROWS};
+static const Glyph BOOT19_M = {19, 15, 19, BOOT19_M_ROWS};
 // BOOT19_N
 //   ######........#####
 //   #######.......#####
@@ -3294,7 +3704,7 @@ static const Glyph BOOT19_M = {19, 15, 17, BOOT19_M_ROWS};
 //   #####.........#####
 //   #####.........#####
 static const uint32_t BOOT19_N_ROWS[] = {0x7e01f, 0x7f01f, 0x7fc1f, 0x7fe1f, 0x7fe1f, 0x7ffff, 0x7c1ff, 0x7c1ff, 0x7c1ff, 0x7c07f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f};
-static const Glyph BOOT19_N = {19, 15, 17, BOOT19_N_ROWS};
+static const Glyph BOOT19_N = {19, 15, 19, BOOT19_N_ROWS};
 // BOOT19_Q
 //   ...#############...
 //   ..###############..
@@ -3312,7 +3722,7 @@ static const Glyph BOOT19_N = {19, 15, 17, BOOT19_N_ROWS};
 //   ..############..###
 //   ...###########..###
 static const uint32_t BOOT19_Q_ROWS[] = {0xfff8, 0x1fffc, 0x3fffe, 0x7f8ff, 0x7e03f, 0x7c01f, 0x7c03f, 0x7c07f, 0x7c0ff, 0x7c1ff, 0x7e01f, 0x7f81f, 0x3ffe7, 0x1ffe7, 0xffe7};
-static const Glyph BOOT19_Q = {19, 15, 17, BOOT19_Q_ROWS};
+static const Glyph BOOT19_Q = {19, 15, 19, BOOT19_Q_ROWS};
 // BOOT19_R
 //   ################...
 //   #################..
@@ -3330,7 +3740,7 @@ static const Glyph BOOT19_Q = {19, 15, 17, BOOT19_Q_ROWS};
 //   #####.........#####
 //   #####.........#####
 static const uint32_t BOOT19_R_ROWS[] = {0x7fff8, 0x7fffc, 0x7fffe, 0x7f8ff, 0x7e03f, 0x7f07f, 0x7fffe, 0x7fffc, 0x7fff8, 0x7c1fc, 0x7c0ff, 0x7c03f, 0x7c01f, 0x7c01f, 0x7c01f};
-static const Glyph BOOT19_R = {19, 15, 17, BOOT19_R_ROWS};
+static const Glyph BOOT19_R = {19, 15, 19, BOOT19_R_ROWS};
 // BOOT19_T
 //   ###################
 //   ###################
@@ -3348,7 +3758,7 @@ static const Glyph BOOT19_R = {19, 15, 17, BOOT19_R_ROWS};
 //   .....#########.....
 //   .....#########.....
 static const uint32_t BOOT19_T_ROWS[] = {0x7ffff, 0x7ffff, 0x7ffff, 0x7ff0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0};
-static const Glyph BOOT19_T = {19, 15, 17, BOOT19_T_ROWS};
+static const Glyph BOOT19_T = {19, 15, 19, BOOT19_T_ROWS};
 // BOOT19_U
 //   #####.........#####
 //   #####.........#####
@@ -3366,7 +3776,7 @@ static const Glyph BOOT19_T = {19, 15, 17, BOOT19_T_ROWS};
 //   ..###############..
 //   ...#############...
 static const uint32_t BOOT19_U_ROWS[] = {0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7e03f, 0x7f8ff, 0x3fffe, 0x1fffc, 0xfff8};
-static const Glyph BOOT19_U = {19, 15, 17, BOOT19_U_ROWS};
+static const Glyph BOOT19_U = {19, 15, 19, BOOT19_U_ROWS};
 // BOOT19_V
 //   #####.........#####
 //   #####.........#####
@@ -3384,7 +3794,7 @@ static const Glyph BOOT19_U = {19, 15, 17, BOOT19_U_ROWS};
 //   ....###########....
 //   .....#########.....
 static const uint32_t BOOT19_V_ROWS[] = {0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7e03f, 0x7f07f, 0x7fcff, 0x1fffc, 0xfff8, 0xfff8, 0xfff8, 0x7ff0, 0x3fe0};
-static const Glyph BOOT19_V = {19, 15, 17, BOOT19_V_ROWS};
+static const Glyph BOOT19_V = {19, 15, 19, BOOT19_V_ROWS};
 // BOOT19_W
 //   #####.........#####
 //   #####.........#####
@@ -3402,7 +3812,7 @@ static const Glyph BOOT19_V = {19, 15, 17, BOOT19_V_ROWS};
 //   ######.......######
 //   #####.........#####
 static const uint32_t BOOT19_W_ROWS[] = {0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7cf9f, 0x7cf9f, 0x7cf9f, 0x7cf9f, 0x7f07f, 0x7f07f, 0x7f07f, 0x7e03f, 0x7c01f};
-static const Glyph BOOT19_W = {19, 15, 17, BOOT19_W_ROWS};
+static const Glyph BOOT19_W = {19, 15, 19, BOOT19_W_ROWS};
 // BOOT19_X
 //   #####.........#####
 //   #####.........#####
@@ -3420,7 +3830,7 @@ static const Glyph BOOT19_W = {19, 15, 17, BOOT19_W_ROWS};
 //   #####.........#####
 //   #####.........#####
 static const uint32_t BOOT19_X_ROWS[] = {0x7c01f, 0x7c01f, 0x7c01f, 0x7e03f, 0x7f8ff, 0x1fffc, 0x3fe0, 0x3fe0, 0x3fe0, 0x1fffc, 0x7f8ff, 0x7e03f, 0x7c01f, 0x7c01f, 0x7c01f};
-static const Glyph BOOT19_X = {19, 15, 17, BOOT19_X_ROWS};
+static const Glyph BOOT19_X = {19, 15, 19, BOOT19_X_ROWS};
 // BOOT19_Y
 //   #####.........#####
 //   #####.........#####
@@ -3438,7 +3848,7 @@ static const Glyph BOOT19_X = {19, 15, 17, BOOT19_X_ROWS};
 //   .....#########.....
 //   .....#########.....
 static const uint32_t BOOT19_Y_ROWS[] = {0x7c01f, 0x7c01f, 0x7c01f, 0x7e03f, 0x7f8ff, 0x1fffc, 0xfff8, 0x7ff0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0};
-static const Glyph BOOT19_Y = {19, 15, 17, BOOT19_Y_ROWS};
+static const Glyph BOOT19_Y = {19, 15, 19, BOOT19_Y_ROWS};
 // BOOT19_Z
 //   ###################
 //   ###################
@@ -3456,7 +3866,7 @@ static const Glyph BOOT19_Y = {19, 15, 17, BOOT19_Y_ROWS};
 //   ###################
 //   ###################
 static const uint32_t BOOT19_Z_ROWS[] = {0x7ffff, 0x7ffff, 0x7ffff, 0x1f, 0x1f, 0xffc, 0x3ff8, 0x7ff0, 0xffe0, 0x1ff80, 0x7c000, 0x7c000, 0x7ffff, 0x7ffff, 0x7ffff};
-static const Glyph BOOT19_Z = {19, 15, 17, BOOT19_Z_ROWS};
+static const Glyph BOOT19_Z = {19, 15, 19, BOOT19_Z_ROWS};
 // BOOT19_0
 //   ...#############...
 //   ..###############..
@@ -3474,7 +3884,7 @@ static const Glyph BOOT19_Z = {19, 15, 17, BOOT19_Z_ROWS};
 //   ..###############..
 //   ...#############...
 static const uint32_t BOOT19_0_ROWS[] = {0xfff8, 0x1fffc, 0x3fffe, 0x7f8ff, 0x7e03f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7c01f, 0x7e03f, 0x7f8ff, 0x3fffe, 0x1fffc, 0xfff8};
-static const Glyph BOOT19_0 = {19, 15, 17, BOOT19_0_ROWS};
+static const Glyph BOOT19_0 = {19, 15, 19, BOOT19_0_ROWS};
 // BOOT19_1
 //   .....#########.....
 //   ....##########.....
@@ -3492,7 +3902,7 @@ static const Glyph BOOT19_0 = {19, 15, 17, BOOT19_0_ROWS};
 //   ...#############...
 //   ...#############...
 static const uint32_t BOOT19_1_ROWS[] = {0x3fe0, 0x7fe0, 0xffe0, 0xffe0, 0xffe0, 0x7fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x7ff0, 0xfff8, 0xfff8, 0xfff8};
-static const Glyph BOOT19_1 = {19, 15, 17, BOOT19_1_ROWS};
+static const Glyph BOOT19_1 = {19, 15, 19, BOOT19_1_ROWS};
 // BOOT19_2
 //   ...#############...
 //   ..###############..
@@ -3510,7 +3920,7 @@ static const Glyph BOOT19_1 = {19, 15, 17, BOOT19_1_ROWS};
 //   ###################
 //   ###################
 static const uint32_t BOOT19_2_ROWS[] = {0xfff8, 0x1fffc, 0x3fffe, 0x7f8ff, 0x7e03f, 0x7f, 0x3fe, 0xffc, 0x1ff8, 0x7ff0, 0x1fe00, 0x3fe00, 0x7ffff, 0x7ffff, 0x7ffff};
-static const Glyph BOOT19_2 = {19, 15, 17, BOOT19_2_ROWS};
+static const Glyph BOOT19_2 = {19, 15, 19, BOOT19_2_ROWS};
 // BOOT19_3
 //   ################...
 //   #################..
@@ -3528,7 +3938,7 @@ static const Glyph BOOT19_2 = {19, 15, 17, BOOT19_2_ROWS};
 //   #################..
 //   ################...
 static const uint32_t BOOT19_3_ROWS[] = {0x7fff8, 0x7fffc, 0x7fffe, 0xff, 0x3f, 0x7f, 0xfff8, 0xfff8, 0xfff8, 0x7f, 0x3f, 0xff, 0x7fffe, 0x7fffc, 0x7fff8};
-static const Glyph BOOT19_3 = {19, 15, 17, BOOT19_3_ROWS};
+static const Glyph BOOT19_3 = {19, 15, 19, BOOT19_3_ROWS};
 // BOOT19_4
 //   .........#######...
 //   .......#########...
@@ -3546,7 +3956,7 @@ static const Glyph BOOT19_3 = {19, 15, 17, BOOT19_3_ROWS};
 //   ..........######...
 //   ..........######...
 static const uint32_t BOOT19_4_ROWS[] = {0x3f8, 0xff8, 0x1ff8, 0x3ff8, 0x7ff8, 0x1fff8, 0x7c1f8, 0x7c1fc, 0x7c1fe, 0x7ffff, 0xffe, 0x3fc, 0x1f8, 0x1f8, 0x1f8};
-static const Glyph BOOT19_4 = {19, 15, 17, BOOT19_4_ROWS};
+static const Glyph BOOT19_4 = {19, 15, 19, BOOT19_4_ROWS};
 // BOOT19_5
 //   ###################
 //   ###################
@@ -3564,7 +3974,7 @@ static const Glyph BOOT19_4 = {19, 15, 17, BOOT19_4_ROWS};
 //   ..###############..
 //   ...#############...
 static const uint32_t BOOT19_5_ROWS[] = {0x7ffff, 0x7ffff, 0x7ffff, 0x7c000, 0x7c000, 0x7fffc, 0xff, 0x7f, 0x3f, 0x1f, 0x7e03f, 0x7f8ff, 0x3fffe, 0x1fffc, 0xfff8};
-static const Glyph BOOT19_5 = {19, 15, 17, BOOT19_5_ROWS};
+static const Glyph BOOT19_5 = {19, 15, 19, BOOT19_5_ROWS};
 // BOOT19_6
 //   ...#############...
 //   ..##############...
@@ -3582,7 +3992,7 @@ static const Glyph BOOT19_5 = {19, 15, 17, BOOT19_5_ROWS};
 //   ..###############..
 //   ...#############...
 static const uint32_t BOOT19_6_ROWS[] = {0xfff8, 0x1fff8, 0x3fff8, 0x7f800, 0x7e000, 0x7f000, 0x7fff8, 0x7fffc, 0x7fffe, 0x7f07f, 0x7e03f, 0x7f8ff, 0x3fffe, 0x1fffc, 0xfff8};
-static const Glyph BOOT19_6 = {19, 15, 17, BOOT19_6_ROWS};
+static const Glyph BOOT19_6 = {19, 15, 19, BOOT19_6_ROWS};
 // BOOT19_7
 //   ###################
 //   ###################
@@ -3600,7 +4010,7 @@ static const Glyph BOOT19_6 = {19, 15, 17, BOOT19_6_ROWS};
 //   .....#########.....
 //   .....#########.....
 static const uint32_t BOOT19_7_ROWS[] = {0x7ffff, 0x7ffff, 0x7ffff, 0x1f, 0x1f, 0xffc, 0x3ff8, 0x3ff0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x3fe0};
-static const Glyph BOOT19_7 = {19, 15, 17, BOOT19_7_ROWS};
+static const Glyph BOOT19_7 = {19, 15, 19, BOOT19_7_ROWS};
 // BOOT19_8
 //   ...#############...
 //   ..###############..
@@ -3618,7 +4028,7 @@ static const Glyph BOOT19_7 = {19, 15, 17, BOOT19_7_ROWS};
 //   ..###############..
 //   ...#############...
 static const uint32_t BOOT19_8_ROWS[] = {0xfff8, 0x1fffc, 0x3fffe, 0x7f8ff, 0x7e03f, 0x7f07f, 0xfff8, 0xfff8, 0xfff8, 0x7f07f, 0x7e03f, 0x7f8ff, 0x3fffe, 0x1fffc, 0xfff8};
-static const Glyph BOOT19_8 = {19, 15, 17, BOOT19_8_ROWS};
+static const Glyph BOOT19_8 = {19, 15, 19, BOOT19_8_ROWS};
 // BOOT19_9
 //   ...#############...
 //   ..###############..
@@ -3636,7 +4046,7 @@ static const Glyph BOOT19_8 = {19, 15, 17, BOOT19_8_ROWS};
 //   ...##############..
 //   ...#############...
 static const uint32_t BOOT19_9_ROWS[] = {0xfff8, 0x1fffc, 0x3fffe, 0x7f8ff, 0x7e03f, 0x7f07f, 0x3ffff, 0x1ffff, 0xffff, 0x7f, 0x3f, 0xff, 0xfffe, 0xfffc, 0xfff8};
-static const Glyph BOOT19_9 = {19, 15, 17, BOOT19_9_ROWS};
+static const Glyph BOOT19_9 = {19, 15, 19, BOOT19_9_ROWS};
 // BOOT19_PLUS
 //   ...................
 //   ...................
@@ -3654,7 +4064,7 @@ static const Glyph BOOT19_9 = {19, 15, 17, BOOT19_9_ROWS};
 //   ...................
 //   ...................
 static const uint32_t BOOT19_PLUS_ROWS[] = {0x0, 0x0, 0x0, 0x3fe0, 0x3fe0, 0x7ff0, 0x7ffff, 0x7ffff, 0x7ffff, 0x7ff0, 0x3fe0, 0x3fe0, 0x0, 0x0, 0x0};
-static const Glyph BOOT19_PLUS = {19, 15, 17, BOOT19_PLUS_ROWS};
+static const Glyph BOOT19_PLUS = {19, 15, 19, BOOT19_PLUS_ROWS};
 static const Glyph *boot19_glyph(char c) {
   switch (c) {
     case 'G': return &BOOT19_G;
@@ -3716,7 +4126,7 @@ static const Glyph *boot19_glyph(char c) {
 //   .###############.
 //   ..#############..
 static const uint32_t BOOT17_G_ROWS[] = {0x7ffc, 0xfffe, 0x1ffff, 0x1f01f, 0x1f000, 0x1f000, 0x1f1ff, 0x1f1ff, 0x1f1ff, 0x1f01f, 0x1f01f, 0x1f01f, 0x1ffff, 0xfffe, 0x7ffc};
-static const Glyph BOOT17_G = {17, 15, 19, BOOT17_G_ROWS};
+static const Glyph BOOT17_G = {17, 15, 21, BOOT17_G_ROWS};
 // BOOT17_S
 //   ..#############..
 //   .###############.
@@ -3734,7 +4144,7 @@ static const Glyph BOOT17_G = {17, 15, 19, BOOT17_G_ROWS};
 //   .###############.
 //   ..#############..
 static const uint32_t BOOT17_S_ROWS[] = {0x7ffc, 0xfffe, 0x1ffff, 0x1f01f, 0x1f000, 0x1f000, 0x1fffc, 0x1fffe, 0x7fff, 0x1f, 0x1f, 0x1f01f, 0x1ffff, 0xfffe, 0x7ffc};
-static const Glyph BOOT17_S = {17, 15, 19, BOOT17_S_ROWS};
+static const Glyph BOOT17_S = {17, 15, 21, BOOT17_S_ROWS};
 // BOOT17_H
 //   #####.......#####
 //   #####.......#####
@@ -3752,7 +4162,7 @@ static const Glyph BOOT17_S = {17, 15, 19, BOOT17_S_ROWS};
 //   #####.......#####
 //   #####.......#####
 static const uint32_t BOOT17_H_ROWS[] = {0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1ffff, 0x1ffff, 0x1ffff, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f};
-static const Glyph BOOT17_H = {17, 15, 19, BOOT17_H_ROWS};
+static const Glyph BOOT17_H = {17, 15, 21, BOOT17_H_ROWS};
 // BOOT17_O
 //   ..#############..
 //   .###############.
@@ -3770,7 +4180,7 @@ static const Glyph BOOT17_H = {17, 15, 19, BOOT17_H_ROWS};
 //   .###############.
 //   ..#############..
 static const uint32_t BOOT17_O_ROWS[] = {0x7ffc, 0xfffe, 0x1ffff, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1ffff, 0xfffe, 0x7ffc};
-static const Glyph BOOT17_O = {17, 15, 19, BOOT17_O_ROWS};
+static const Glyph BOOT17_O = {17, 15, 21, BOOT17_O_ROWS};
 // BOOT17_C
 //   ..#############..
 //   .###############.
@@ -3788,7 +4198,7 @@ static const Glyph BOOT17_O = {17, 15, 19, BOOT17_O_ROWS};
 //   .###############.
 //   ..#############..
 static const uint32_t BOOT17_C_ROWS[] = {0x7ffc, 0xfffe, 0x1ffff, 0x1f01f, 0x1f01f, 0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1f01f, 0x1f01f, 0x1f01f, 0x1ffff, 0xfffe, 0x7ffc};
-static const Glyph BOOT17_C = {17, 15, 19, BOOT17_C_ROWS};
+static const Glyph BOOT17_C = {17, 15, 21, BOOT17_C_ROWS};
 // BOOT17_K
 //   #####......######
 //   #####.....######.
@@ -3806,7 +4216,7 @@ static const Glyph BOOT17_C = {17, 15, 19, BOOT17_C_ROWS};
 //   #####.....######.
 //   #####......######
 static const uint32_t BOOT17_K_ROWS[] = {0x1f03f, 0x1f07e, 0x1f0fc, 0x1f0f8, 0x1f1f0, 0x1ffe0, 0x1ffc0, 0x1ffc0, 0x1ffc0, 0x1ffe0, 0x1f1f0, 0x1f0f8, 0x1f0fc, 0x1f07e, 0x1f03f};
-static const Glyph BOOT17_K = {17, 15, 19, BOOT17_K_ROWS};
+static const Glyph BOOT17_K = {17, 15, 21, BOOT17_K_ROWS};
 // BOOT17_MINUS
 //   ..........
 //   ..........
@@ -3824,7 +4234,7 @@ static const Glyph BOOT17_K = {17, 15, 19, BOOT17_K_ROWS};
 //   ..........
 //   ..........
 static const uint32_t BOOT17_MINUS_ROWS[] = {0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x3ff, 0x3ff, 0x3ff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0};
-static const Glyph BOOT17_MINUS = {10, 15, 18, BOOT17_MINUS_ROWS};
+static const Glyph BOOT17_MINUS = {10, 15, 20, BOOT17_MINUS_ROWS};
 // BOOT17_P
 //   ###############..
 //   ################.
@@ -3842,7 +4252,7 @@ static const Glyph BOOT17_MINUS = {10, 15, 18, BOOT17_MINUS_ROWS};
 //   #####............
 //   #####............
 static const uint32_t BOOT17_P_ROWS[] = {0x1fffc, 0x1fffe, 0x1ffff, 0x1f01f, 0x1f01f, 0x1f01f, 0x1ffff, 0x1fffe, 0x1fffc, 0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1f000};
-static const Glyph BOOT17_P = {17, 15, 19, BOOT17_P_ROWS};
+static const Glyph BOOT17_P = {17, 15, 21, BOOT17_P_ROWS};
 // BOOT17_E
 //   #################
 //   #################
@@ -3860,7 +4270,7 @@ static const Glyph BOOT17_P = {17, 15, 19, BOOT17_P_ROWS};
 //   #################
 //   #################
 static const uint32_t BOOT17_E_ROWS[] = {0x1ffff, 0x1ffff, 0x1ffff, 0x1f000, 0x1f000, 0x1f000, 0x1fff8, 0x1fff8, 0x1fff8, 0x1f000, 0x1f000, 0x1f000, 0x1ffff, 0x1ffff, 0x1ffff};
-static const Glyph BOOT17_E = {17, 15, 19, BOOT17_E_ROWS};
+static const Glyph BOOT17_E = {17, 15, 21, BOOT17_E_ROWS};
 // BOOT17_B
 //   ###############..
 //   ################.
@@ -3878,7 +4288,7 @@ static const Glyph BOOT17_E = {17, 15, 19, BOOT17_E_ROWS};
 //   ################.
 //   ###############..
 static const uint32_t BOOT17_B_ROWS[] = {0x1fffc, 0x1fffe, 0x1ffff, 0x1f01f, 0x1f01f, 0x1f01f, 0x1fffe, 0x1fffc, 0x1fffe, 0x1f01f, 0x1f01f, 0x1f01f, 0x1ffff, 0x1fffe, 0x1fffc};
-static const Glyph BOOT17_B = {17, 15, 19, BOOT17_B_ROWS};
+static const Glyph BOOT17_B = {17, 15, 21, BOOT17_B_ROWS};
 // BOOT17_L
 //   #####............
 //   #####............
@@ -3896,7 +4306,7 @@ static const Glyph BOOT17_B = {17, 15, 19, BOOT17_B_ROWS};
 //   #################
 //   #################
 static const uint32_t BOOT17_L_ROWS[] = {0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1ffff, 0x1ffff, 0x1ffff};
-static const Glyph BOOT17_L = {17, 15, 19, BOOT17_L_ROWS};
+static const Glyph BOOT17_L = {17, 15, 21, BOOT17_L_ROWS};
 // BOOT17_A
 //   ...###########...
 //   ..#############..
@@ -3914,7 +4324,7 @@ static const Glyph BOOT17_L = {17, 15, 19, BOOT17_L_ROWS};
 //   #####.......#####
 //   #####.......#####
 static const uint32_t BOOT17_A_ROWS[] = {0x3ff8, 0x7ffc, 0xfffe, 0x1feff, 0x1f83f, 0x1fc3f, 0x1ffff, 0x1ffff, 0x1ffff, 0x1fc3f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f};
-static const Glyph BOOT17_A = {17, 15, 19, BOOT17_A_ROWS};
+static const Glyph BOOT17_A = {17, 15, 21, BOOT17_A_ROWS};
 // BOOT17_D
 //   ##############...
 //   ###############..
@@ -3932,7 +4342,7 @@ static const Glyph BOOT17_A = {17, 15, 19, BOOT17_A_ROWS};
 //   ###############..
 //   ##############...
 static const uint32_t BOOT17_D_ROWS[] = {0x1fff8, 0x1fffc, 0x1fffe, 0x1feff, 0x1f83f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f83f, 0x1feff, 0x1fffe, 0x1fffc, 0x1fff8};
-static const Glyph BOOT17_D = {17, 15, 19, BOOT17_D_ROWS};
+static const Glyph BOOT17_D = {17, 15, 21, BOOT17_D_ROWS};
 // BOOT17_F
 //   #################
 //   #################
@@ -3950,7 +4360,7 @@ static const Glyph BOOT17_D = {17, 15, 19, BOOT17_D_ROWS};
 //   #####............
 //   #####............
 static const uint32_t BOOT17_F_ROWS[] = {0x1ffff, 0x1ffff, 0x1ffff, 0x1fe00, 0x1f800, 0x1fc00, 0x1fff8, 0x1fff8, 0x1fff8, 0x1fc00, 0x1f000, 0x1f000, 0x1f000, 0x1f000, 0x1f000};
-static const Glyph BOOT17_F = {17, 15, 19, BOOT17_F_ROWS};
+static const Glyph BOOT17_F = {17, 15, 21, BOOT17_F_ROWS};
 // BOOT17_I
 //   #################
 //   #################
@@ -3968,7 +4378,7 @@ static const Glyph BOOT17_F = {17, 15, 19, BOOT17_F_ROWS};
 //   #################
 //   #################
 static const uint32_t BOOT17_I_ROWS[] = {0x1ffff, 0x1ffff, 0x1ffff, 0x1ff0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0x1ff0, 0x1ffff, 0x1ffff, 0x1ffff};
-static const Glyph BOOT17_I = {17, 15, 19, BOOT17_I_ROWS};
+static const Glyph BOOT17_I = {17, 15, 21, BOOT17_I_ROWS};
 // BOOT17_J
 //   ............#####
 //   ............#####
@@ -3986,7 +4396,7 @@ static const Glyph BOOT17_I = {17, 15, 19, BOOT17_I_ROWS};
 //   ..#############..
 //   ...###########...
 static const uint32_t BOOT17_J_ROWS[] = {0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f01f, 0x1f83f, 0x1feff, 0xfffe, 0x7ffc, 0x3ff8};
-static const Glyph BOOT17_J = {17, 15, 19, BOOT17_J_ROWS};
+static const Glyph BOOT17_J = {17, 15, 21, BOOT17_J_ROWS};
 // BOOT17_M
 //   #####.......#####
 //   ######.....######
@@ -4004,7 +4414,7 @@ static const Glyph BOOT17_J = {17, 15, 19, BOOT17_J_ROWS};
 //   #####.......#####
 //   #####.......#####
 static const uint32_t BOOT17_M_ROWS[] = {0x1f01f, 0x1f83f, 0x1f83f, 0x1fc7f, 0x1fc7f, 0x1f39f, 0x1f39f, 0x1f39f, 0x1f39f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f};
-static const Glyph BOOT17_M = {17, 15, 19, BOOT17_M_ROWS};
+static const Glyph BOOT17_M = {17, 15, 21, BOOT17_M_ROWS};
 // BOOT17_N
 //   ######......#####
 //   #######.....#####
@@ -4022,7 +4432,7 @@ static const Glyph BOOT17_M = {17, 15, 19, BOOT17_M_ROWS};
 //   #####.......#####
 //   #####.......#####
 static const uint32_t BOOT17_N_ROWS[] = {0x1f81f, 0x1fc1f, 0x1fe1f, 0x1ff1f, 0x1ff1f, 0x1ffff, 0x1f0ff, 0x1f0ff, 0x1f0ff, 0x1f03f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f};
-static const Glyph BOOT17_N = {17, 15, 19, BOOT17_N_ROWS};
+static const Glyph BOOT17_N = {17, 15, 21, BOOT17_N_ROWS};
 // BOOT17_Q
 //   ...###########...
 //   ..#############..
@@ -4040,7 +4450,7 @@ static const Glyph BOOT17_N = {17, 15, 19, BOOT17_N_ROWS};
 //   ..##########..###
 //   ...#########..###
 static const uint32_t BOOT17_Q_ROWS[] = {0x3ff8, 0x7ffc, 0xfffe, 0x1feff, 0x1f83f, 0x1f01f, 0x1f03f, 0x1f03f, 0x1f0ff, 0x1f0ff, 0x1f81f, 0x1fe1f, 0xffe7, 0x7fe7, 0x3fe7};
-static const Glyph BOOT17_Q = {17, 15, 19, BOOT17_Q_ROWS};
+static const Glyph BOOT17_Q = {17, 15, 21, BOOT17_Q_ROWS};
 // BOOT17_R
 //   ##############...
 //   ###############..
@@ -4058,7 +4468,7 @@ static const Glyph BOOT17_Q = {17, 15, 19, BOOT17_Q_ROWS};
 //   #####.......#####
 //   #####.......#####
 static const uint32_t BOOT17_R_ROWS[] = {0x1fff8, 0x1fffc, 0x1fffe, 0x1feff, 0x1f83f, 0x1fc3f, 0x1fffe, 0x1fffc, 0x1fff8, 0x1f0fc, 0x1f0ff, 0x1f03f, 0x1f01f, 0x1f01f, 0x1f01f};
-static const Glyph BOOT17_R = {17, 15, 19, BOOT17_R_ROWS};
+static const Glyph BOOT17_R = {17, 15, 21, BOOT17_R_ROWS};
 // BOOT17_T
 //   #################
 //   #################
@@ -4076,7 +4486,7 @@ static const Glyph BOOT17_R = {17, 15, 19, BOOT17_R_ROWS};
 //   .....#######.....
 //   .....#######.....
 static const uint32_t BOOT17_T_ROWS[] = {0x1ffff, 0x1ffff, 0x1ffff, 0x1ff0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0};
-static const Glyph BOOT17_T = {17, 15, 19, BOOT17_T_ROWS};
+static const Glyph BOOT17_T = {17, 15, 21, BOOT17_T_ROWS};
 // BOOT17_U
 //   #####.......#####
 //   #####.......#####
@@ -4094,7 +4504,7 @@ static const Glyph BOOT17_T = {17, 15, 19, BOOT17_T_ROWS};
 //   ..#############..
 //   ...###########...
 static const uint32_t BOOT17_U_ROWS[] = {0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f83f, 0x1feff, 0xfffe, 0x7ffc, 0x3ff8};
-static const Glyph BOOT17_U = {17, 15, 19, BOOT17_U_ROWS};
+static const Glyph BOOT17_U = {17, 15, 21, BOOT17_U_ROWS};
 // BOOT17_V
 //   #####.......#####
 //   #####.......#####
@@ -4112,7 +4522,7 @@ static const Glyph BOOT17_U = {17, 15, 19, BOOT17_U_ROWS};
 //   ....#########....
 //   .....#######.....
 static const uint32_t BOOT17_V_ROWS[] = {0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f83f, 0x1fc3f, 0x1feff, 0x7ffc, 0x3ff8, 0x3ff8, 0x3ff8, 0x1ff0, 0xfe0};
-static const Glyph BOOT17_V = {17, 15, 19, BOOT17_V_ROWS};
+static const Glyph BOOT17_V = {17, 15, 21, BOOT17_V_ROWS};
 // BOOT17_W
 //   #####.......#####
 //   #####.......#####
@@ -4130,7 +4540,7 @@ static const Glyph BOOT17_V = {17, 15, 19, BOOT17_V_ROWS};
 //   ######.....######
 //   #####.......#####
 static const uint32_t BOOT17_W_ROWS[] = {0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f39f, 0x1f39f, 0x1f39f, 0x1f39f, 0x1fc7f, 0x1fc7f, 0x1f83f, 0x1f83f, 0x1f01f};
-static const Glyph BOOT17_W = {17, 15, 19, BOOT17_W_ROWS};
+static const Glyph BOOT17_W = {17, 15, 21, BOOT17_W_ROWS};
 // BOOT17_X
 //   #####.......#####
 //   #####.......#####
@@ -4148,7 +4558,7 @@ static const Glyph BOOT17_W = {17, 15, 19, BOOT17_W_ROWS};
 //   #####.......#####
 //   #####.......#####
 static const uint32_t BOOT17_X_ROWS[] = {0x1f01f, 0x1f01f, 0x1f01f, 0x1f83f, 0x1feff, 0x7ffc, 0xfe0, 0xfe0, 0xfe0, 0x7ffc, 0x1feff, 0x1f83f, 0x1f01f, 0x1f01f, 0x1f01f};
-static const Glyph BOOT17_X = {17, 15, 19, BOOT17_X_ROWS};
+static const Glyph BOOT17_X = {17, 15, 21, BOOT17_X_ROWS};
 // BOOT17_Y
 //   #####.......#####
 //   #####.......#####
@@ -4166,7 +4576,7 @@ static const Glyph BOOT17_X = {17, 15, 19, BOOT17_X_ROWS};
 //   .....#######.....
 //   .....#######.....
 static const uint32_t BOOT17_Y_ROWS[] = {0x1f01f, 0x1f01f, 0x1f01f, 0x1f83f, 0x1feff, 0x7ffc, 0x3ff8, 0x1ff0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0};
-static const Glyph BOOT17_Y = {17, 15, 19, BOOT17_Y_ROWS};
+static const Glyph BOOT17_Y = {17, 15, 21, BOOT17_Y_ROWS};
 // BOOT17_Z
 //   #################
 //   #################
@@ -4184,7 +4594,7 @@ static const Glyph BOOT17_Y = {17, 15, 19, BOOT17_Y_ROWS};
 //   #################
 //   #################
 static const uint32_t BOOT17_Z_ROWS[] = {0x1ffff, 0x1ffff, 0x1ffff, 0x1f, 0x1f, 0x3fc, 0xff8, 0x1ff0, 0x3fe0, 0x7f80, 0x1f000, 0x1f000, 0x1ffff, 0x1ffff, 0x1ffff};
-static const Glyph BOOT17_Z = {17, 15, 19, BOOT17_Z_ROWS};
+static const Glyph BOOT17_Z = {17, 15, 21, BOOT17_Z_ROWS};
 // BOOT17_0
 //   ...###########...
 //   ..#############..
@@ -4202,7 +4612,7 @@ static const Glyph BOOT17_Z = {17, 15, 19, BOOT17_Z_ROWS};
 //   ..#############..
 //   ...###########...
 static const uint32_t BOOT17_0_ROWS[] = {0x3ff8, 0x7ffc, 0xfffe, 0x1feff, 0x1f83f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f01f, 0x1f83f, 0x1feff, 0xfffe, 0x7ffc, 0x3ff8};
-static const Glyph BOOT17_0 = {17, 15, 19, BOOT17_0_ROWS};
+static const Glyph BOOT17_0 = {17, 15, 21, BOOT17_0_ROWS};
 // BOOT17_1
 //   .....#######.....
 //   ....########.....
@@ -4220,7 +4630,7 @@ static const Glyph BOOT17_0 = {17, 15, 19, BOOT17_0_ROWS};
 //   ...###########...
 //   ...###########...
 static const uint32_t BOOT17_1_ROWS[] = {0xfe0, 0x1fe0, 0x3fe0, 0x3fe0, 0x3fe0, 0x1fe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0x1ff0, 0x3ff8, 0x3ff8, 0x3ff8};
-static const Glyph BOOT17_1 = {17, 15, 19, BOOT17_1_ROWS};
+static const Glyph BOOT17_1 = {17, 15, 21, BOOT17_1_ROWS};
 // BOOT17_2
 //   ...###########...
 //   ..#############..
@@ -4238,7 +4648,7 @@ static const Glyph BOOT17_1 = {17, 15, 19, BOOT17_1_ROWS};
 //   #################
 //   #################
 static const uint32_t BOOT17_2_ROWS[] = {0x3ff8, 0x7ffc, 0xfffe, 0x1feff, 0x1f83f, 0x3f, 0x1fe, 0x3fc, 0x7f8, 0x1ff0, 0x7f00, 0xff00, 0x1ffff, 0x1ffff, 0x1ffff};
-static const Glyph BOOT17_2 = {17, 15, 19, BOOT17_2_ROWS};
+static const Glyph BOOT17_2 = {17, 15, 21, BOOT17_2_ROWS};
 // BOOT17_3
 //   ##############...
 //   ###############..
@@ -4256,7 +4666,7 @@ static const Glyph BOOT17_2 = {17, 15, 19, BOOT17_2_ROWS};
 //   ###############..
 //   ##############...
 static const uint32_t BOOT17_3_ROWS[] = {0x1fff8, 0x1fffc, 0x1fffe, 0xff, 0x3f, 0x3f, 0x3ff8, 0x3ff8, 0x3ff8, 0x3f, 0x3f, 0xff, 0x1fffe, 0x1fffc, 0x1fff8};
-static const Glyph BOOT17_3 = {17, 15, 19, BOOT17_3_ROWS};
+static const Glyph BOOT17_3 = {17, 15, 21, BOOT17_3_ROWS};
 // BOOT17_4
 //   ........######...
 //   .......#######...
@@ -4274,7 +4684,7 @@ static const Glyph BOOT17_3 = {17, 15, 19, BOOT17_3_ROWS};
 //   .........#####...
 //   .........#####...
 static const uint32_t BOOT17_4_ROWS[] = {0x1f8, 0x3f8, 0x7f8, 0xff8, 0x1ff8, 0x7ff8, 0x1f0f8, 0x1f0fc, 0x1f0fe, 0x1ffff, 0x7fe, 0x1fc, 0xf8, 0xf8, 0xf8};
-static const Glyph BOOT17_4 = {17, 15, 19, BOOT17_4_ROWS};
+static const Glyph BOOT17_4 = {17, 15, 21, BOOT17_4_ROWS};
 // BOOT17_5
 //   #################
 //   #################
@@ -4292,7 +4702,7 @@ static const Glyph BOOT17_4 = {17, 15, 19, BOOT17_4_ROWS};
 //   ..#############..
 //   ...###########...
 static const uint32_t BOOT17_5_ROWS[] = {0x1ffff, 0x1ffff, 0x1ffff, 0x1f000, 0x1f000, 0x1fffc, 0xff, 0x3f, 0x3f, 0x1f, 0x1f83f, 0x1feff, 0xfffe, 0x7ffc, 0x3ff8};
-static const Glyph BOOT17_5 = {17, 15, 19, BOOT17_5_ROWS};
+static const Glyph BOOT17_5 = {17, 15, 21, BOOT17_5_ROWS};
 // BOOT17_6
 //   ...###########...
 //   ..############...
@@ -4310,7 +4720,7 @@ static const Glyph BOOT17_5 = {17, 15, 19, BOOT17_5_ROWS};
 //   ..#############..
 //   ...###########...
 static const uint32_t BOOT17_6_ROWS[] = {0x3ff8, 0x7ff8, 0xfff8, 0x1fe00, 0x1f800, 0x1fc00, 0x1fff8, 0x1fffc, 0x1fffe, 0x1fc3f, 0x1f83f, 0x1feff, 0xfffe, 0x7ffc, 0x3ff8};
-static const Glyph BOOT17_6 = {17, 15, 19, BOOT17_6_ROWS};
+static const Glyph BOOT17_6 = {17, 15, 21, BOOT17_6_ROWS};
 // BOOT17_7
 //   #################
 //   #################
@@ -4328,7 +4738,7 @@ static const Glyph BOOT17_6 = {17, 15, 19, BOOT17_6_ROWS};
 //   .....#######.....
 //   .....#######.....
 static const uint32_t BOOT17_7_ROWS[] = {0x1ffff, 0x1ffff, 0x1ffff, 0x1f, 0x1f, 0x3fc, 0xff8, 0xff0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0, 0xfe0};
-static const Glyph BOOT17_7 = {17, 15, 19, BOOT17_7_ROWS};
+static const Glyph BOOT17_7 = {17, 15, 21, BOOT17_7_ROWS};
 // BOOT17_8
 //   ...###########...
 //   ..#############..
@@ -4346,7 +4756,7 @@ static const Glyph BOOT17_7 = {17, 15, 19, BOOT17_7_ROWS};
 //   ..#############..
 //   ...###########...
 static const uint32_t BOOT17_8_ROWS[] = {0x3ff8, 0x7ffc, 0xfffe, 0x1feff, 0x1f83f, 0x1fc3f, 0x3ff8, 0x3ff8, 0x3ff8, 0x1fc3f, 0x1f83f, 0x1feff, 0xfffe, 0x7ffc, 0x3ff8};
-static const Glyph BOOT17_8 = {17, 15, 19, BOOT17_8_ROWS};
+static const Glyph BOOT17_8 = {17, 15, 21, BOOT17_8_ROWS};
 // BOOT17_9
 //   ...###########...
 //   ..#############..
@@ -4364,7 +4774,7 @@ static const Glyph BOOT17_8 = {17, 15, 19, BOOT17_8_ROWS};
 //   ...############..
 //   ...###########...
 static const uint32_t BOOT17_9_ROWS[] = {0x3ff8, 0x7ffc, 0xfffe, 0x1feff, 0x1f83f, 0x1fc3f, 0xffff, 0x7fff, 0x3fff, 0x3f, 0x3f, 0xff, 0x3ffe, 0x3ffc, 0x3ff8};
-static const Glyph BOOT17_9 = {17, 15, 19, BOOT17_9_ROWS};
+static const Glyph BOOT17_9 = {17, 15, 21, BOOT17_9_ROWS};
 // BOOT17_PLUS
 //   .................
 //   .................
@@ -4382,7 +4792,7 @@ static const Glyph BOOT17_9 = {17, 15, 19, BOOT17_9_ROWS};
 //   .................
 //   .................
 static const uint32_t BOOT17_PLUS_ROWS[] = {0x0, 0x0, 0x0, 0xfe0, 0xfe0, 0x1ff0, 0x1ffff, 0x1ffff, 0x1ffff, 0x1ff0, 0xfe0, 0xfe0, 0x0, 0x0, 0x0};
-static const Glyph BOOT17_PLUS = {17, 15, 19, BOOT17_PLUS_ROWS};
+static const Glyph BOOT17_PLUS = {17, 15, 21, BOOT17_PLUS_ROWS};
 static const Glyph *boot17_glyph(char c) {
   switch (c) {
     case 'G': return &BOOT17_G;
@@ -4436,7 +4846,7 @@ static const Glyph *boot17_glyph(char c) {
 //   ##.....##
 //   ##.....##
 static const uint32_t BADGE_A_ROWS[] = {0xfe, 0x183, 0x183, 0x1ff, 0x183, 0x183, 0x183};
-static const Glyph BADGE_A = {9, 7, 23, BADGE_A_ROWS};
+static const Glyph BADGE_A = {9, 7, 25, BADGE_A_ROWS};
 // BADGE_B
 //   ########.
 //   ##.....##
@@ -4446,7 +4856,7 @@ static const Glyph BADGE_A = {9, 7, 23, BADGE_A_ROWS};
 //   ##.....##
 //   ########.
 static const uint32_t BADGE_B_ROWS[] = {0x1fe, 0x183, 0x183, 0x1fe, 0x183, 0x183, 0x1fe};
-static const Glyph BADGE_B = {9, 7, 23, BADGE_B_ROWS};
+static const Glyph BADGE_B = {9, 7, 25, BADGE_B_ROWS};
 // BADGE_C
 //   .#######.
 //   ##.....##
@@ -4456,7 +4866,7 @@ static const Glyph BADGE_B = {9, 7, 23, BADGE_B_ROWS};
 //   ##.....##
 //   .#######.
 static const uint32_t BADGE_C_ROWS[] = {0xfe, 0x183, 0x180, 0x180, 0x180, 0x183, 0xfe};
-static const Glyph BADGE_C = {9, 7, 23, BADGE_C_ROWS};
+static const Glyph BADGE_C = {9, 7, 25, BADGE_C_ROWS};
 // BADGE_D
 //   ########.
 //   ##.....##
@@ -4466,7 +4876,7 @@ static const Glyph BADGE_C = {9, 7, 23, BADGE_C_ROWS};
 //   ##.....##
 //   ########.
 static const uint32_t BADGE_D_ROWS[] = {0x1fe, 0x183, 0x183, 0x183, 0x183, 0x183, 0x1fe};
-static const Glyph BADGE_D = {9, 7, 23, BADGE_D_ROWS};
+static const Glyph BADGE_D = {9, 7, 25, BADGE_D_ROWS};
 // BADGE_E
 //   #########
 //   ##.......
@@ -4476,7 +4886,7 @@ static const Glyph BADGE_D = {9, 7, 23, BADGE_D_ROWS};
 //   ##.......
 //   #########
 static const uint32_t BADGE_E_ROWS[] = {0x1ff, 0x180, 0x180, 0x1ff, 0x180, 0x180, 0x1ff};
-static const Glyph BADGE_E = {9, 7, 23, BADGE_E_ROWS};
+static const Glyph BADGE_E = {9, 7, 25, BADGE_E_ROWS};
 // BADGE_F
 //   #########
 //   ##.......
@@ -4486,7 +4896,7 @@ static const Glyph BADGE_E = {9, 7, 23, BADGE_E_ROWS};
 //   ##.......
 //   ##.......
 static const uint32_t BADGE_F_ROWS[] = {0x1ff, 0x180, 0x180, 0x1fe, 0x180, 0x180, 0x180};
-static const Glyph BADGE_F = {9, 7, 23, BADGE_F_ROWS};
+static const Glyph BADGE_F = {9, 7, 25, BADGE_F_ROWS};
 // BADGE_G
 //   .#######.
 //   ##.....##
@@ -4496,7 +4906,7 @@ static const Glyph BADGE_F = {9, 7, 23, BADGE_F_ROWS};
 //   ##.....##
 //   .#######.
 static const uint32_t BADGE_G_ROWS[] = {0xfe, 0x183, 0x180, 0x19f, 0x183, 0x183, 0xfe};
-static const Glyph BADGE_G = {9, 7, 23, BADGE_G_ROWS};
+static const Glyph BADGE_G = {9, 7, 25, BADGE_G_ROWS};
 // BADGE_H
 //   ##.....##
 //   ##.....##
@@ -4506,7 +4916,7 @@ static const Glyph BADGE_G = {9, 7, 23, BADGE_G_ROWS};
 //   ##.....##
 //   ##.....##
 static const uint32_t BADGE_H_ROWS[] = {0x183, 0x183, 0x183, 0x1ff, 0x183, 0x183, 0x183};
-static const Glyph BADGE_H = {9, 7, 23, BADGE_H_ROWS};
+static const Glyph BADGE_H = {9, 7, 25, BADGE_H_ROWS};
 // BADGE_I
 //   ##
 //   ##
@@ -4516,7 +4926,7 @@ static const Glyph BADGE_H = {9, 7, 23, BADGE_H_ROWS};
 //   ##
 //   ##
 static const uint32_t BADGE_I_ROWS[] = {0x3, 0x3, 0x3, 0x3, 0x3, 0x3, 0x3};
-static const Glyph BADGE_I = {2, 7, 20, BADGE_I_ROWS};
+static const Glyph BADGE_I = {2, 7, 22, BADGE_I_ROWS};
 // BADGE_J
 //   .......##
 //   .......##
@@ -4526,7 +4936,7 @@ static const Glyph BADGE_I = {2, 7, 20, BADGE_I_ROWS};
 //   ##.....##
 //   .#######.
 static const uint32_t BADGE_J_ROWS[] = {0x3, 0x3, 0x3, 0x3, 0x183, 0x183, 0xfe};
-static const Glyph BADGE_J = {9, 7, 23, BADGE_J_ROWS};
+static const Glyph BADGE_J = {9, 7, 25, BADGE_J_ROWS};
 // BADGE_K
 //   ##....###
 //   ##...###.
@@ -4536,7 +4946,7 @@ static const Glyph BADGE_J = {9, 7, 23, BADGE_J_ROWS};
 //   ##..###..
 //   ##...###.
 static const uint32_t BADGE_K_ROWS[] = {0x187, 0x18e, 0x19c, 0x1f8, 0x1b8, 0x19c, 0x18e};
-static const Glyph BADGE_K = {9, 7, 23, BADGE_K_ROWS};
+static const Glyph BADGE_K = {9, 7, 25, BADGE_K_ROWS};
 // BADGE_L
 //   ##.......
 //   ##.......
@@ -4546,7 +4956,7 @@ static const Glyph BADGE_K = {9, 7, 23, BADGE_K_ROWS};
 //   ##.......
 //   #########
 static const uint32_t BADGE_L_ROWS[] = {0x180, 0x180, 0x180, 0x180, 0x180, 0x180, 0x1ff};
-static const Glyph BADGE_L = {9, 7, 23, BADGE_L_ROWS};
+static const Glyph BADGE_L = {9, 7, 25, BADGE_L_ROWS};
 // BADGE_M
 //   ##...##
 //   ###.###
@@ -4556,7 +4966,7 @@ static const Glyph BADGE_L = {9, 7, 23, BADGE_L_ROWS};
 //   ##...##
 //   ##...##
 static const uint32_t BADGE_M_ROWS[] = {0x63, 0x77, 0x6b, 0x6b, 0x63, 0x63, 0x63};
-static const Glyph BADGE_M = {7, 7, 21, BADGE_M_ROWS};
+static const Glyph BADGE_M = {7, 7, 23, BADGE_M_ROWS};
 // BADGE_N
 //   ##.....##
 //   ####...##
@@ -4566,7 +4976,7 @@ static const Glyph BADGE_M = {7, 7, 21, BADGE_M_ROWS};
 //   ##.....##
 //   ##.....##
 static const uint32_t BADGE_N_ROWS[] = {0x183, 0x1e3, 0x1ff, 0x19f, 0x183, 0x183, 0x183};
-static const Glyph BADGE_N = {9, 7, 23, BADGE_N_ROWS};
+static const Glyph BADGE_N = {9, 7, 25, BADGE_N_ROWS};
 // BADGE_O
 //   .#######.
 //   ##.....##
@@ -4576,7 +4986,7 @@ static const Glyph BADGE_N = {9, 7, 23, BADGE_N_ROWS};
 //   ##.....##
 //   .#######.
 static const uint32_t BADGE_O_ROWS[] = {0xfe, 0x183, 0x183, 0x183, 0x183, 0x183, 0xfe};
-static const Glyph BADGE_O = {9, 7, 23, BADGE_O_ROWS};
+static const Glyph BADGE_O = {9, 7, 25, BADGE_O_ROWS};
 // BADGE_P
 //   ########.
 //   ##.....##
@@ -4586,7 +4996,7 @@ static const Glyph BADGE_O = {9, 7, 23, BADGE_O_ROWS};
 //   ##.......
 //   ##.......
 static const uint32_t BADGE_P_ROWS[] = {0x1fe, 0x183, 0x183, 0x1fe, 0x180, 0x180, 0x180};
-static const Glyph BADGE_P = {9, 7, 23, BADGE_P_ROWS};
+static const Glyph BADGE_P = {9, 7, 25, BADGE_P_ROWS};
 // BADGE_Q
 //   .#######.
 //   ##.....##
@@ -4596,7 +5006,7 @@ static const Glyph BADGE_P = {9, 7, 23, BADGE_P_ROWS};
 //   ##.....##
 //   .######.#
 static const uint32_t BADGE_Q_ROWS[] = {0xfe, 0x183, 0x183, 0x183, 0x19f, 0x183, 0xfd};
-static const Glyph BADGE_Q = {9, 7, 23, BADGE_Q_ROWS};
+static const Glyph BADGE_Q = {9, 7, 25, BADGE_Q_ROWS};
 // BADGE_R
 //   ########.
 //   ##.....##
@@ -4606,7 +5016,7 @@ static const Glyph BADGE_Q = {9, 7, 23, BADGE_Q_ROWS};
 //   ##.....##
 //   ##.....##
 static const uint32_t BADGE_R_ROWS[] = {0x1fe, 0x183, 0x183, 0x1fe, 0x186, 0x183, 0x183};
-static const Glyph BADGE_R = {9, 7, 23, BADGE_R_ROWS};
+static const Glyph BADGE_R = {9, 7, 25, BADGE_R_ROWS};
 // BADGE_S
 //   .#######.
 //   ##.....##
@@ -4616,7 +5026,7 @@ static const Glyph BADGE_R = {9, 7, 23, BADGE_R_ROWS};
 //   ##.....##
 //   .#######.
 static const uint32_t BADGE_S_ROWS[] = {0xfe, 0x183, 0x180, 0xfe, 0x3, 0x183, 0xfe};
-static const Glyph BADGE_S = {9, 7, 23, BADGE_S_ROWS};
+static const Glyph BADGE_S = {9, 7, 25, BADGE_S_ROWS};
 // BADGE_T
 //   ########
 //   ...##...
@@ -4626,7 +5036,7 @@ static const Glyph BADGE_S = {9, 7, 23, BADGE_S_ROWS};
 //   ...##...
 //   ...##...
 static const uint32_t BADGE_T_ROWS[] = {0xff, 0x18, 0x18, 0x18, 0x18, 0x18, 0x18};
-static const Glyph BADGE_T = {8, 7, 22, BADGE_T_ROWS};
+static const Glyph BADGE_T = {8, 7, 24, BADGE_T_ROWS};
 // BADGE_U
 //   ##.....##
 //   ##.....##
@@ -4636,7 +5046,7 @@ static const Glyph BADGE_T = {8, 7, 22, BADGE_T_ROWS};
 //   ##.....##
 //   .#######.
 static const uint32_t BADGE_U_ROWS[] = {0x183, 0x183, 0x183, 0x183, 0x183, 0x183, 0xfe};
-static const Glyph BADGE_U = {9, 7, 23, BADGE_U_ROWS};
+static const Glyph BADGE_U = {9, 7, 25, BADGE_U_ROWS};
 // BADGE_V
 //   ##.....##
 //   ##.....##
@@ -4646,7 +5056,7 @@ static const Glyph BADGE_U = {9, 7, 23, BADGE_U_ROWS};
 //   .#######.
 //   ..#####..
 static const uint32_t BADGE_V_ROWS[] = {0x183, 0x183, 0x183, 0x183, 0xfe, 0xfe, 0x7c};
-static const Glyph BADGE_V = {9, 7, 23, BADGE_V_ROWS};
+static const Glyph BADGE_V = {9, 7, 25, BADGE_V_ROWS};
 // BADGE_W
 //   ##...##
 //   ##...##
@@ -4656,7 +5066,7 @@ static const Glyph BADGE_V = {9, 7, 23, BADGE_V_ROWS};
 //   ###.###
 //   ##...##
 static const uint32_t BADGE_W_ROWS[] = {0x63, 0x63, 0x63, 0x6b, 0x6b, 0x77, 0x63};
-static const Glyph BADGE_W = {7, 7, 21, BADGE_W_ROWS};
+static const Glyph BADGE_W = {7, 7, 23, BADGE_W_ROWS};
 // BADGE_X
 //   ##.....##
 //   ##.....##
@@ -4666,7 +5076,7 @@ static const Glyph BADGE_W = {7, 7, 21, BADGE_W_ROWS};
 //   ##.....##
 //   ##.....##
 static const uint32_t BADGE_X_ROWS[] = {0x183, 0x183, 0xfe, 0x7c, 0xfe, 0x183, 0x183};
-static const Glyph BADGE_X = {9, 7, 23, BADGE_X_ROWS};
+static const Glyph BADGE_X = {9, 7, 25, BADGE_X_ROWS};
 // BADGE_Y
 //   ##.....##
 //   ##.....##
@@ -4676,7 +5086,7 @@ static const Glyph BADGE_X = {9, 7, 23, BADGE_X_ROWS};
 //   ..#####..
 //   ..#####..
 static const uint32_t BADGE_Y_ROWS[] = {0x183, 0x183, 0xfe, 0x7c, 0x7c, 0x7c, 0x7c};
-static const Glyph BADGE_Y = {9, 7, 23, BADGE_Y_ROWS};
+static const Glyph BADGE_Y = {9, 7, 25, BADGE_Y_ROWS};
 // BADGE_Z
 //   #########
 //   .......##
@@ -4686,7 +5096,7 @@ static const Glyph BADGE_Y = {9, 7, 23, BADGE_Y_ROWS};
 //   ##.......
 //   #########
 static const uint32_t BADGE_Z_ROWS[] = {0x1ff, 0x3, 0x1e, 0x7c, 0xe0, 0x180, 0x1ff};
-static const Glyph BADGE_Z = {9, 7, 23, BADGE_Z_ROWS};
+static const Glyph BADGE_Z = {9, 7, 25, BADGE_Z_ROWS};
 // BADGE_0
 //   .#######.
 //   ##.....##
@@ -4696,7 +5106,7 @@ static const Glyph BADGE_Z = {9, 7, 23, BADGE_Z_ROWS};
 //   ##.....##
 //   .#######.
 static const uint32_t BADGE_0_ROWS[] = {0xfe, 0x183, 0x183, 0x183, 0x183, 0x183, 0xfe};
-static const Glyph BADGE_0 = {9, 7, 23, BADGE_0_ROWS};
+static const Glyph BADGE_0 = {9, 7, 25, BADGE_0_ROWS};
 // BADGE_1
 //   ..#####..
 //   .######..
@@ -4706,7 +5116,7 @@ static const Glyph BADGE_0 = {9, 7, 23, BADGE_0_ROWS};
 //   ..#####..
 //   .#######.
 static const uint32_t BADGE_1_ROWS[] = {0x7c, 0xfc, 0x7c, 0x7c, 0x7c, 0x7c, 0xfe};
-static const Glyph BADGE_1 = {9, 7, 23, BADGE_1_ROWS};
+static const Glyph BADGE_1 = {9, 7, 25, BADGE_1_ROWS};
 // BADGE_2
 //   .#######.
 //   ##.....##
@@ -4716,7 +5126,7 @@ static const Glyph BADGE_1 = {9, 7, 23, BADGE_1_ROWS};
 //   .###.....
 //   #########
 static const uint32_t BADGE_2_ROWS[] = {0xfe, 0x183, 0x3, 0x1e, 0x7c, 0xe0, 0x1ff};
-static const Glyph BADGE_2 = {9, 7, 23, BADGE_2_ROWS};
+static const Glyph BADGE_2 = {9, 7, 25, BADGE_2_ROWS};
 // BADGE_3
 //   ########.
 //   .......##
@@ -4726,7 +5136,7 @@ static const Glyph BADGE_2 = {9, 7, 23, BADGE_2_ROWS};
 //   .......##
 //   ########.
 static const uint32_t BADGE_3_ROWS[] = {0x1fe, 0x3, 0x3, 0xfe, 0x3, 0x3, 0x1fe};
-static const Glyph BADGE_3 = {9, 7, 23, BADGE_3_ROWS};
+static const Glyph BADGE_3 = {9, 7, 25, BADGE_3_ROWS};
 // BADGE_4
 //   ....####.
 //   ..######.
@@ -4736,7 +5146,7 @@ static const Glyph BADGE_3 = {9, 7, 23, BADGE_3_ROWS};
 //   ....####.
 //   ....####.
 static const uint32_t BADGE_4_ROWS[] = {0x1e, 0x7e, 0xfe, 0x19e, 0x1ff, 0x1e, 0x1e};
-static const Glyph BADGE_4 = {9, 7, 23, BADGE_4_ROWS};
+static const Glyph BADGE_4 = {9, 7, 25, BADGE_4_ROWS};
 // BADGE_5
 //   #########
 //   ##.......
@@ -4746,7 +5156,7 @@ static const Glyph BADGE_4 = {9, 7, 23, BADGE_4_ROWS};
 //   ##.....##
 //   .#######.
 static const uint32_t BADGE_5_ROWS[] = {0x1ff, 0x180, 0x1fe, 0x3, 0x3, 0x183, 0xfe};
-static const Glyph BADGE_5 = {9, 7, 23, BADGE_5_ROWS};
+static const Glyph BADGE_5 = {9, 7, 25, BADGE_5_ROWS};
 // BADGE_6
 //   .#######.
 //   ##.......
@@ -4756,7 +5166,7 @@ static const Glyph BADGE_5 = {9, 7, 23, BADGE_5_ROWS};
 //   ##.....##
 //   .#######.
 static const uint32_t BADGE_6_ROWS[] = {0xfe, 0x180, 0x180, 0x1fe, 0x183, 0x183, 0xfe};
-static const Glyph BADGE_6 = {9, 7, 23, BADGE_6_ROWS};
+static const Glyph BADGE_6 = {9, 7, 25, BADGE_6_ROWS};
 // BADGE_7
 //   #########
 //   .......##
@@ -4766,7 +5176,7 @@ static const Glyph BADGE_6 = {9, 7, 23, BADGE_6_ROWS};
 //   ..#####..
 //   ..#####..
 static const uint32_t BADGE_7_ROWS[] = {0x1ff, 0x3, 0x1e, 0x7c, 0x7c, 0x7c, 0x7c};
-static const Glyph BADGE_7 = {9, 7, 23, BADGE_7_ROWS};
+static const Glyph BADGE_7 = {9, 7, 25, BADGE_7_ROWS};
 // BADGE_8
 //   .#######.
 //   ##.....##
@@ -4776,7 +5186,7 @@ static const Glyph BADGE_7 = {9, 7, 23, BADGE_7_ROWS};
 //   ##.....##
 //   .#######.
 static const uint32_t BADGE_8_ROWS[] = {0xfe, 0x183, 0x183, 0xfe, 0x183, 0x183, 0xfe};
-static const Glyph BADGE_8 = {9, 7, 23, BADGE_8_ROWS};
+static const Glyph BADGE_8 = {9, 7, 25, BADGE_8_ROWS};
 // BADGE_9
 //   .#######.
 //   ##.....##
@@ -4786,7 +5196,7 @@ static const Glyph BADGE_8 = {9, 7, 23, BADGE_8_ROWS};
 //   .......##
 //   .#######.
 static const uint32_t BADGE_9_ROWS[] = {0xfe, 0x183, 0x183, 0xff, 0x3, 0x3, 0xfe};
-static const Glyph BADGE_9 = {9, 7, 23, BADGE_9_ROWS};
+static const Glyph BADGE_9 = {9, 7, 25, BADGE_9_ROWS};
 // BADGE_PLUS
 //   .........
 //   ..#####..
@@ -4796,7 +5206,7 @@ static const Glyph BADGE_9 = {9, 7, 23, BADGE_9_ROWS};
 //   ..#####..
 //   .........
 static const uint32_t BADGE_PLUS_ROWS[] = {0x0, 0x7c, 0x7c, 0x1ff, 0x7c, 0x7c, 0x0};
-static const Glyph BADGE_PLUS = {9, 7, 23, BADGE_PLUS_ROWS};
+static const Glyph BADGE_PLUS = {9, 7, 25, BADGE_PLUS_ROWS};
 // BADGE_MINUS
 //   .........
 //   .........
@@ -4806,7 +5216,7 @@ static const Glyph BADGE_PLUS = {9, 7, 23, BADGE_PLUS_ROWS};
 //   .........
 //   .........
 static const uint32_t BADGE_MINUS_ROWS[] = {0x0, 0x0, 0x0, 0x1ff, 0x0, 0x0, 0x0};
-static const Glyph BADGE_MINUS = {9, 7, 23, BADGE_MINUS_ROWS};
+static const Glyph BADGE_MINUS = {9, 7, 25, BADGE_MINUS_ROWS};
 static const Glyph *badge_glyph(char c) {
   switch (c) {
     case 'A': return &BADGE_A;
@@ -4866,20 +5276,42 @@ static const int16_t PANEL_OUTLINE[][2] = {{409, 86}, {417, 75}, {426, 66}, {438
 
 static const Glyph *letter_glyph(char c) {
   switch (c) {
+    case '!': return &LETTER_BANG;
+    case '&': return &LETTER_AMPERSAND;
+    case '\'': return &LETTER_APOSTROPHE;
+    case '(': return &LETTER_LPAREN;
+    case ')': return &LETTER_RPAREN;
+    case ',': return &LETTER_COMMA;
+    case '-': return &LETTER_MINUS;
+    case '.': return &LETTER_PERIOD;
+    case ':': return &LETTER_COLON;
+    case '?': return &LETTER_QUESTION;
     case 'A': return &LETTER_A;
+    case 'B': return &LETTER_B;
+    case 'C': return &LETTER_C;
     case 'D': return &LETTER_D;
     case 'E': return &LETTER_E;
     case 'F': return &LETTER_F;
+    case 'G': return &LETTER_G;
     case 'H': return &LETTER_H;
     case 'I': return &LETTER_I;
+    case 'J': return &LETTER_J;
+    case 'K': return &LETTER_K;
+    case 'L': return &LETTER_L;
     case 'M': return &LETTER_M;
     case 'N': return &LETTER_N;
     case 'O': return &LETTER_O;
+    case 'P': return &LETTER_P;
+    case 'Q': return &LETTER_Q;
     case 'R': return &LETTER_R;
     case 'S': return &LETTER_S;
     case 'T': return &LETTER_T;
     case 'U': return &LETTER_U;
+    case 'V': return &LETTER_V;
     case 'W': return &LETTER_W;
+    case 'X': return &LETTER_X;
+    case 'Y': return &LETTER_Y;
+    case 'Z': return &LETTER_Z;
     default: return NULL;
   }
 }

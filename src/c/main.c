@@ -23,6 +23,8 @@
 #define PERSIST_BADGE_LINE1 12
 #define PERSIST_BADGE_LINE2 13
 #define PERSIST_BOOT_CUSTOM 14
+#define PERSIST_DAY_MODE 15
+#define PERSIST_FLICK_MODE 16
 
 enum { SCALE_FILL = 0, SCALE_ORIGINAL = 1, SCALE_REAL = 2, SCALE_CUSTOM = 3 };
 
@@ -38,6 +40,23 @@ enum { SHADE_SOLID = 0, SHADE_DARKER = 1, SHADE_DARKEST = 2 };
 
 // The logo shown on a wrist flick, like the watch's (matches src/pkjs/index.js).
 enum { BOOT_OFF = 0, BOOT_P_EBBLE = 1, BOOT_G_PEBBLE = 2, BOOT_CUSTOM = 3 };
+// What the weekday spot shows (matches src/pkjs/index.js): the weekday, or
+// the playing track's title and artist from the phone's music plugin,
+// scrolling when it doesn't fit.
+enum { DAY_WEEKDAY = 0, DAY_MUSIC = 1 };
+#define MUSIC_MAX 64
+#define MUSIC_STEP_MS 100      // scroll one step this often
+#define MUSIC_STEP_DOTS 2
+#define MUSIC_PAUSE_MS 2000    // rest at the start of each pass
+#define MUSIC_LOOP_GAP 24      // dots between the end of the text and its repeat
+#define MUSIC_LETTER_GAP 3     // as the weekday's 14-dot cells
+#define MUSIC_SPACE 6
+
+// What a wrist flick does (matches src/pkjs/index.js): show the logo screen,
+// or briefly swap the seconds and the temperature.
+enum { FLICK_LOGO = 0, FLICK_SWAP = 1 };
+#define SWAP_MS 5000
+
 #define BOOT_FRAMES 6        // two frames, alternated three times
 #define BOOT_FRAME_MS 1000
 #define BADGE_LINE_MAX 6
@@ -108,11 +127,24 @@ static int s_panel_shade = SHADE_DARKEST;
 static int s_boot_text = BOOT_P_EBBLE;
 static char s_badge_line[2][BADGE_LINE_MAX + 1] = {"SHOCK", "RESIST"};
 static char s_boot_custom[BOOT_CUSTOM_MAX + 1] = "P-EBBLE";
+static int s_day_mode = DAY_WEEKDAY;
+static char s_music[MUSIC_MAX + 1];  // upper case; empty when nothing plays
+static int s_music_scroll;           // dots scrolled into the current pass
+static AppTimer *s_music_timer;
+static int s_flick_mode = FLICK_LOGO;
+static AppTimer *s_swap_timer;  // set while a flick has swapped the seconds display
 static int s_boot_frame = -1;  // the logo frame showing, or -1 for the face
 static AppTimer *s_boot_timer;
 static bool s_have_temperature;
 static int s_temperature;
 static time_t s_temperature_time;
+
+// What the seconds digits show right now: the setting, or for a few seconds
+// after a flick, the other one (seconds off swaps in the temperature).
+static int seconds_shown(void) {
+  if (!s_swap_timer) return s_seconds_mode;
+  return s_seconds_mode == SECONDS_ON ? SECONDS_TEMPERATURE : SECONDS_ON;
+}
 
 // Dot-to-pixel mapping for the current mode: a span of n dots is
 // round(n * num / den) pixels. A glyph's corner is placed by that rule; inside
@@ -191,7 +223,12 @@ static void fill_dots(GContext *ctx, int x, int y, int w, int h) {
 
 // Fills a rectangle of screen pixels, or only every other pixel of it
 // (checkerboard) when hatched - how the watch's LCD shows dimmed parts.
+static int s_clip_x0 = INT_MIN, s_clip_x1 = INT_MAX;  // screen columns drawn
+
 static void fill_px(GContext *ctx, int x0, int y0, int x1, int y1, bool hatched) {
+  if (x0 < s_clip_x0) x0 = s_clip_x0;
+  if (x1 > s_clip_x1) x1 = s_clip_x1;
+  if (x1 <= x0) return;
   if (!hatched) {
     graphics_fill_rect(ctx, GRect(x0, y0, x1 - x0, y1 - y0), 0, GCornerNone);
     return;
@@ -265,6 +302,94 @@ static void draw_button_labels(GContext *ctx, GRect bounds) {
   graphics_context_set_fill_color(ctx, PBL_IF_COLOR_ELSE(GColorOrange, GColorWhite));
   draw_glyph_px(ctx, &LABEL_RUN, right - LABEL_RUN.w, BUTTON_MIDDLE_Y - LABEL_RUN.h / 2);
   graphics_context_set_fill_color(ctx, GColorWhite);
+}
+
+// ---- Now playing -----------------------------------------------------------
+
+static const Glyph *music_glyph(char c) {
+  if (c >= '0' && c <= '9') return &DATE_DIGITS[c - '0'];
+  if (c == '/') return &SLASH;
+  return letter_glyph(c);
+}
+
+// Width in dots of the now-playing text, as drawn by draw_music_text.
+static int music_width(void) {
+  int w = 0;
+  for (const char *c = s_music; *c; c++) {
+    const Glyph *g = music_glyph(*c);
+    w += (g ? g->w : MUSIC_SPACE) + (c[1] ? MUSIC_LETTER_GAP : 0);
+  }
+  return w;
+}
+
+static void draw_music_text(GContext *ctx, int x, int x_end) {
+  for (const char *c = s_music; *c && x < x_end; c++) {
+    const Glyph *g = music_glyph(*c);
+    int w = g ? g->w : MUSIC_SPACE;
+    if (g && x + w > 0) draw_glyph(ctx, g, x, 95);
+    x += w + MUSIC_LETTER_GAP;
+  }
+}
+
+// The dots the text may use: under the rule, up to the seconds (or the
+// temperature's hundreds cell), or across the row when the seconds are off.
+static int music_end(void) {
+  int shown = seconds_shown();
+  if (shown == SECONDS_OFF) return FACE_X + FACE_W;
+  bool hundreds = shown == SECONDS_TEMPERATURE && s_have_temperature &&
+                  (s_temperature >= 100 || s_temperature <= -10);
+  return hundreds ? 84 : 106;  // a gap wider than a letter space before the digits
+}
+#define MUSIC_START 15
+
+static bool music_showing(void) {
+  return s_day_mode == DAY_MUSIC && s_music[0];
+}
+
+static bool music_scrolls(void) {
+  return music_showing() && music_width() > music_end() - MUSIC_START;
+}
+
+static void music_step(void *context);
+
+// (Re)starts or stops the scrolling to suit the current text.
+static void music_schedule(bool restart) {
+  if (restart) s_music_scroll = 0;
+  if (!music_scrolls()) {
+    if (s_music_timer) app_timer_cancel(s_music_timer);
+    s_music_timer = NULL;
+    s_music_scroll = 0;
+    return;
+  }
+  if (s_music_timer && !restart) return;
+  if (s_music_timer) app_timer_cancel(s_music_timer);
+  s_music_timer = app_timer_register(s_music_scroll == 0 ? MUSIC_PAUSE_MS : MUSIC_STEP_MS, music_step, NULL);
+}
+
+static void music_step(void *context) {
+  s_music_timer = NULL;
+  s_music_scroll += MUSIC_STEP_DOTS;
+  if (s_music_scroll >= music_width() + MUSIC_LOOP_GAP) s_music_scroll = 0;
+  music_schedule(false);
+  layer_mark_dirty(s_canvas);
+}
+
+// Short text sits where the weekday does; longer text scrolls through the
+// whole space, wrapping round with a gap.
+static void draw_music(GContext *ctx) {
+  int end = music_end(), w = music_width();
+  s_clip_x0 = px_x(MUSIC_START);
+  s_clip_x1 = px_x(end);
+  if (w <= end - MUSIC_START) {
+    int x = end - w < 31 ? end - w : 31;
+    draw_music_text(ctx, x, end);
+  } else {
+    int x = MUSIC_START - s_music_scroll;
+    draw_music_text(ctx, x, end);
+    draw_music_text(ctx, x + w + MUSIC_LOOP_GAP, end);
+  }
+  s_clip_x0 = INT_MIN;
+  s_clip_x1 = INT_MAX;
 }
 
 // The temperature in the seconds digits, with a degree mark after them.
@@ -453,7 +578,29 @@ static void boot_step(void *context) {
   layer_mark_dirty(s_canvas);
 }
 
+static void subscribe_ticks(void);
+
+static void swap_end(void *context) {
+  s_swap_timer = NULL;
+  subscribe_ticks();
+  music_schedule(false);
+  layer_mark_dirty(s_canvas);
+}
+
 static void tap_handler(AccelAxisType axis, int32_t direction) {
+  if (s_flick_mode == FLICK_SWAP) {
+    // Another flick while swapped puts it back early.
+    if (s_swap_timer) {
+      app_timer_cancel(s_swap_timer);
+      swap_end(NULL);
+      return;
+    }
+    s_swap_timer = app_timer_register(SWAP_MS, swap_end, NULL);
+    subscribe_ticks();
+    music_schedule(false);
+    layer_mark_dirty(s_canvas);
+    return;
+  }
   if (s_boot_text == BOOT_OFF || s_boot_frame >= 0) return;
   s_boot_frame = 0;
   s_boot_timer = app_timer_register(BOOT_FRAME_MS, boot_step, NULL);
@@ -517,17 +664,22 @@ static void canvas_update(Layer *layer, GContext *ctx) {
   // sit in fixed 14-dot cells; the narrow I is centered in its cell.
   fill_dots(ctx, 15, 89, 88, 1);
 
-  static const char *const DAYS[] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
-  const char *day = DAYS[t->tm_wday];
-  for (int i = 0; day[i]; i++) {
-    const Glyph *g = letter_glyph(day[i]);
-    draw_glyph(ctx, g, 31 + 14 * i + (g->w < 11 ? (11 - g->w) / 2 : 0), 95);
+  if (music_showing()) {
+    draw_music(ctx);
+  } else {
+    static const char *const DAYS[] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
+    const char *day = DAYS[t->tm_wday];
+    for (int i = 0; day[i]; i++) {
+      const Glyph *g = letter_glyph(day[i]);
+      draw_glyph(ctx, g, 31 + 14 * i + (g->w < 11 ? (11 - g->w) / 2 : 0), 95);
+    }
   }
 
-  if (s_seconds_mode == SECONDS_ON) {
+  int seconds = seconds_shown();
+  if (seconds == SECONDS_ON) {
     draw_glyph(ctx, &SEC_DIGITS[t->tm_sec / 10], 113, 89);
     draw_glyph(ctx, &SEC_DIGITS[t->tm_sec % 10], 135, 89);
-  } else if (s_seconds_mode == SECONDS_TEMPERATURE) {
+  } else if (seconds == SECONDS_TEMPERATURE) {
     draw_temperature(ctx);
   }
 
@@ -567,7 +719,7 @@ static void battery_handler(BatteryChargeState state) {
 
 // Seconds off means waking once a minute instead of every second.
 static void subscribe_ticks(void) {
-  tick_timer_service_subscribe(s_seconds_mode == SECONDS_ON ? SECOND_UNIT : MINUTE_UNIT, tick_handler);
+  tick_timer_service_subscribe(seconds_shown() == SECONDS_ON ? SECOND_UNIT : MINUTE_UNIT, tick_handler);
 }
 
 static void inbox_received(DictionaryIterator *iter, void *context) {
@@ -635,6 +787,23 @@ static void inbox_received(DictionaryIterator *iter, void *context) {
     s_tz_mode = mode >= TZ_DST && mode <= TZ_OFF ? mode : TZ_DST;
     persist_write_int(PERSIST_TZ_MODE, s_tz_mode);
   }
+  t = dict_find(iter, MESSAGE_KEY_FlickMode);
+  if (t) {
+    s_flick_mode = t->value->int32 == FLICK_SWAP ? FLICK_SWAP : FLICK_LOGO;
+    persist_write_int(PERSIST_FLICK_MODE, s_flick_mode);
+  }
+  t = dict_find(iter, MESSAGE_KEY_DayMode);
+  if (t) {
+    s_day_mode = t->value->int32 == DAY_MUSIC ? DAY_MUSIC : DAY_WEEKDAY;
+    persist_write_int(PERSIST_DAY_MODE, s_day_mode);
+  }
+  t = dict_find(iter, MESSAGE_KEY_Music);
+  bool new_track = false;
+  if (t && t->type == TUPLE_CSTRING) {
+    new_track = strncmp(s_music, t->value->cstring, MUSIC_MAX) != 0;
+    strncpy(s_music, t->value->cstring, MUSIC_MAX);
+    s_music[MUSIC_MAX] = '\0';
+  }
   t = dict_find(iter, MESSAGE_KEY_Temperature);
   if (t) {
     s_temperature = t->value->int32;
@@ -643,6 +812,8 @@ static void inbox_received(DictionaryIterator *iter, void *context) {
     persist_write_int(PERSIST_TEMPERATURE, s_temperature);
     persist_write_int(PERSIST_TEMPERATURE_TIME, (int32_t)s_temperature_time);
   }
+  // Any of these can change whether, and how far, the text scrolls.
+  music_schedule(new_track);
   layer_mark_dirty(s_canvas);
 }
 
@@ -669,6 +840,8 @@ static void init(void) {
   if (persist_exists(PERSIST_TZ_MODE)) s_tz_mode = persist_read_int(PERSIST_TZ_MODE);
   if (persist_exists(PERSIST_PANEL_MODE)) s_panel_mode = persist_read_int(PERSIST_PANEL_MODE);
   if (persist_exists(PERSIST_PANEL_SHADE)) s_panel_shade = persist_read_int(PERSIST_PANEL_SHADE);
+  if (persist_exists(PERSIST_FLICK_MODE)) s_flick_mode = persist_read_int(PERSIST_FLICK_MODE);
+  if (persist_exists(PERSIST_DAY_MODE)) s_day_mode = persist_read_int(PERSIST_DAY_MODE);
   if (persist_exists(PERSIST_BOOT_TEXT)) s_boot_text = persist_read_int(PERSIST_BOOT_TEXT);
   if (persist_exists(PERSIST_BOOT_CUSTOM)) persist_read_string(PERSIST_BOOT_CUSTOM, s_boot_custom, sizeof(s_boot_custom));
   if (persist_exists(PERSIST_BADGE_LINE1)) persist_read_string(PERSIST_BADGE_LINE1, s_badge_line[0], sizeof(s_badge_line[0]));
@@ -695,7 +868,9 @@ static void init(void) {
   accel_tap_service_subscribe(tap_handler);
 
   app_message_register_inbox_received(inbox_received);
-  app_message_open(128, 64);
+  // The settings arrive in one message (about 160 bytes now, up to ~200
+  // with long custom text), and the track name can be 64 characters.
+  app_message_open(512, 64);
 }
 
 static void deinit(void) {
@@ -703,6 +878,8 @@ static void deinit(void) {
   battery_state_service_unsubscribe();
   accel_tap_service_unsubscribe();
   if (s_boot_timer) app_timer_cancel(s_boot_timer);
+  if (s_music_timer) app_timer_cancel(s_music_timer);
+  if (s_swap_timer) app_timer_cancel(s_swap_timer);
   connection_service_unsubscribe();
   window_destroy(s_window);
 }
